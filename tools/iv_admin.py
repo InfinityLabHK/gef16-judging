@@ -17,7 +17,7 @@
   python3 -I 面試平台_v1/tools/iv_admin.py <env>  backup    <備份.json>                 把全部評分、委員會決定及設定下載到本機備份
   python3 -I 面試平台_v1/tools/iv_admin.py <env>  purge                                 評審期完結：清除雲端的面試同學資料及相片（保留編號、評分及委員會決定）
 """
-import sys, json, secrets, urllib.request, urllib.error
+import sys, json, secrets, urllib.request, urllib.error, urllib.parse
 
 HEAD_ROW = 4
 COLS = ["座號", "帳號（登入名稱）", "顯示名稱", "時段", "角色", "參與評分", "初始密碼", "狀態", "備註"]
@@ -194,6 +194,24 @@ def do_smoke(E, xlsx):
         except urllib.error.HTTPError as e: chk(False, "以評審身份登入", e.read().decode("utf-8", "replace")); continue
         tok = sess.get("access_token"); uid = (sess.get("user") or {}).get("id"); chk(bool(tok and uid), "以評審身份登入（不經密碼）")
         if not tok: continue
+        st, me0, _ = call(E, "GET", f"/rest/v1/iv_judges?select=must_change&user_id=eq.{uid}"); gated = bool(me0 and me0[0].get("must_change"))
+        if gated:   # 尚未自設密碼：在資料庫層面一律看不到同學資料
+            st, g1 = user_call(tok, "GET", "/rest/v1/iv_students?select=id&limit=3"); st2, g2 = user_call(tok, "GET", "/rest/v1/iv_private?select=id&limit=3")
+            chk(st == 200 and g1 == [] and g2 == [], "未設定自己密碼前，讀不到任何同學資料", (g1, g2))
+            st, g3 = user_call(tok, "GET", "/rest/v1/iv_judges?select=username,must_change"); chk(st == 200 and len(g3) == 1 and g3[0]["must_change"] is True, "評審端讀到「須先設定密碼」的標記", g3)
+            if a is picks[0] or not any(picks[:picks.index(a)]):   # 只做一次：預設密碼、自設密碼的機制
+                st, r20, _ = call(E, "POST", "/rest/v1/rpc/iv_reset_pw", {"target": uid}); chk(st == 200 and r20 == 1, "管理功能可把評審密碼設為預設密碼（資料庫函數）", (st, r20))
+                rnd = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(14))
+                st, r21 = user_call(tok, "PUT", "/auth/v1/user", {"password": rnd}); chk(st == 200, "評審可自行設定新密碼（登入服務接受）", (st, r21))
+                st, s0, _ = call(E, "GET", "/rest/v1/iv_settings?select=login_open&id=eq.1")
+                st, r22 = user_call(tok, "POST", "/rest/v1/rpc/iv_password_changed", {})
+                if s0 and s0[0]["login_open"]:
+                    chk(st == 200 and r22 is True, "設定新密碼後解除限制", (st, r22))
+                    call(E, "PATCH", f"/rest/v1/iv_judges?user_id=eq.{uid}", {"must_change": True, "pw_set_at": None}, {"Prefer": "return=minimal"})
+                else: chk(st >= 400 and "尚未開放" in str(r22), "評審登入未開放前，不能解除「首次登入」限制", (st, r22))
+                rnd2 = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(16))
+                st, r23, _ = call(E, "PUT", f"/auth/v1/admin/users/{uid}", {"password": rnd2}); chk(st == 200, "測試後已把該帳號密碼換成新的隨機密碼（沒有人知道）", (st, r23))
+            call(E, "PATCH", f"/rest/v1/iv_judges?user_id=eq.{uid}", {"must_change": False}, {"Prefer": "return=minimal"})   # 暫時解除，以便測試其餘權限；完成後還原
         want = len(studs) if a["session"] == "ALL" else len(am) if a["session"] == "AM" else len(pm)
         st, r1 = user_call(tok, "GET", "/rest/v1/iv_judges?select=username,session"); chk(st == 200 and len(r1) == 1 and r1[0]["username"] == a["username"], "只讀到自己的帳號資料", r1)
         st, r2 = user_call(tok, "GET", "/rest/v1/iv_students?select=id,session"); chk(st == 200 and len(r2) == want, f"讀到本時段 {want} 位同學", (st, len(r2) if isinstance(r2, list) else r2))
@@ -235,10 +253,15 @@ def do_smoke(E, xlsx):
         st, r13 = user_call(tok, "DELETE", f"/rest/v1/iv_scores?student_id=eq.{sid}&user_id=eq.{uid}", None, "return=minimal"); chk(st < 300, "已刪除測試評分")
         st, had, _ = call(E, "GET", f"/rest/v1/iv_ack?select=user_id&user_id=eq.{uid}")
         st, r14 = user_call(tok, "POST", "/rest/v1/iv_ack?on_conflict=user_id", [{"user_id": uid, "version": "v1"}], "resolution=merge-duplicates,return=minimal"); chk(st < 300, "可記錄保密確認", r14)
+        if gated: call(E, "PATCH", f"/rest/v1/iv_judges?user_id=eq.{uid}", {"must_change": True, "pw_set_at": None}, {"Prefer": "return=minimal"})
         if not had: call(E, "DELETE", f"/rest/v1/iv_ack?user_id=eq.{uid}", headers={"Prefer": "return=minimal"})   # 清除測試留下的確認紀錄，讓評審明早照常看到歡迎頁
         call(E, "DELETE", f"/rest/v1/iv_audit?user_id=eq.{uid}&action=like.iv_scores*", headers={"Prefer": "return=minimal"}) # 清除測試留下的操作紀錄（開始時已確認沒有任何真實評分）
     st, n = count(E, "iv_scores"); chk(n == 0, f"驗收後雲端沒有殘留測試評分（iv_scores＝{n}）")
     st, res, _ = call(E, "GET", "/rest/v1/iv_students?select=id&limit=1", key=pub); chk(st >= 400 or res == [], "未登入讀不到面試同學資料")
+    st, res, _ = call(E, "POST", "/rest/v1/rpc/iv_login_list", {}, key=pub)
+    chk(st == 200 and isinstance(res, dict) and len(res.get("judges", [])) == len([x for x in read_accounts(xlsx) if x["active"]]) and set(res["judges"][0].keys()) == {"seat", "name", "u", "session"}, "登入頁名單：未登入可讀到評審名字（只有座號、名字、帳號、時段）", res if not isinstance(res, dict) else list(res.keys()))
+    st, res, _ = call(E, "GET", "/rest/v1/iv_secret?select=*", key=pub); chk(st >= 400 or res == [], "未登入讀不到預設密碼設定", res)
+    st, res, _ = call(E, "POST", "/rest/v1/rpc/iv_open_login", {}, key=pub); chk(st >= 400, "未登入不能開放評審登入", res)
     print("上線驗收：" + ("全部合格" if ok_all else "有項目不合格，請勿使用，先告訴 Claude"))
     if not ok_all: sys.exit(2)
 
@@ -300,6 +323,37 @@ def do_move(E, sid, session, slot):
         if old != i: call(E, "PATCH", "/rest/v1/iv_students?id=eq." + r["id"], {"ord": i}, {"Prefer": "return=minimal"})
     print("完成。評審端重新整理（或等一分鐘）後會見到新時間表。")
 
+def do_firstlogin(E, pw, auto_open):
+    """設定「選名字＋預設密碼＋首次登入必須自設密碼」：預設密碼只存入資料庫內部（網站讀不到），
+    並把尚未自設密碼的評審標記為「首次登入須設定密碼」。預設密碼要到「開放評審登入」後才生效。"""
+    if len(pw) < 6: sys.exit("預設密碼最少 6 個字")
+    st, res, _ = call(E, "POST", "/rest/v1/iv_secret?on_conflict=id", [{"id": 1, "default_pw": pw, "auto_open_at": auto_open}], {"Prefer": "resolution=merge-duplicates,return=minimal"})
+    if st >= 300: sys.exit(f"未能儲存預設密碼設定（{st}）：{res}——請先在 Supabase 執行最新的 schema_interview.sql")
+    st, res, _ = call(E, "PATCH", "/rest/v1/iv_judges?role=neq.admin&pw_set_at=is.null", {"must_change": True}, {"Prefer": "return=minimal"})
+    if st >= 300: sys.exit(f"未能標記評審（{st}）：{res}")
+    do_loginstate(E)
+
+def do_loginstate(E):
+    st, s, _ = call(E, "GET", "/rest/v1/iv_settings?select=login_open,login_opened_at&id=eq.1")
+    st, j, _ = call(E, "GET", "/rest/v1/iv_judges?select=seat,username,role,must_change,pw_set_at,active&order=seat.asc")
+    st, x, _ = call(E, "GET", "/rest/v1/iv_secret?select=auto_open_at&id=eq.1")
+    print("評審登入：" + ("已開放（" + str(s[0].get("login_opened_at")) + "）" if s and s[0]["login_open"] else "尚未開放") + "；自動開放時間：" + (str(x[0]["auto_open_at"]) if x else "未設定"))
+    for r in j or []:
+        print(f"  {r['seat']:>2} {r['username']:<9} " + ("管理員（沿用原有密碼）" if r["role"] == "admin" else ("待首次登入（預設密碼）" if r["must_change"] else "已自設密碼 " + str(r.get("pw_set_at") or ""))))
+
+def do_openlogin(E):
+    st, res, _ = call(E, "POST", "/rest/v1/rpc/iv_open_login", {})
+    if st >= 300: sys.exit(f"未能開放（{st}）：{res}")
+    print(f"已開放評審登入；{res} 個帳號套用預設密碼"); do_loginstate(E)
+
+def do_resetpw(E, username):
+    st, j, _ = call(E, "GET", "/rest/v1/iv_judges?select=user_id,display_name,role&username=eq." + urllib.parse.quote(username))
+    if not j: sys.exit("找不到帳號 " + username)
+    if j[0]["role"] == "admin": sys.exit("管理員帳號不在此重設")
+    st, res, _ = call(E, "POST", "/rest/v1/rpc/iv_reset_pw", {"target": j[0]["user_id"]})
+    if st >= 300: sys.exit(f"未能重設（{st}）：{res}")
+    print(f"已把 {username} 的密碼重設為預設密碼；對方再登入時須重新設定自己的密碼。")
+
 def do_backup(E, out):
     D = {}
     for t in ["iv_scores", "iv_committee", "iv_settings", "iv_judges", "iv_ack"]:
@@ -331,6 +385,10 @@ if __name__ == "__main__":
         elif cmd == "accounts": do_accounts(E, sys.argv[3])
         elif cmd == "smoke": do_smoke(E, sys.argv[3])
         elif cmd == "move": do_move(E, sys.argv[3], sys.argv[4], sys.argv[5])
+        elif cmd == "firstlogin": do_firstlogin(E, sys.argv[3], sys.argv[4])
+        elif cmd == "loginstate": do_loginstate(E)
+        elif cmd == "openlogin": do_openlogin(E)
+        elif cmd == "resetpw": do_resetpw(E, sys.argv[3])
         elif cmd == "backup": do_backup(E, sys.argv[3])
         elif cmd == "purge": do_purge(E)
         else: print(__doc__)

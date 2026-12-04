@@ -79,6 +79,8 @@ async function refreshSettings(){
 async function load(){
   show("loading");$("#loadingMsg").textContent="正在載入面試資料…";$("#loadingErr").textContent="";$("#retryBtn").classList.add("hidden");
   const sess=API.session();S.uid=sess.user.id;
+  try{const m0=await API.req("iv_judges?select=*&user_id=eq."+S.uid);
+    if(m0&&m0[0]&&m0[0].active&&m0[0].must_change){S.me=m0[0];showSetPw();return;}}catch(e){}
   try{
     const [me,set,studs,priv,sc,ack]=await Promise.all([
       API.req("iv_judges?select=*&user_id=eq."+S.uid),
@@ -194,6 +196,44 @@ async function doLogout(msg){
   API.logout();location.hash="";location.reload();
 }
 function idleCheck(){if(S.uid&&API.session()&&IV.nowMs()-S.lastAct>30*60000)doLogout("閒置超過 30 分鐘，已自動登出。你的評分已儲存，重新登入即可繼續。");}
+/* 首次登入（或大會重設密碼後）：必須先設定自己的密碼，才可看到同學資料 */
+function showSetPw(){
+  show("loading");$("#loadingMsg").textContent="";
+  const w=$("#welcome"),C=window.GEF_CONFIG||{};
+  w.innerHTML=`<form class="box" id="pwForm" autocomplete="on"><div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>${esc(S.me.display_name)}，請先設定你自己的密碼</h1>
+    <div class="muted">你剛才用的是大會的預設密碼。為保障同學的個人資料，請設定一個只有你知道的密碼，之後才會顯示面試資料。</div>
+    <input type="text" name="username" autocomplete="username" value="${esc(S.me.username)}" style="display:none">
+    <label class="field" style="margin-top:14px"><span>新密碼（最少 6 個字）</span><input id="np1" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label class="field"><span>再輸入一次</span><input id="np2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label class="small muted" style="display:flex;gap:6px;align-items:center;margin:-4px 0 12px"><input type="checkbox" id="npShow"> 顯示密碼</label>
+    <div class="conf" style="margin:0 0 12px"><b>請記住這個密碼。</b>午膳後或換裝置時要用它重新登入。萬一忘記，請找大會職員，一分鐘內可以重設。</div>
+    <button class="btn primary block" id="npBtn" type="submit">儲存密碼並繼續</button>
+    <div class="err" id="npErr" role="alert"></div>
+    <div class="small" style="margin-top:10px;text-align:center"><a href="#" id="npOut">不是你？按此登出</a></div></form>`;
+  w.classList.remove("hidden");
+  $("#npShow").onchange=e=>{$("#np1").type=$("#np2").type=e.target.checked?"text":"password";};
+  $("#npOut").onclick=e=>{e.preventDefault();w.classList.add("hidden");w.innerHTML="";API.logout();location.hash="";location.reload();};
+  $("#pwForm").onsubmit=async e=>{
+    e.preventDefault();const a=$("#np1").value,b=$("#np2").value,er=$("#npErr"),btn=$("#npBtn");er.textContent="";
+    if(a.length<6){er.textContent="密碼最少要 6 個字";return;}
+    if(a!==b){er.textContent="兩次輸入的密碼不一樣，請再輸入";return;}
+    if(/^\s|\s$/.test(a)){er.textContent="密碼前後不要有空格";return;}
+    btn.disabled=true;btn.textContent="儲存中…";
+    try{
+      await API.req("iv_judges?select=user_id&user_id=eq."+S.uid); // 確保登入憑證未過期
+      const r=await fetch(String(C.SUPABASE_URL||"").replace(/\/$/,"")+"/auth/v1/user",{method:"PUT",headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:"Bearer "+API.session().access_token,"Content-Type":"application/json"},body:JSON.stringify({password:a})});
+      if(!r.ok){const j=await r.json().catch(()=>({})),m=String(j.msg||j.message||j.error_description||j.error||""),code=String(j.error_code||j.code||"");
+        if(!(/same_password/i.test(code)||/different from the old/i.test(m))){ // 「與現有密碼相同」＝上一次其實已儲存成功，可繼續
+          er.textContent=/weak|at least|characters|short/i.test(m+code)?"這個密碼太簡單或太短，請換一個（最少 6 個字）":(/rate|too many/i.test(m+code)||r.status===429)?"操作太頻密，請等一分鐘再試":"未能儲存密碼："+(m||("錯誤 "+r.status));return;}}
+      try{await API.req("rpc/iv_password_changed",{method:"POST",body:{}});}
+      catch(e2){er.textContent=/預設密碼不同/.test(String(e2.message))?"新密碼不可以與預設密碼相同，請換一個":/尚未開放/.test(String(e2.message))?"評審登入尚未開放，請稍候或聯絡大會職員":"密碼已儲存，但未能完成確認："+e2.message+"。請再按一次。";return;}
+      w.classList.add("hidden");w.innerHTML="";toast("密碼已設定");await load();
+    }catch(e1){const net=(e1 instanceof TypeError)||/fetch|network/i.test(String(e1&&e1.message||""));er.textContent=net?"連不上伺服器，請檢查網絡後再按一次":"未能儲存："+(e1&&e1.message||"");}
+    finally{btn.disabled=false;btn.textContent="儲存密碼並繼續";}
+  };
+  setTimeout(()=>{try{$("#np1").focus();}catch(_){}},50);
+}
 function showWelcome(){
   const w=$("#welcome");
   w.innerHTML=`<div class="box"><div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -529,14 +569,17 @@ $("#menuBtn").addEventListener("click",()=>{
     }
   });
 });
+const LOGIN={open:null};
 $("#loginForm").addEventListener("submit",async e=>{
   e.preventDefault();const b=$("#loginBtn"),er=$("#loginErr");er.textContent="";b.disabled=true;b.textContent="登入中…";
-  try{const u=$("#u").value.trim(),pw=$("#p").value;
+  try{const sel=$("#whoSel"),useSel=!$("#whoField").classList.contains("hidden")&&sel.value&&sel.value!=="__other";
+    const u=(useSel?sel.value:$("#u").value).trim(),pw=$("#p").value;
+    if(!u){er.textContent=$("#whoField").classList.contains("hidden")?"請輸入帳號":"請先選擇你的名字";return;}
     try{await API.login(u,pw);}catch(e1){ // 密碼前後誤加空格（手機鍵盤常見）：自動去掉再試一次
       if(pw.trim()!==pw&&/invalid|credentials/i.test(String(e1&&e1.message||"")))await API.login(u,pw.trim());else throw e1;}
     try{localStorage.setItem("iv_user",u);}catch(_){}
     $("#p").value="";$("#showPw").checked=false;$("#p").type="password";await load();}
-  catch(err){const m=String(err&&err.message||"");er.textContent=/rate limit|too many|429/i.test(m)?"登入次數太頻密，請等一分鐘再試":/invalid|credentials/i.test(m)?"帳號或密碼不正確（請留意大小寫，可勾選「顯示密碼」核對）":/fetch|network/i.test(m)?"連不上伺服器，請檢查網絡":"未能登入："+m;show("login");}
+  catch(err){const m=String(err&&err.message||"");er.textContent=/rate limit|too many|429/i.test(m)?"登入次數太頻密，請等一分鐘再試":/invalid|credentials/i.test(m)?("密碼不正確。請留意大小寫，可勾選「顯示密碼」核對"+(LOGIN.open===false?"；評審登入尚未開放，預設密碼暫時未能使用":"；首次登入請用大會提供的預設密碼，忘記密碼請找大會職員")+"。"):/fetch|network/i.test(m)?"連不上伺服器，請檢查網絡":"未能登入："+m;show("login");}
   finally{b.disabled=false;b.textContent="登入";}
 });
 $("#retryBtn").addEventListener("click",()=>load());
@@ -546,6 +589,27 @@ try{if(localStorage.getItem("iv_big"))document.body.classList.add("big");}catch(
 try{const c=localStorage.getItem("iv_compact");if(c==="1"||(c===null&&window.innerWidth<700))document.body.classList.add("compact");}catch(e){}
 $("#showPw").addEventListener("change",e=>{$("#p").type=e.target.checked?"text":"password";});
 try{const lu=localStorage.getItem("iv_user");if(lu&&!$("#u").value)$("#u").value=lu;}catch(e){}
+/* 登入頁的名字選單：由資料庫提供評審名單（只有名字，沒有任何同學資料）。讀不到名單時，仍可自行輸入帳號。 */
+async function loadLoginList(){
+  const C=window.GEF_CONFIG||{};
+  try{
+    const r=await fetch(String(C.SUPABASE_URL||"").replace(/\/$/,"")+"/rest/v1/rpc/iv_login_list",{method:"POST",headers:{apikey:C.SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:"{}"});
+    if(!r.ok)return;const d=await r.json();if(!d||!d.judges||!d.judges.length)return;
+    LOGIN.open=!!d.open;
+    const sel=$("#whoSel");let last="";try{last=(localStorage.getItem("iv_user")||"").toLowerCase();}catch(e){}
+    sel.innerHTML='<option value="">— 請選擇 —</option>'+d.judges.map(j=>`<option value="${esc(j.u)}">${esc(j.name)}</option>`).join("")+'<option value="__other">其他帳號（自行輸入）</option>';
+    const key=($("#u").value||"").trim().toLowerCase()||last,hit=d.judges.find(j=>String(j.u).toLowerCase()===key); // 已輸入或上次用過的帳號優先
+    sel.value=hit?hit.u:(key?"__other":"");
+    const upd=()=>{const other=sel.value==="__other";$("#uField").classList.toggle("hidden",!other);if(!other&&sel.value)$("#u").value=sel.value;};
+    sel.onchange=()=>{upd();$("#loginErr").textContent="";if(sel.value&&sel.value!=="__other")$("#p").focus();};
+    $("#whoField").classList.remove("hidden");upd();
+    const hint=$("#loginHint");hint.classList.remove("hidden");
+    let when="";try{if(d.opens_at)when=new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(d.opens_at));}catch(e){}
+    hint.textContent=d.open?"首次登入：請輸入大會提供的預設密碼，登入後會請你設定自己的密碼。忘記密碼請找大會職員。":"評審登入"+(when?"將於 "+when+" 開放":"尚未開放")+"；屆時請用大會提供的預設密碼登入。";
+  }catch(e){}finally{window.__ivListDone=true;}
+}
+loadLoginList();
+
 try{const m=sessionStorage.getItem("iv_msg");if(m){$("#loginErr").textContent=m;sessionStorage.removeItem("iv_msg");}}catch(e){}
 if(!API||!API.configured()){show("loading");$("#loadingMsg").textContent="尚未設定伺服器（config.js）";}
 else if(API.session())load();

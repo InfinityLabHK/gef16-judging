@@ -67,6 +67,10 @@ create table if not exists public.iv_settings (
   target        int not null default 25,
   updated_at    timestamptz not null default now()
 );
+alter table public.iv_judges   add column if not exists must_change boolean not null default false;  -- 首次登入須先設定自己的密碼
+alter table public.iv_judges   add column if not exists pw_set_at   timestamptz;                     -- 評審設定自己密碼的時間
+alter table public.iv_settings add column if not exists login_open      boolean not null default false; -- 評審登入是否已開放（開放時才套用預設密碼）
+alter table public.iv_settings add column if not exists login_opened_at timestamptz;
 alter table public.iv_settings add column if not exists absent jsonb not null default '[]'::jsonb;  -- 當日缺席的同學編號，例如 ["032"]
 insert into public.iv_settings (id) values (1) on conflict do nothing;
 
@@ -89,7 +93,7 @@ create table if not exists public.iv_audit (
 -- ---------- 輔助函數（security definer：只回答「是／否」，不外洩資料） ----------
 create or replace function public.iv_is_judge() returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.iv_judges j where j.user_id = auth.uid() and j.active);
+  select exists (select 1 from public.iv_judges j where j.user_id = auth.uid() and j.active and not j.must_change);
 $$;
 
 create or replace function public.iv_is_admin() returns boolean
@@ -100,7 +104,7 @@ $$;
 
 create or replace function public.iv_my_session() returns text
 language sql stable security definer set search_path = public as $$
-  select j.session from public.iv_judges j where j.user_id = auth.uid() and j.active;
+  select j.session from public.iv_judges j where j.user_id = auth.uid() and j.active and not j.must_change;
 $$;
 
 create or replace function public.iv_is_locked() returns boolean
@@ -117,7 +121,7 @@ $$;
 create or replace function public.iv_can_see(sess text) returns boolean
 language sql stable security definer set search_path = public as $$
   select public.iv_is_admin()
-      or exists (select 1 from public.iv_judges j where j.user_id = auth.uid() and j.active
+      or exists (select 1 from public.iv_judges j where j.user_id = auth.uid() and j.active and not j.must_change
                  and (j.session = 'ALL' or j.session = sess));
 $$;
 
@@ -264,6 +268,110 @@ grant select, insert, update, delete on public.iv_scores to authenticated;
 grant select, insert, update, delete on public.iv_committee to authenticated;
 grant update (locked, show_finance, rubric, target, absent) on public.iv_settings to authenticated;
 grant select, insert, update on public.iv_ack to authenticated;
+-- ---------- 登入：選名字＋預設密碼＋首次登入必須自設密碼 ----------
+-- 預設密碼不寫在程式或 repo 內，存放在這個只有資料庫內部函數讀得到的表（沒有任何讀取權限給網站）。
+create table if not exists public.iv_secret (id int primary key default 1 check (id = 1), default_pw text not null, auto_open_at timestamptz);
+alter table public.iv_secret enable row level security;
+revoke all on public.iv_secret from anon, authenticated;
+
+-- 把指定評審（或全部尚未自設密碼的評審）的密碼設為預設密碼，並要求首次登入時更改。只供內部呼叫。
+create or replace function public.iv__apply_default(target uuid) returns int
+language plpgsql security definer set search_path = public, extensions as $$
+declare pw text; n int;
+begin
+  select default_pw into pw from public.iv_secret where id = 1;
+  if pw is null or length(pw) < 6 then raise exception '尚未設定預設密碼'; end if;
+  update auth.users u set encrypted_password = crypt(pw, gen_salt('bf', 10)), updated_at = now()
+   where u.id in (select j.user_id from public.iv_judges j where j.active and j.role <> 'admin'
+                  and ((target is not null and j.user_id = target) or (target is null and j.must_change)));
+  get diagnostics n = row_count;
+  if target is not null then update public.iv_judges set must_change = true, pw_set_at = null where user_id = target and role <> 'admin'; end if;
+  return n;
+end $$;
+revoke all on function public.iv__apply_default(uuid) from public;
+revoke all on function public.iv__apply_default(uuid) from anon, authenticated;
+
+-- 到了預定時間（面試日早上）而尚未開放：自動開放。由登入頁載入名單時觸發，毋須任何人操作。
+create or replace function public.iv__auto_open() returns void
+language plpgsql security definer set search_path = public, extensions as $$
+declare t timestamptz;
+begin
+  if (select login_open from public.iv_settings where id = 1) then return; end if;
+  select auto_open_at into t from public.iv_secret where id = 1;
+  if t is null or clock_timestamp() < t then return; end if;
+  perform public.iv__apply_default(null);
+  update public.iv_settings set login_open = true, login_opened_at = clock_timestamp() where id = 1 and not login_open;
+end $$;
+revoke all on function public.iv__auto_open() from public;
+revoke all on function public.iv__auto_open() from anon, authenticated;
+
+-- 登入頁的名單（未登入可讀）：只有座號、顯示名稱、帳號名稱、時段；不含任何同學資料或密碼狀態。
+create or replace function public.iv_login_list() returns jsonb
+language plpgsql volatile security definer set search_path = public, extensions as $$
+declare o jsonb;
+begin
+  begin perform public.iv__auto_open(); exception when others then null; end;
+  select jsonb_build_object(
+    'open', (select login_open from public.iv_settings where id = 1),
+    'opens_at', (select auto_open_at from public.iv_secret where id = 1),
+    'judges', coalesce((select jsonb_agg(jsonb_build_object('seat', j.seat, 'name', j.display_name, 'u', j.username, 'session', j.session) order by j.seat)
+                         from public.iv_judges j where j.active), '[]'::jsonb)) into o;
+  return o;
+end $$;
+revoke all on function public.iv_login_list() from public;
+grant execute on function public.iv_login_list() to anon, authenticated;
+
+-- 以服務密鑰（只存在於管理員電腦上的工具）呼叫時，視為管理員
+create or replace function public.iv__is_service() returns boolean
+language sql stable as $$
+  select coalesce(nullif(current_setting('request.jwt.claim.role', true), ''),
+                  (nullif(current_setting('request.jwt.claims', true), '')::jsonb) ->> 'role', '') = 'service_role';
+$$;
+
+-- 管理員：立即開放評審登入（把尚未自設密碼的評審設為預設密碼）
+create or replace function public.iv_open_login() returns int
+language plpgsql security definer set search_path = public, extensions as $$
+declare n int;
+begin
+  if not (public.iv_is_admin() or public.iv__is_service()) then raise exception '只限管理員' using errcode = '42501'; end if;
+  n := public.iv__apply_default(null);
+  update public.iv_settings set login_open = true, login_opened_at = coalesce(login_opened_at, clock_timestamp()) where id = 1;
+  return n;
+end $$;
+revoke all on function public.iv_open_login() from public;
+revoke all on function public.iv_open_login() from anon;
+grant execute on function public.iv_open_login() to authenticated, service_role;
+
+-- 管理員：把某位評審的密碼重設為預設密碼（例如評審忘記了自己設定的密碼）
+create or replace function public.iv_reset_pw(target uuid) returns int
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not (public.iv_is_admin() or public.iv__is_service()) then raise exception '只限管理員' using errcode = '42501'; end if;
+  if target is null then raise exception '未指定評審'; end if;
+  return public.iv__apply_default(target);
+end $$;
+revoke all on function public.iv_reset_pw(uuid) from public;
+revoke all on function public.iv_reset_pw(uuid) from anon;
+grant execute on function public.iv_reset_pw(uuid) to authenticated, service_role;
+
+-- 評審：設定了自己的密碼後回報。資料庫會核實密碼確實已不是預設密碼，才解除「首次登入」限制。
+create or replace function public.iv_password_changed() returns boolean
+language plpgsql security definer set search_path = public, extensions as $$
+declare pw text; h text;
+begin
+  if auth.uid() is null then return false; end if;
+  if not exists (select 1 from public.iv_judges where user_id = auth.uid() and active and must_change) then return true; end if;
+  if not (select login_open from public.iv_settings where id = 1) then raise exception '評審登入尚未開放'; end if;
+  select default_pw into pw from public.iv_secret where id = 1;
+  select encrypted_password into h from auth.users where id = auth.uid();
+  if h is null or pw is null or h = crypt(pw, h) then raise exception '請先設定一個與預設密碼不同的新密碼'; end if;
+  update public.iv_judges set must_change = false, pw_set_at = clock_timestamp() where user_id = auth.uid();
+  return true;
+end $$;
+revoke all on function public.iv_password_changed() from public;
+revoke all on function public.iv_password_changed() from anon;
+grant execute on function public.iv_password_changed() to authenticated;
+
 -- 伺服器時間：評審裝置的時鐘如果不準，計時列會自動以伺服器時間校正
 create or replace function public.iv_now() returns timestamptz language sql volatile as $$ select clock_timestamp() $$;
 revoke all on function public.iv_now() from public;

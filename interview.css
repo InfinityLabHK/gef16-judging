@@ -317,3 +317,8 @@ body.compact .lv button{min-height:46px}
 @media (max-width:430px){.brand{display:none}.top-in{gap:4px;padding:8px 8px}.tabs{margin-left:0}.tab{padding:7px 7px;font-size:.92em}.top-r{gap:5px}.sync{font-size:.76em;padding:3px 7px}.top-r .btn.sm{padding:4px 8px}}
 /* 連按兩下不放大畫面（iPhone／iPad 連續按評分鍵時常見） */
 button,.btn,.tab,.row,.chip,summary,label,select,a{touch-action:manipulation}
+/* 登入頁名字選單 */
+select.whosel{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:1.05em;color:var(--ink);font-family:inherit}
+/* 數學建模頁 */
+.pbar{display:inline-block;vertical-align:middle;width:160px;height:10px;background:var(--line2);border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px}
+.pnum{display:inline-block;width:52px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:.92em}

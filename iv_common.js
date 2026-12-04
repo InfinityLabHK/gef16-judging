@@ -157,5 +157,22 @@ function slotState(slot){ // slot "09:00-09:10" → past / now / next
   const t=slotSec(slot);
   if(n.sec<t[0])return "next";if(n.sec>=t[1])return "past";return "now";
 }
-window.IV={syncClock,setSkew,skew:()=>skew,fitAdditive,reliability,itemStats,pearson,clockState,pace,slotSec,nowMs,setNowOffset,mmss,EVENT,DEFAULT_RUBRIC,DIM_LABEL,rubricOf,maxInterview,maxFinance,interviewScore,financeLevel,financePoints,fmt,esc,hkNow,slotState};
+/* ---------- 數學建模：把握度與情景分析（決策輔助；不替評審團作決定） ---------- */
+function rng32(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+function topSet(items,N){ // items:[{id,score}] → 首 N 位的 id（同分按 id 排，結果固定）
+  const o=items.filter(x=>x.score!==null&&isFinite(x.score)).slice().sort((x,y)=>y.score-x.score||String(x.id).localeCompare(String(y.id)));
+  const s={};o.slice(0,N).forEach(x=>s[x.id]=1);return s;
+}
+/* 入選把握度：每位同學的分數都有量度誤差（se）。按誤差大小重覆模擬 M 次「如果換一批同樣水平的評審」，
+   統計每位同學有多少次排在首 N 位。固定亂數種子，所以同一批數據每次算出來的結果相同。 */
+function topProb(items,N,M,seed){
+  const it=items.filter(x=>x.score!==null&&isFinite(x.score)),n=it.length,cnt=new Array(n).fill(0),rnd=rng32(seed||161616),v=new Array(n),idx=new Array(n);
+  M=M||4000;
+  for(let m=0;m<M;m++){
+    for(let i=0;i<n;i++){let u1=rnd(),u2=rnd();if(u1<1e-12)u1=1e-12;v[i]=it[i].score+(it[i].se||0)*Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2);idx[i]=i;}
+    idx.sort((x,y)=>v[y]-v[x]);for(let k=0;k<Math.min(N,n);k++)cnt[idx[k]]++;
+  }
+  const out={};it.forEach((x,i)=>out[x.id]=cnt[i]/M);return out;
+}
+window.IV={topSet,topProb,rng32,syncClock,setSkew,skew:()=>skew,fitAdditive,reliability,itemStats,pearson,clockState,pace,slotSec,nowMs,setNowOffset,mmss,EVENT,DEFAULT_RUBRIC,DIM_LABEL,rubricOf,maxInterview,maxFinance,interviewScore,financeLevel,financePoints,fmt,esc,hkNow,slotState};
 })();

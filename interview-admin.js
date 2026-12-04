@@ -69,7 +69,7 @@ function aggregate(){
   rank("totRaw","rankRaw");rank("totAdj","rankAdj");rank("adj","rankInt");
   const jstat=J.map(j=>{const v=pts.filter(p=>p.j===j.user_id).map(p=>p.v),n=v.length,m=n?v.reduce((x,y)=>x+y,0)/n:null;
     const sd=n>1?Math.sqrt(v.reduce((x,y)=>x+Math.pow(y-m,2),0)/(n-1)):null;return {j,n,mean:m,sd,b:b[j.user_id]||0,adjusted:(nJ[j.user_id]||0)>=3};});
-  return {rows,jstat,J,mu,nPts:pts.length,rel,items};
+  return {rows,jstat,J,mu,nPts:pts.length,rel,items,pts,fit};
 }
 function flagsOf(r){
   const f=[],mi=IV.maxInterview(A.rubric),t=A.settings.target||25;
@@ -90,7 +90,7 @@ function flagsOf(r){
 /* ---------- 各分頁 ---------- */
 function render(){
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===A.tab));
-  ({progress:renderProgress,summary:renderSummary,delib:renderDelib,quality:renderQuality,judges:renderJudges,settings:renderSettings,audit:renderAudit})[A.tab]();
+  ({progress:renderProgress,summary:renderSummary,delib:renderDelib,quality:renderQuality,model:renderModel,judges:renderJudges,settings:renderSettings,audit:renderAudit})[A.tab]();
 }
 function lockBanner(){return A.settings.locked?`<div class="banner lock">評分已鎖定：評審不能再修改。可在「評分表及設定」解鎖。</div>`:"";}
 
@@ -132,7 +132,8 @@ function renderProgress(){
     }
   }
   const act=J.filter(j=>A.scores.some(r=>r.user_id===j.user_id)).length;
-  view.innerHTML=lockBanner()+paceHTML()+`<div class="kpis">
+  const lc=A.settings.login_open?"":`<div class="banner warn" id="loginClosed"><b>評審登入尚未開放。</b>到預定時間會自動開放；如要提早，請到「評審」頁按「立即開放評審登入」。</div>`;
+  view.innerHTML=lockBanner()+lc+paceHTML()+`<div class="kpis">
     <div class="kpi"><span>已完成評分（人次）</span><b>${done}<small class="muted" style="font-size:.5em"> / ${expect}</small></b></div>
     <div class="kpi"><span>全日完成率</span><b>${expect?Math.floor(done/expect*100):0}%</b></div>
     <div class="kpi"><span>已面試同學的評分</span><b style="color:${dueEx&&dueDone<dueEx?"var(--warn)":"inherit"}">${dueDone}<small class="muted" style="font-size:.5em"> / ${dueEx}${dueEx&&dueDone>=dueEx?" 齊全":""}</small></b></div>
@@ -319,17 +320,100 @@ function renderQuality(){
   view.innerHTML=html;
 }
 
+/* ---------- 數學建模：入選把握度、排名依據情景、評審穩健性（決策輔助） ---------- */
+function modelCalc(){
+  const g=A.agg,R=A.rubric,mf=IV.maxFinance(R),N=Math.max(1,+A.settings.target||25),rel=g.rel;
+  const rows=g.rows.filter(r=>r.adj!==null&&r.n>0);
+  if(!rel||rows.length<=N)return {ready:false,N,n:rows.length};
+  const basis=A.basis==="int"||!mf?"int":"tot",fin=r=>basis==="tot"?(r.fin||0):0;
+  const cur=rows.map(r=>({id:r.s.id,score:r.adj+fin(r),se:rel.sdResid/Math.sqrt(r.n)}));
+  const P=IV.topProb(cur,N,4000,161616),inNow=IV.topSet(cur,N);
+  // 情景一：家境分比重由 0 至現行滿分
+  const ws=mf?[0,.2,.4,.6,.8,1]:[0],wsets=ws.map(w=>IV.topSet(rows.map(r=>({id:r.s.id,score:r.adj+(r.fin||0)*w})),N));
+  const wDiff=wsets.map(S=>rows.filter(r=>!!S[r.s.id]!==!!wsets[wsets.length-1][r.s.id]).length/2);
+  // 情景二：逐一抽走一位評審，重新校正及排名
+  const loj=[];
+  for(const j of g.J){const sub=g.pts.filter(p=>p.j!==j.user_id);if(sub.length===g.pts.length||sub.length<10)continue;
+    const f=IV.fitAdditive(sub,3),acc={};sub.forEach(p=>{const a=acc[p.s]=acc[p.s]||{t:0,n:0};a.t+=p.v-(f.b[p.j]||0);a.n++;});
+    const S=IV.topSet(rows.filter(r=>acc[r.s.id]).map(r=>({id:r.s.id,score:acc[r.s.id].t/acc[r.s.id].n+fin(r)})),N);
+    loj.push({j,S,diff:rows.filter(r=>!!S[r.s.id]!==!!inNow[r.s.id]).length/2});}
+  const out=rows.map(r=>{const id=r.s.id,p=P[id],wIn=wsets.filter(S=>S[id]).length,lIn=loj.filter(x=>x.S[id]).length;
+    const wState=wIn===wsets.length?"in":wIn===0?"out":"mix",lState=!loj.length?"na":lIn===loj.length?"in":lIn===0?"out":"mix";
+    const firstW=wState==="mix"?ws.filter((w,i)=>!!wsets[i][id]).map(w=>Math.round(w*mf)):null;
+    let verdict="talk";if(p>=.95&&lState!=="mix"&&lState!=="out")verdict="in";else if(p<=.05&&lState!=="mix"&&lState!=="in")verdict="out";
+    return {r,id,score:r.adj+fin(r),se:rel.sdResid/Math.sqrt(r.n),p,inNow:!!inNow[id],wState,firstW,lState,verdict};
+  }).sort((x,y)=>y.score-x.score);
+  out.forEach((x,i)=>x.rank=i+1);
+  return {ready:true,N,basis,mf,rel,rows:out,ws:ws.map(w=>Math.round(w*mf)),wDiff,loj,maxLoj:loj.length?Math.max(...loj.map(x=>x.diff)):0,
+    nIn:out.filter(x=>x.verdict==="in").length,nOut:out.filter(x=>x.verdict==="out").length,nTalk:out.filter(x=>x.verdict==="talk").length,
+    wMix:out.filter(x=>x.wState==="mix")};
+}
+function renderModel(){
+  const m=modelCalc(),mi=IV.maxInterview(A.rubric);A.model=m;
+  let html=`<div class="guide" style="max-width:1180px"><h2 style="margin-top:0">數學建模：這份名單有多可靠？</h2>
+    <p class="muted" style="margin-top:-4px">排名只是一個數字；這一頁用模型回答評審團真正關心的三條問題。模型只提供把握度和情景比較，<b>得獎名單由評審團決定</b>。</p>`;
+  if(!m.ready){view.innerHTML=html+`<div class="banner info">評分數量未足夠建立模型（現有 ${m.n} 位同學有評分；需要多於得獎名額 ${m.N} 位，並有足夠評審完成評分）。面試進行中會自動更新。</div></div>`;return;}
+  const pct=p=>p>=.995?"≥99%":p<=.005?"≤1%":Math.round(p*100)+"%";
+  const vchip={in:'<span class="chip ok">把握高 · 入選</span>',out:'<span class="chip">把握高 · 不入選</span>',talk:'<span class="chip warn">建議討論</span>'};
+  html+=`<div class="toolbar"><label class="small">排名依據 <select id="mBasis" class="dec">${m.mf?`<option value="tot" ${m.basis==="tot"?"selected":""}>總分（面試＋家境 ${m.mf}%）</option>`:""}<option value="int" ${m.basis==="int"?"selected":""}>只計面試分</option></select></label>
+    <span class="small muted">得獎名額 ${m.N} 位（可在「評分表及設定」更改）</span></div>
+  <div class="kpis">
+    <div class="kpi"><span>① 把握高 · 入選</span><b style="color:var(--ok)">${m.nIn}</b><span>位：無論怎樣看都在首 ${m.N} 位</span></div>
+    <div class="kpi"><span>建議討論</span><b style="color:var(--warn)">${m.nTalk}</b><span>位：分數差距小於量度誤差</span></div>
+    <div class="kpi"><span>把握高 · 不入選</span><b>${m.nOut}</b><span>位</span></div>
+    <div class="kpi"><span>② 家境分比重的影響</span><b>${m.mf?m.wMix.length:"—"}</b><span>${m.mf?`位同學的去留取決於家境分佔多少`:"評分表沒有家境分"}</span></div>
+    <div class="kpi"><span>③ 抽走任何一位評審</span><b>${m.loj.length?m.maxLoj:"—"}</b><span>${m.loj.length?"名單最多變動的人數":"評審數目不足"}</span></div></div>
+  <div class="card"><b>怎樣讀：</b>
+    <ul class="dots" style="margin-top:6px">
+    <li><b>① 入選把握度</b>：每位同學的平均分都有誤差（評審團平均分的誤差約 ±${fmt(1.96*m.rel.sem,1)} 分）。模型按這個誤差模擬 4,000 次「換一批同樣水平的評審再評一次」，數出每位同學有多少次排在首 ${m.N} 位。90% 以上可以放心；50% 上下代表與鄰近同學其實分不出高低，值得用商議時間。</li>
+    ${m.mf?`<li><b>② 家境分比重情景</b>：把家境分的滿分由 0 分逐步調到現行的 ${m.mf} 分，看名單怎樣變。「視乎比重」的同學，其去留其實是一個政策選擇，不是面試表現的差別。</li>`:""}
+    <li><b>③ 評審穩健性</b>：逐一抽走一位評審，重新校正寬緊及排名。如果某位同學的去留只取決於某一位評審，會標示出來。</li></ul></div>`;
+  if(m.mf)html+=`<div class="card"><h3><span class="k gold">②</span>家境分比重情景<span class="r">與現行（滿分 ${m.mf} 分）比較，首 ${m.N} 位名單有多少位不同</span></h3>
+    <div class="tablewrap"><table class="grid" id="wTable"><tr><th>家境分滿分</th>${m.ws.map(w=>`<th class="c">${w} 分${w===m.mf?"（現行）":w===0?"（只計面試）":""}</th>`).join("")}</tr>
+    <tr><td>名單變動人數</td>${m.wDiff.map(d=>`<td class="c"><b>${d}</b></td>`).join("")}</tr></table></div>
+    ${m.wMix.length?`<p class="small" style="margin-top:8px"><b>去留視乎比重的 ${m.wMix.length} 位：</b>${m.wMix.map(x=>`#${esc(x.id)} ${esc(x.r.s.data.name)}（${esc(x.r.support==="無"?"無資助":x.r.support||"—")}；家境分滿分為 ${x.firstW.join("、")} 分時入選）`).join("；")}</p>`:`<p class="small muted" style="margin-top:8px">在這批數據下，家境分比重不影響首 ${m.N} 位名單。</p>`}</div>`;
+  html+=`<div class="card"><h3><span class="k">①</span>逐位同學的把握度<span class="r">依「${m.basis==="tot"?"總分":"面試分"}（校正）」排序；虛線以上為首 ${m.N} 位</span></h3>
+    <div class="tablewrap"><table class="grid" id="mTable"><tr><th class="r">排名</th><th>同學</th><th class="r">${m.basis==="tot"?"總分":"面試分"}</th><th class="r">誤差</th><th style="width:230px">入選把握度</th>${m.mf?"<th>家境分比重</th>":""}<th>抽走一位評審</th><th>模型判斷</th></tr>
+    ${m.rows.map(x=>`<tr class="click" data-detail="${esc(x.id)}" style="${x.rank===m.N?"border-bottom:2px dashed var(--gold)":""}"><td class="r"><b>${x.rank}</b></td><td><b>${esc(x.r.s.data.name)}</b> <span class="muted small">#${esc(x.id)}</span></td>
+      <td class="r">${fmt(x.score,1)}</td><td class="r muted">±${fmt(1.96*x.se,1)}</td>
+      <td><div class="pbar"><i style="width:${Math.round(x.p*100)}%;background:${x.p>=.95?"var(--ok)":x.p<=.05?"#c9c3b4":"#e0a94a"}"></i></div><span class="pnum">${pct(x.p)}</span></td>
+      ${m.mf?`<td class="small">${x.wState==="in"?"全部情景入選":x.wState==="out"?"全部情景不入選":'<span class="chip warn">視乎比重</span>'}</td>`:""}
+      <td class="small">${x.lState==="na"?"—":x.lState==="in"?"穩定入選":x.lState==="out"?"穩定不入選":'<span class="chip warn">會改變</span>'}</td><td>${vchip[x.verdict]}</td></tr>`).join("")}</table></div>
+    <p class="small muted" style="margin-top:8px">方法：以加法模型（分數＝整體平均＋同學實力＋評審寬緊＋誤差）估計每位同學的校正分及其標準誤（誤差 SD ${fmt(m.rel.sdResid,1)} 分 ÷ √評審數）；把握度以蒙地卡羅模擬 4,000 次計算（固定亂數種子，結果可重現）；評審穩健性為逐一剔除一位評審後重新估計。模擬假設各同學的誤差互相獨立、近似常態，數值為近似值。「把握高」＝把握度 ≥95%（或 ≤5%）而且抽走任何一位評審結果不變。</p></div></div>`;
+  view.innerHTML=html;
+  $("#mBasis").onchange=e=>{A.basis=e.target.value;render();};
+  view.querySelectorAll("[data-detail]").forEach(t=>t.onclick=()=>openDetail(t.dataset.detail));
+}
+
 function renderJudges(){
   const g=A.agg,st={};g.jstat.forEach(x=>st[x.j.user_id]=x);
-  view.innerHTML=`<div class="banner info">可即時更改評審的時段、是否評分及啟用狀態（例如有評審臨時全日出席，把「時段」改為全日，對方重新載入即可看到另一時段的同學）。帳號及密碼的建立由管理腳本處理，不在網站上進行。</div>
-  <div class="tablewrap"><table class="grid"><tr><th>座號</th><th>顯示名稱</th><th>帳號</th><th>時段</th><th class="c">評分</th><th class="c">啟用</th><th>角色</th><th class="r">已評</th><th class="r">平均分</th><th class="r">標準差</th><th class="r">寬緊（＋較寬）</th></tr>
+  const open=!!A.settings.login_open,pend=A.judges.filter(j=>j.active&&j.must_change),setN=A.judges.filter(j=>j.active&&j.role!=="admin"&&!j.must_change).length,allN=A.judges.filter(j=>j.active&&j.role!=="admin").length;
+  const hm=t=>{try{return new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(t));}catch(e){return "";}};
+  view.innerHTML=`<div class="card" id="loginCard" style="border-color:${open?"var(--line)":"var(--gold)"};background:${open?"#fff":"var(--gold-bg)"}">
+    <h3><span class="k ${open?"":"gold"}">登</span>評審登入<span class="r">評審在登入頁選自己的名字，首次用預設密碼登入，之後必須設定自己的密碼</span></h3>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      ${open?`<span class="chip ok" style="font-size:1em">已開放${A.settings.login_opened_at?"（"+esc(hm(A.settings.login_opened_at))+"）":""}</span><span>已設定自己密碼：<b>${setN}</b> / ${allN} 位${pend.length?"；尚未登入："+esc(pend.map(j=>j.display_name).join("、")):""}</span>`
+            :`<span class="chip warn" style="font-size:1em">尚未開放</span><span id="openAt">到預定時間會自動開放；未開放前，預設密碼不能使用。</span><button class="btn primary" id="openLoginBtn">立即開放評審登入</button>`}
+    </div>
+    <div class="small muted" style="margin-top:8px">評審忘記了自己設定的密碼：在下表按該評審的「重設密碼」，對方即可再用預設密碼登入並重新設定。預設密碼只由大會口頭或在紙本告知評審，不會在網站顯示。</div></div>
+  <div class="banner info">可即時更改評審的時段、是否評分及啟用狀態（例如有評審臨時全日出席，把「時段」改為全日，對方重新載入即可看到另一時段的同學）。</div>
+  <div class="tablewrap"><table class="grid"><tr><th>座號</th><th>顯示名稱</th><th>帳號</th><th>密碼</th><th>時段</th><th class="c">評分</th><th class="c">啟用</th><th>角色</th><th class="r">已評</th><th class="r">平均分</th><th class="r">標準差</th><th class="r">寬緊（＋較寬）</th></tr>
   ${A.judges.map(j=>{const x=st[j.user_id]||{};return `<tr><td><input class="inline-in" type="number" style="width:64px" data-j="${j.user_id}" data-f="seat" value="${esc(j.seat)}"></td>
     <td><input class="inline-in" style="width:220px" data-j="${j.user_id}" data-f="display_name" value="${esc(j.display_name)}"></td><td class="muted">${esc(j.username)}</td>
+    <td class="nowrap">${j.role==="admin"?'<span class="muted small">沿用原有</span>':(j.must_change?`<span class="chip ${open?"warn":""}">${open?"未登入（預設密碼）":"待開放"}</span>`:`<span class="chip ok">已設定${j.pw_set_at?" "+esc(hm(j.pw_set_at)):""}</span>`)+` <button class="btn sm" data-resetpw="${j.user_id}">重設密碼</button>`}</td>
     <td><select class="dec" data-j="${j.user_id}" data-f="session">${["AM","PM","ALL"].map(o=>`<option value="${o}" ${j.session===o?"selected":""}>${sessLabel[o]}</option>`).join("")}</select></td>
     <td class="c"><input type="checkbox" data-j="${j.user_id}" data-f="scoring" ${j.scoring!==false?"checked":""}></td>
     <td class="c"><input type="checkbox" data-j="${j.user_id}" data-f="active" ${j.active?"checked":""}></td><td>${j.role==="admin"?"管理員":"評審"}</td>
     <td class="r">${x.n||0}</td><td class="r">${fmt(x.mean,1)}</td><td class="r">${fmt(x.sd,1)}</td><td class="r">${x.adjusted?(x.b>0?"+":"")+fmt(x.b,1):'<span class="muted small">未校正</span>'}</td></tr>`;}).join("")}
   </table></div><p class="small muted">「寬緊」＝該評審的評分整體上比全體評審高（＋）或低（－）多少分；匯總表的「校正」欄已把這個差異扣除。評分少於 3 位的評審暫不校正。這一頁只供管理員參考，評審之間互相看不到對方的評分。</p>`;
+  const ob=$("#openLoginBtn");
+  if(ob){ob.onclick=async()=>{if(!confirm("立即開放評審登入？\n\n開放後，尚未設定自己密碼的評審可用預設密碼登入（登入後必須立即設定自己的密碼）。建議在評審到場前才開放。"))return;
+      ob.disabled=true;try{const n=await API.req("rpc/iv_open_login",{method:"POST",body:{}});await loadAll(false);render();toast("已開放評審登入（"+n+" 個帳號套用預設密碼）");}catch(e){ob.disabled=false;toast("未能開放："+e.message);}};
+    API.req("rpc/iv_login_list",{method:"POST",body:{}}).then(d=>{const el=$("#openAt");if(el&&d&&d.opens_at){el.textContent="將於 "+new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(d.opens_at))+" 自動開放；未開放前，預設密碼不能使用。";}
+      if(d&&d.open&&!A.settings.login_open)loadAll(false).then(render);}).catch(()=>{});}
+  view.querySelectorAll("[data-resetpw]").forEach(b=>b.onclick=async()=>{const j=A.judges.find(x=>x.user_id===b.dataset.resetpw);
+    if(!confirm("把「"+j.display_name+"」的密碼重設為預設密碼？\n\n對方現有的密碼會失效；他／她要用預設密碼再登入，並重新設定自己的密碼。已有的評分不受影響。"))return;
+    b.disabled=true;try{await API.req("rpc/iv_reset_pw",{method:"POST",body:{target:j.user_id}});await loadAll(false);render();toast("已重設「"+j.display_name+"」的密碼為預設密碼");}catch(e){b.disabled=false;toast("未能重設："+e.message);}});
 }
 
 function renderSettings(){

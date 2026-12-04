@@ -6,19 +6,21 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>閃耀之星 · 面試評審</title>
-<link rel="stylesheet" href="interview.css?v=iv1.3">
+<link rel="stylesheet" href="interview.css?v=iv1.4">
 </head>
 <body>
 <div id="login" class="login hidden">
   <form class="login-card" id="loginForm" autocomplete="on">
     <div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h1>「閃耀之星」面試評審</h1>
-    <div class="sub">資優教育基金 · 第十六屆（2026–2027）才華拓展獎學金<br>請用大會派發的評審帳號登入。</div>
-    <label class="field"><span>帳號</span><input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <div class="sub">資優教育基金 · 第十六屆（2026–2027）才華拓展獎學金<br>請選擇你的名字，輸入密碼登入。</div>
+    <label class="field hidden" id="whoField"><span>你的名字</span><select id="whoSel" class="whosel"></select></label>
+    <label class="field" id="uField"><span>帳號</span><input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
     <label class="field"><span>密碼</span><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
     <label class="small muted" style="display:flex;gap:6px;align-items:center;margin:-4px 0 12px"><input type="checkbox" id="showPw"> 顯示密碼</label>
     <button class="btn primary block" id="loginBtn" type="submit">登入</button>
     <div class="err" id="loginErr" role="alert"></div>
+    <div class="small muted hidden" id="loginHint" style="margin-bottom:8px"></div>
     <div class="small muted">本頁資料只供獲委任的面試評審使用，請勿轉發或截圖外傳。</div>
   </form>
 </div>
@@ -52,7 +54,7 @@
 
 <script src="config.js"></script>
 <script src="api.js"></script>
-<script src="iv_common.js?v=iv1.3"></script>
-<script src="interview.js?v=iv1.3"></script>
+<script src="iv_common.js?v=iv1.4"></script>
+<script src="interview.js?v=iv1.4"></script>
 </body>
 </html>
