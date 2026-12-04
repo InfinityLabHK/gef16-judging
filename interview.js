@@ -346,7 +346,7 @@ function renderStudent(sid){
     ${(d.acts||[]).length?`<details><summary>活動及服務（${d.acts.length} 項）</summary><ul class="dots small">${d.acts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></details>`:""}
     <details><summary>自薦文章全文${d.essay_chars?`（約 ${d.essay_chars} 字）`:""}</summary><div class="orig">${esc(d.essay_text||"（沒有資料）")}</div></details>
     <details><summary>推薦人評語全文</summary><div class="orig">${esc(d.rec_text||"（申請檔案內沒有推薦評語文字）")}</div></details>
-    <div class="small muted" style="margin-top:10px">速覽、要點及參考提問由 AI 根據申請表內容整理並經人手抽查，只作輔助；如與申請表原文有出入，以原文為準。AI 不評分、不排名。</div></div>`;
+    <div class="small muted" style="margin-top:10px">速覽、要點及參考提問由 AI 根據申請表內容整理（編號及姓名已由程式與面試名單逐一核對），只作輔助；如與申請表原文有出入，以原文為準。AI 不評分、不排名。</div></div>`;
   html+=`</div><div>${scorePanelHTML(s,row)}</div></div>`;
   view.innerHTML=html;
   $("#totals").innerHTML=totalsHTML(s,row);
@@ -495,7 +495,7 @@ function renderGuide(){
     <li>每位同學不多於十分鐘：建議每位評審問一條，由主持控制時間。</li>
   </ul></div>
   <h2>關於 AI 整理的內容</h2>
-  <div class="card"><p>「30 秒速覽」、要點及參考提問由 AI 根據同學的申請表（自薦文章、推薦評語、活動及獎項紀錄）整理，並經人手抽查。它的作用是替評審省下翻表時間，把心思留給與同學交流。</p>
+  <div class="card"><p>「30 秒速覽」、要點及參考提問由 AI 根據同學的申請表（自薦文章、推薦評語、活動及獎項紀錄）整理；編號及姓名已由程式與面試名單逐一核對。它的作用是替評審省下翻表時間，把心思留給與同學交流。</p>
     <ul class="dots"><li>AI <b>不評分、不排名、不作入選建議</b>；所有判斷由評審作出。</li><li>如與申請表原文有出入，以原文為準（每位同學頁底可展開文章及評語全文）。</li><li>參考提問按不同評審的專業背景分配，目的是讓評審團合起來問得更闊、更深；題目只是起點，歡迎追問。</li></ul></div>
   <h2>資料保密</h2>
   <div class="card"><p>本頁內容屬同學的個人資料，只供獲委任的面試評審於評審期間使用。請勿截圖、轉發或向評審團以外人士透露。面試完結後大會將鎖定評分，並於評審期後刪除雲端的同學資料。</p></div>
