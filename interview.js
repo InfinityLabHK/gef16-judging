@@ -575,8 +575,10 @@ $("#loginForm").addEventListener("submit",async e=>{
   try{const sel=$("#whoSel"),useSel=!$("#whoField").classList.contains("hidden")&&sel.value&&sel.value!=="__other";
     const u=(useSel?sel.value:$("#u").value).trim(),pw=$("#p").value;
     if(!u){er.textContent=$("#whoField").classList.contains("hidden")?"請輸入帳號":"請先選擇你的名字";return;}
-    try{await API.login(u,pw);}catch(e1){ // 密碼前後誤加空格（手機鍵盤常見）：自動去掉再試一次
-      if(pw.trim()!==pw&&/invalid|credentials/i.test(String(e1&&e1.message||"")))await API.login(u,pw.trim());else throw e1;}
+    try{await API.login(u,pw);}catch(e1){const bad=/invalid|credentials/i.test(String(e1&&e1.message||""));
+      if(bad&&LOGIN.open===false){await loadLoginList();if(LOGIN.open)await API.login(u,pw.trim());else throw e1;} // 登入頁是開放前打開的：重新檢查是否已到開放時間，再試一次
+      else if(bad&&pw.trim()!==pw)await API.login(u,pw.trim()); // 密碼前後誤加空格（手機鍵盤常見）：自動去掉再試一次
+      else throw e1;}
     try{localStorage.setItem("iv_user",u);}catch(_){}
     $("#p").value="";$("#showPw").checked=false;$("#p").type="password";await load();}
   catch(err){const m=String(err&&err.message||"");er.textContent=/rate limit|too many|429/i.test(m)?"登入次數太頻密，請等一分鐘再試":/invalid|credentials/i.test(m)?("密碼不正確。請留意大小寫，可勾選「顯示密碼」核對"+(LOGIN.open===false?"；評審登入尚未開放，預設密碼暫時未能使用":"；首次登入請用大會提供的預設密碼，忘記密碼請找大會職員")+"。"):/fetch|network/i.test(m)?"連不上伺服器，請檢查網絡":"未能登入："+m;show("login");}

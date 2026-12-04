@@ -203,6 +203,13 @@ def do_smoke(E, xlsx):
                 st, r20, _ = call(E, "POST", "/rest/v1/rpc/iv_reset_pw", {"target": uid}); chk(st == 200 and r20 == 1, "管理功能可把評審密碼設為預設密碼（資料庫函數）", (st, r20))
                 rnd = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(14))
                 st, r21 = user_call(tok, "PUT", "/auth/v1/user", {"password": rnd}); chk(st == 200, "評審可自行設定新密碼（登入服務接受）", (st, r21))
+                rq = urllib.request.Request(E["SUPABASE_URL"].rstrip("/") + "/auth/v1/token?grant_type=refresh_token", method="POST", headers={"apikey": pub, "Content-Type": "application/json"}, data=json.dumps({"refresh_token": sess.get("refresh_token")}).encode("utf-8"))
+                try:
+                    with urllib.request.urlopen(rq, timeout=60) as r: s2 = json.loads(r.read().decode("utf-8"))
+                    tok2 = s2.get("access_token"); st, r24 = user_call(tok2, "GET", "/rest/v1/iv_judges?select=username") if tok2 else (0, None)
+                    chk(bool(tok2) and st == 200 and len(r24) == 1, "設定密碼後，原有登入狀態可繼續續期（評審不會被登出）", (st, r24))
+                    if tok2: tok = tok2
+                except urllib.error.HTTPError as e2: chk(False, "設定密碼後，原有登入狀態可繼續續期（評審不會被登出）", e2.read().decode("utf-8", "replace"))
                 st, s0, _ = call(E, "GET", "/rest/v1/iv_settings?select=login_open&id=eq.1")
                 st, r22 = user_call(tok, "POST", "/rest/v1/rpc/iv_password_changed", {})
                 if s0 and s0[0]["login_open"]:
@@ -346,6 +353,20 @@ def do_openlogin(E):
     if st >= 300: sys.exit(f"未能開放（{st}）：{res}")
     print(f"已開放評審登入；{res} 個帳號套用預設密碼"); do_loginstate(E)
 
+def do_forcedefault(E):
+    """後備方案：如資料庫函數套用的預設密碼登不入，改由登入服務的管理介面直接設定（必定兼容）。
+    只影響尚未自設密碼的評審；同時把評審登入標記為已開放。"""
+    st, x, _ = call(E, "GET", "/rest/v1/iv_secret?select=default_pw&id=eq.1")
+    if not x: sys.exit("尚未設定預設密碼（請先執行 firstlogin）")
+    st, j, _ = call(E, "GET", "/rest/v1/iv_judges?select=user_id,username&must_change=eq.true&active=eq.true&role=neq.admin")
+    n = 0
+    for r in j or []:
+        st, res, _ = call(E, "PUT", f"/auth/v1/admin/users/{r['user_id']}", {"password": x[0]["default_pw"]})
+        if st >= 300: print(f"  ✗ {r['username']}（{st}）{str(res)[:80]}")
+        else: n += 1
+    call(E, "PATCH", "/rest/v1/iv_settings?id=eq.1", {"login_open": True, "login_opened_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}, {"Prefer": "return=minimal"})
+    print(f"已經由管理介面為 {n} 個帳號設定預設密碼，並開放評審登入。"); do_loginstate(E)
+
 def do_resetpw(E, username):
     st, j, _ = call(E, "GET", "/rest/v1/iv_judges?select=user_id,display_name,role&username=eq." + urllib.parse.quote(username))
     if not j: sys.exit("找不到帳號 " + username)
@@ -389,6 +410,7 @@ if __name__ == "__main__":
         elif cmd == "loginstate": do_loginstate(E)
         elif cmd == "openlogin": do_openlogin(E)
         elif cmd == "resetpw": do_resetpw(E, sys.argv[3])
+        elif cmd == "forcedefault": do_forcedefault(E)
         elif cmd == "backup": do_backup(E, sys.argv[3])
         elif cmd == "purge": do_purge(E)
         else: print(__doc__)

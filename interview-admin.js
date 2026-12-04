@@ -556,7 +556,8 @@ async function start(){
   show("app");render();
   IV.syncClock(API).then(()=>{if(A.tab==="progress")render();});
   if(!A.clockTimer)A.clockTimer=setInterval(()=>IV.syncClock(API),15*60000);
-  if(!A.timer)A.timer=setInterval(async()=>{if(document.hidden||A.editing||document.querySelector(".drawer"))return;if(A.tab==="progress"||A.tab==="summary"||A.tab==="quality"){const y=window.scrollY;if(await loadAll(false)){render();window.scrollTo(0,y);}}},20000);
+  if(!A.timer)A.timer=setInterval(async()=>{if(document.hidden||A.editing||document.querySelector(".drawer"))return;if(!A.settings.login_open){try{await API.req("rpc/iv_login_list",{method:"POST",body:{}});}catch(e){}} // 到了預定時間即自動開放評審登入
+    if(A.tab==="progress"||A.tab==="summary"||A.tab==="quality"||A.tab==="model"||(A.tab==="judges"&&!A.settings.login_open)){const y=window.scrollY;if(await loadAll(false)){render();window.scrollTo(0,y);}}},20000);
 }
 window.IV_ADMIN_STATE=()=>A;
 if(!API||!API.configured()){show("loading");$("#loadingMsg").textContent="尚未設定伺服器（config.js）";}
