@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>閃耀之星 · 面試評審</title>
+<link rel="stylesheet" href="interview.css?v=iv1.2">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>「閃耀之星」面試評審</h1>
+    <div class="sub">資優教育基金 · 第十六屆（2026–2027）才華拓展獎學金<br>請用大會派發的評審帳號登入。</div>
+    <label class="field"><span>帳號</span><input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label class="field"><span>密碼</span><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label class="small muted" style="display:flex;gap:6px;align-items:center;margin:-4px 0 12px"><input type="checkbox" id="showPw"> 顯示密碼</label>
+    <button class="btn primary block" id="loginBtn" type="submit">登入</button>
+    <div class="err" id="loginErr" role="alert"></div>
+    <div class="small muted">本頁資料只供獲委任的面試評審使用，請勿轉發或截圖外傳。</div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top"><div class="top-in">
+    <div class="brand"><span class="star">★</span><span class="bt">閃耀之星</span><small>面試評審</small></div>
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-go="#/">時間表</button>
+      <button class="tab" data-go="#/mine">我的評分</button>
+      <button class="tab" data-go="#/guide">評審指南</button>
+    </nav>
+    <div class="top-r">
+      <span class="sync" id="sync">已儲存</span>
+      <span class="who" id="who"></span>
+      <button class="btn sm ghost" id="menuBtn" aria-label="選單">選單</button>
+    </div>
+  </div></header>
+  <div class="livebar hidden" id="liveBar"></div>
+  <main class="wrap" id="view"></main>
+  <div class="wm hidden" id="wm" aria-hidden="true"></div>
+</div>
+<div class="welcome hidden" id="welcome"></div>
+
+<div id="loading" class="login"><div class="login-card" style="text-align:center">
+  <div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="loadingMsg">正在載入…</div>
+  <div class="err" id="loadingErr"></div>
+  <button class="btn hidden" id="retryBtn">重試</button>
+</div></div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="iv_common.js?v=iv1.2"></script>
+<script src="interview.js?v=iv1.2"></script>
+</body>
+</html>
