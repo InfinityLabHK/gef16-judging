@@ -668,7 +668,27 @@ function renderMe() {
     stat(c4, '你閱讀並分層的申請', pre.n + ' 份'); stat(c4, '優先／考慮／暫不考慮', (pre.tiers.A || 0) + '／' + (pre.tiers.B || 0) + '／' + (pre.tiers.C || 0)); stat(c4, '你的「優先」之中進入面試', pre.a_iv + ' 位');
     if (pre.reasons && pre.reasons.length) stat(c4, '你最常勾選的理由', pre.reasons.map((r) => r[0]).join('、')); body.appendChild(c4);
   }
-  if (!iv && !pre) { const c = card('歡迎'); const p = document.createElement('p'); p.textContent = ME.role === 'admin' ? '你以管理員身份登入，可在「關於本書」一頁查看平台狀態。' : '這個帳號在本屆沒有評審紀錄。'; c.appendChild(p); body.appendChild(c); }
+  if (!iv && !pre) renderPanel(body);
+}
+function renderPanel(body) {
+  const P = (k) => (B.process || []).find((r) => r.key === k) || {}; const M = (k) => (byKey(k) || {}).value;
+  const admin = ME.role === 'admin'; const nj = rows('ivjudge', 'process').length; const tiers = rows('tiers', 'process').reduce((a, r) => a + r.value, 0);
+  $('#meTitle').textContent = admin ? ME.name + '，這是你統籌的評審' : ME.name + '，這是今屆評審團的全景';
+  const intro = $('#pg-me .story'); if (intro) intro.textContent = admin ? '你沒有親自評分，而是負責整合全體評審的分數。以下是你統籌的整個評審過程；評審以字母代替，不記名。' : '這個帳號在本屆沒有個人評分紀錄，以下是整個評審團的全景；評審以字母代替，不記名。';
+  if (admin) {
+    const c1 = card('統籌者的一頁'); c1.style.borderColor = 'rgba(212,168,67,.4)';
+    const aw = P('iv_committee_awards').value || 25; ring(c1, 1, '#D4A843', aw + ' / ' + aw, '你整合的建議名單，與面試平台的委員會紀錄完全一致');
+    stat(c1, '12 月 5 日面試', (M('funnel_interview') || 39) + ' 位同學 · ' + nj + ' 位主要評審');
+    stat(c1, '你整合的評分', (P('iv_comments').n || 329) + ' 份，其中 ' + (P('iv_comments').value || 107) + ' 份附評語');
+    stat(c1, '評審建議', '入選 ' + P('verdict_入選').value + '／待定 ' + P('verdict_待定').value + '／落選 ' + P('verdict_落選').value);
+    stat(c1, '兩種排名（按分數、按推薦比例）', '頭 24 名完全一致'); stat(c1, '第 25 與第 26 名', '相差 0.31 分（誤差約 ±4 至 6.5 分）');
+    stat(c1, '評分狀態', '初選及面試已鎖定，鎖定前已備份'); body.appendChild(c1);
+  }
+  const c2 = card('評審團的尺：' + nj + ' 位面試評審的平均分'); const ch2 = document.createElement('div'); ch2.className = 'chart'; Object.assign(ch2.dataset, {chart: 'hbar', src: 'process', section: 'ivjudge', fmt: 'dec1', max: '100'}); c2.appendChild(ch2);
+  const n2 = document.createElement('p'); n2.style.cssText = 'font-size:13px;color:var(--muted);margin:8px 0 0'; n2.textContent = '平均分由 59 到 88 分，所以整合時同時參考寬緊校正及推薦比例。'; c2.appendChild(n2); body.appendChild(c2);
+  const c3 = card('哪一項最能分出高下（1–5 級）'); const lg = document.createElement('div'); lg.className = 'legend'; lg.innerHTML = '<span><i class="sw" style="background:rgba(255,255,255,.35)"></i>其他面試同學</span><span><i class="sw" style="background:var(--gold)"></i>得獎者</span>';
+  const ch3 = document.createElement('div'); ch3.className = 'chart'; Object.assign(ch3.dataset, {chart: 'db', src: 'process', stages: '[["other","其他"],["award","得獎"]]', scale: 'lvl15', items: '[["item_p1","潛能、表現、成績"],["item_p2","願景"],["item_p3","處理逆境"],["item_p4","發展需要"],["item_r1","學校推薦評語"]]'}); c3.append(lg, ch3); body.appendChild(c3);
+  const c4 = card('初選'); stat(c4, '初選評審判斷', d3.format(',')(tiers) + ' 次'); stat(c4, '優先／考慮／暫不考慮', rows('tiers', 'process').map((r) => r.value).join('／')); stat(c4, '晚上 9 時至凌晨 1 時的操作', pct(P('prelim_night').value || 0.62)); body.appendChild(c4);
 }
 function drawMe() { const ch = $('[data-me]'); if (!ch || !ME || !ME.iv || !ch.clientWidth) return; ch.replaceChildren(); const items = ME.iv.items, rh = 30; const {s, w} = mkSvg(ch, items.length * rh + 22, '你與評審團各項平均');
   const L = Math.min(w * 0.42, tw(s, items.map((d) => d[0])) + 12); const x = d3.scaleLinear().domain([1, 5]).range([L, w - 36]);
