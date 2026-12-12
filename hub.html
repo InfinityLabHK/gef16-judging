@@ -129,6 +129,19 @@ svg text{font-family:inherit}
 .cq{padding:10px 14px;border-bottom:1px dashed var(--line);font-size:14px}.cq b{color:var(--gold2);margin-right:8px}
 .copt{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}.copt span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:var(--panel2)}
 @media (max-width:520px){.crow,.cbar,.cmphead{grid-template-columns:72px 1fr 1fr;gap:6px}.crow{font-size:13px;padding:9px 10px}.cmphead b{font-size:20px}}
+.cglance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.cglance>div{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--panel)}
+.cglance .k{font-size:12px;color:var(--muted)}
+.cglance .v{display:flex;justify-content:space-between;gap:6px;margin-top:4px;font-variant-numeric:tabular-nums}
+.cglance .v span{font-size:15px;font-weight:700;color:var(--gold2)}.cglance .v span+span{color:#8FE0D4}
+.cglance.hi>div:first-child{border-color:var(--coral);background:rgba(231,111,81,.12)}
+.cfb{margin:18px 0;border:1px solid rgba(212,168,67,.5);border-radius:16px;padding:14px;background:rgba(212,168,67,.06)}
+.cfb h3{margin:0 0 6px;font-size:17px}.cfb p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.cfb input,.cfb textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font:inherit;font-size:15px;margin-bottom:8px}
+.cfb textarea{min-height:90px}
+.cfb .btns{display:flex;gap:8px;flex-wrap:wrap}.cfb .btns button{flex:1;min-width:140px}
+.cfb .ok2{font-size:13px;color:#8FE0A8;min-height:18px;margin-top:6px}
+@media (max-width:520px){.cglance{grid-template-columns:repeat(2,1fr)}}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .do{list-style:none;padding:0;margin:0}
 .do li{padding:8px 0 8px 28px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
@@ -468,7 +481,7 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const ub64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
 let B = null, ME = null, ENC = null;
-async function loadEnc() { if (ENC) return ENC; const r = await fetch('hub-data.enc.json?v=3', {cache: 'no-store'}); if (!r.ok) throw new Error('資料未能載入'); ENC = await r.json(); return ENC; }
+async function loadEnc() { if (ENC) return ENC; const r = await fetch('hub-data.enc.json?v=4', {cache: 'no-store'}); if (!r.ok) throw new Error('資料未能載入'); ENC = await r.json(); return ENC; }
 async function decryptBundle(rawKey) { const e = await loadEnc(); const k = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']); const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.b.n)}, k, ub64(e.b.c)); return JSON.parse(new TextDecoder().decode(pt)); }
 async function guestKey(code) { const e = await loadEnc(); const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']); const gk = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: ub64(e.salt), iterations: e.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']); return new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.gw.n)}, gk, ub64(e.gw.c))); }
 async function login(user, pw) {
@@ -714,12 +727,22 @@ function renderCmp() {
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const head = el('div', 'cmphead'); head.appendChild(el('div', '', '')).style.visibility = 'hidden';
   C.c.forEach(([id, tag]) => { const d = el('div'); d.append(el('b', '', id), el('span', '', tag)); head.appendChild(d); }); body.appendChild(head);
+  if (C.g) { const g = el('div', 'cglance hi'); C.g.forEach(([k, a, b]) => { const d = el('div'); const v = el('div', 'v'); v.append(el('span', '', a), el('span', '', b)); d.append(el('div', 'k', k), v); g.appendChild(d); }); body.appendChild(g); const lg = el('p', 'lblm', '左為 ' + C.c[0][0] + '（金色），右為 ' + C.c[1][0] + '（綠色）'); lg.style.cssText = 'font-size:12px;margin:2px 0 8px'; body.appendChild(lg); }
   C.s.forEach((s) => { const sec = el('div', 'cmpsec' + (s.hi ? ' hi' : '')); sec.appendChild(el('h3', '', s.h));
     (s.r || []).forEach((r) => { const row = el('div', 'crow'); row.append(el('div', 'l', r[0]), el('div', '', r[1]), el('div', '', r[2])); sec.appendChild(row); });
     (s.bars || []).forEach((r) => { const row = el('div', 'cbar'); row.appendChild(el('div', 'l', r[0])); [1, 2].forEach((k) => { const tr = el('div', 'tr' + (k === 2 ? ' b' : '')); const i = el('i'); i.style.width = ((r[k] - 1) / 4 * 100) + '%'; tr.append(i, el('em', '', r[k].toFixed(2))); row.appendChild(tr); }); sec.appendChild(row); });
     (s.q || []).forEach((q) => { const d = el('div', 'cq'); d.append(el('b', '', q[0]), document.createTextNode(q[1])); sec.appendChild(d); });
     if (s.o) { const d = el('div', 'copt'); s.o.forEach((o) => d.appendChild(el('span', '', o))); sec.appendChild(d); }
     if (s.n) sec.appendChild(el('div', 'cnote', s.n)); body.appendChild(sec); });
+  const fb = el('div', 'cfb'); fb.append(el('h3', '', '留下你的意見'), el('p', '', '寫下你的看法後，按「用 WhatsApp 傳送」，選擇評審群組或嘉慧即可。網站不會儲存你的意見。'));
+  const nm = el('input'); nm.placeholder = '你的稱呼'; if (ME && ME.name) nm.value = ME.name;
+  const chips = el('div', 'chipset'); let pick = ''; [C.c[0][0], C.c[1][0], '兩位都支持', '未決定'].forEach((x) => { const b = el('button', '', x); b.type = 'button'; b.onclick = () => { pick = x; chips.querySelectorAll('button').forEach((y) => y.classList.toggle('on', y === b)); }; chips.appendChild(b); });
+  const tx = el('textarea'); tx.placeholder = '你的意見，例如考慮了哪些因素';
+  const msg = () => '【閃耀之星 ' + C.c[0][0] + ' 與 ' + C.c[1][0] + ' 意見】\n稱呼：' + (nm.value.trim() || '未填') + '\n傾向：' + (pick || '未選') + '\n意見：' + (tx.value.trim() || '—');
+  const st = el('div', 'ok2'); const bw = el('button', 'btn', '用 WhatsApp 傳送'); bw.type = 'button'; bw.onclick = () => { window.open('https://wa.me/?text=' + encodeURIComponent(msg()), '_blank'); };
+  const bc = el('button', 'btn', '複製意見'); bc.type = 'button'; bc.style.background = 'var(--panel2)'; bc.style.color = 'var(--fg)';
+  bc.onclick = async () => { try { await navigator.clipboard.writeText(msg()); st.textContent = '已複製，可貼到任何對話。'; } catch (e) { tx.select(); st.textContent = '請長按文字自行複製。'; } };
+  const btns = el('div', 'btns'); btns.append(bw, bc); fb.append(nm, chips, tx, btns, st); body.appendChild(fb);
 }
 function renderPanel(body) {
   const P = (k) => (B.process || []).find((r) => r.key === k) || {}; const M = (k) => (byKey(k) || {}).value;
