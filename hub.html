@@ -170,7 +170,7 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
         <div class="t2">今屆每一份申請表、每一次評審判斷，都第一次被數碼化。當人工智能讀完 27.5 萬字、核對 3,976 項獎項之後，一些過去只能憑感覺的事，第一次可以用數字看清楚。</div>
         <div id="hello" class="t2" style="color:var(--gold2);margin-top:14px" hidden></div>
         <div><button class="btn start" type="button" data-goto="1">開始閱讀</button></div>
-        <div class="swipe">左右滑動或按方向鍵翻頁 · 約 8 分鐘讀完</div>
+        <div class="swipe">左右滑動或按方向鍵翻頁 · 約 8 分鐘讀完<br>書中「得獎者」指面試後建議得獎的 25 位同學，名單以基金正式公布為準。</div>
       </div>
     </article>
 
@@ -293,9 +293,9 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
     <article class="page" data-t="發現八：評審的尺" data-c="8">
       <div class="in">
         <div class="kicker">發現 08</div><div class="chap">公平的評分</div>
-        <h1 class="h">同一批同學，最嚴與最寬的評審平均分相差近 30 分。</h1>
+        <h1 class="h">每位評審心中都有自己的尺：平均分由 59 分到 88 分。</h1>
         <div class="hero"><span class="num">29</span><span class="unit">分</span><span class="vs">面試評審平均分：59 分至 88 分</span></div>
-        <div class="story"><p>這不是對錯，而是每個人的尺不同。初選時亦一樣：有評審把 <b>45%</b> 同學列為「優先」，也有評審只選約一成。</p><p>如果直接把分數相加，評分較寬的評審影響會較大，上午與下午不同組合的評審亦無法比較。</p></div>
+        <div class="story"><p>這不是對錯，而是專業背景和經驗不同，看重的地方也不同。初選時亦一樣：有評審把 <b>45%</b> 同學列為「優先」，也有評審只選約一成。</p><p>如果直接把分數相加，評分較寬的評審影響會較大，上午與下午不同組合的評審亦無法比較。</p></div>
         <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台用統計模型估計每位評審的寬緊，再把所有分數放回同一把尺上；初選則同時提供「均等權重」排序。過去要靠主席經驗調整的事，今年有數據支持。</p></div>
         <div class="card"><h3>面試評審的平均分（滿分 100，評審以字母代替）</h3><div class="chart" data-chart="hbar" data-src="process" data-section="ivjudge" data-fmt="dec1" data-max="100"></div></div>
         <div class="means"><span class="lab">對董事局的意義</span>評審前先用幾份樣本一同評分「校準」，可以減少寬嚴差距。</div>
@@ -308,7 +308,7 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
         <div class="kicker">發現 09</div><div class="chap">分界線</div>
         <h1 class="h">第 25 名與第 26 名，只差 0.31 分。</h1>
         <div class="hero"><span class="num">0.31</span><span class="unit">分</span><span class="vs">而評分誤差約 ±4 至 6.5 分</span></div>
-        <div class="story"><p>在統計上，這兩位同學分不出高下。所以鄭校長同時參考「有多少位評審建議入選」：一位得 2/8 位評審推薦，另一位得 4/9 位，結果以推薦比例取捨。</p><p>兩種排名的頭 <b>24</b> 名完全一致，說明今年的結果非常穩健。</p></div>
+        <div class="story"><p>在統計上，這兩位同學分不出高下。所以整合計分時，同時參考「有多少位評審建議入選」，再交委員會決定。</p><p>兩種排名的頭 <b>24</b> 名完全一致，說明今年的結果非常穩健。</p></div>
         <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台即時計算每位同學的平均分、誤差範圍及推薦比例，並把兩種排名並列。分界線上最難的決定，第一次有清楚、可解釋的依據。</p></div>
         <div class="card"><h3>每點是一位面試同學：分數與評審推薦</h3><div class="legend"><span><i class="sw" style="background:var(--gold)"></i>得獎</span><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入選</span></div><div class="chart" data-chart="scatter"></div></div>
         <details class="more"><summary>深入探索：面試五個評分項目</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>其他面試同學</span><span><i class="sw" style="background:var(--gold)"></i>得獎者</span></div><div class="chart" data-chart="db" data-src="process" data-stages='[["other","其他"],["award","得獎"]]' data-scale="lvl15" data-items='[["item_p1","潛能、表現、成績"],["item_p2","願景"],["item_p3","處理逆境"],["item_p4","發展需要"],["item_r1","學校推薦評語"]]'></div><p class="lblm" style="font-size:13px">最終評分表五項各佔 20%、家境佔 0%；「願景」最能分出高下。</p><div class="chart" data-chart="hbar" data-src="process" data-section="verdict" data-fmt="num"></div></div></details>
@@ -375,6 +375,7 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
           <div class="card"><h3>5. 人工智能整理，老師判斷</h3><p style="font-size:14px;margin:0;color:#D8CFC0">229 份申請的整理工作由人工智能完成，每個數字可追溯原文；評審把時間用在閱讀與討論。學校的作品集評審、獎學金遴選及學生支援，都可以沿用這種分工。</p></div>
           <div class="card"><h3>6. 用數據找出被忽略的學生</h3><p style="font-size:14px;margin:0;color:#D8CFC0">「值得多看一眼」規則提醒評審留意 78 位獎項不多、但有具體素質證據的同學。學校同樣可以用數據，主動找出資源較少卻有潛能的學生。</p></div>
         </div>
+        <div class="means"><span class="lab">給提名學校的三句話</span>寫一件困難、寫學生怎樣面對、寫老師親眼看見的改變。獎項按年份排列，資助欄必須勾選。</div>
         <div class="ai"><div class="lab">數碼化教育的原則</div><p>人工智能只建議，不決定；每一個結論都附原文證據；學生個人資料只用於評審，用完即清除。這三條原則，令科技可以放心地走進學校。</p></div>
         <details class="more"><summary>深入探索：教統會六大資優範疇、三層架構的對照</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["ecr_競技機械體能","競技及體能"],["ecr_學科","學科"],["ecr_視覺及表演藝術","視覺及表演藝術"],["ecr_智力","智力"],["ecr_獨創思考","獨創思考"],["ecr_領導同輩","領導同輩"]]'></div><p class="lblm" style="font-size:13px">閃耀之星屬資優教育三層架構中的第三層（校外專門培育）。第一、二層由學校在課堂及校本培育中打好基礎，以上框架可作校本規劃參考。</p></div></details>
       </div>
@@ -402,7 +403,7 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
         <div class="story" style="font-size:15px">
           <p>申請資料：229 份申請表，每份兩次獨立抽取並逐項裁決後凍結；獎項、價值觀、素質及範疇按原文證據標示。</p>
           <p>評審過程：初選及面試平台的操作紀錄，只取次數、比例及平均，評審以字母代替。初選及面試評分已於 2026 年 12 月 12 日鎖定。</p>
-          <p>面試成績：鄭校長 12 月 12 日的「按分數」及「按推薦比例」兩份排名；得獎名單與面試平台的委員會紀錄一致。誤差範圍約為 1.96 × 評審分歧 ÷ √評審數目。</p>
+          <p>面試成績：12 月 5 日評審即場評分，12 月 6 日鄭校長整合計分，整理出「按分數」及「按推薦比例」兩份排名；建議得獎名單與面試平台的委員會紀錄一致，以基金正式公布為準。誤差範圍約為 1.96 × 評審分歧 ÷ √評審數目。</p>
           <p>第十五屆：去年頒獎禮小冊子的分析（申請 212、首輪 41、得獎 25）。</p>
           <p>文章字眼、逆境類型及運動項目按字面配對計算，只作參考；素質及價值觀反映申請表寫了甚麼，不是對同學本人的評價。全書不含任何同學姓名、學校或編號。</p>
           <p id="built" style="color:var(--muted)"></p>
