@@ -102,6 +102,12 @@ svg text{font-family:inherit}
 .toc button .n{font-size:22px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
 .toc button .x{display:block;font-size:13px;color:var(--muted)}
 .toc button:hover{border-color:var(--gold)}
+.quick{margin:14px 0 6px}.quick .ql{font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:8px}
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qg button{border:1px solid rgba(212,168,67,.45);background:linear-gradient(160deg,rgba(212,168,67,.16),rgba(212,168,67,.03));color:var(--fg);border-radius:16px;padding:14px 10px;cursor:pointer;text-align:left}
+.qg b{display:block;font-size:clamp(24px,6vw,36px);line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.qg span{font-size:12px;color:#D8CFC0}
+.toc button.mine{border-color:var(--gold);background:rgba(212,168,67,.12)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .do{list-style:none;padding:0;margin:0}
 .do li{padding:8px 0 8px 28px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
@@ -138,7 +144,7 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
   <div class="box">
     <div class="brand">Gifted Education Fund · 資優教育基金</div>
     <h1>閃耀之星 · 數據之書</h1>
-    <p>229 份申請背後，我們看見了甚麼？第十六屆的十二個發現。</p>
+    <p>229 份申請背後，我們看見了甚麼？第十六屆的十三個發現。</p>
     <div class="seg">
       <button type="button" id="tabGuest" class="on">嘉賓通行碼</button>
       <button type="button" id="tabAcct">評委帳號</button>
@@ -177,18 +183,168 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
     <article class="page" data-t="目錄" data-c="0">
       <div class="in">
         <div class="kicker">目錄</div>
-        <h1 class="h">十二個發現，加兩章給未來</h1>
+        <h1 class="h">十三個發現，加兩章給未來</h1>
         <p class="story">每一頁只講一件事：先看一個數字，再看它的意思，以及為甚麼沒有人工智能就看不見。想知道更多，可打開每頁底部的「深入探索」。</p>
+        <div class="quick"><div class="ql">只有一分鐘？先看這三頁</div><div class="qg" id="quick"></div></div>
         <div class="toc" id="toc"></div>
       </div>
     </article>
 
-    <article class="page" data-t="給你的一頁" data-c="0" data-role="acct" id="pg-me">
+    <article class="page" data-t="發現一：堅毅" data-c="2">
       <div class="in">
-        <div class="kicker">只有你看到</div>
-        <h1 class="h" id="meTitle">你的評審足跡</h1>
-        <p class="story">以下根據你在評審平台留下的紀錄計算，只在你登入時顯示；其他評審以不記名方式比較。</p>
-        <div id="meBody"></div>
+        <div class="kicker">發現 01</div><div class="chap">得獎者的共同語言</div>
+        <h1 class="h">得獎者的共同點，不是獎項最多，而是堅毅。</h1>
+        <div class="hero"><span class="num" data-count="val_堅毅_award" data-fmt="pct">0</span><span class="vs">得獎者文章或評語中有堅毅的具體事例<br>全部申請者只有 79%</span></div>
+        <div class="story"><p>在十二項價值觀之中，堅毅是唯一一項由申請到得獎一路上升、最後接近人人都有的特質。素質六軸之中，「堅毅」一軸亦拉開最多：由申請者平均 <b>2.9</b> 級升至得獎者 <b>3.8</b> 級。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要回答「得獎者有甚麼共同點」，需要為每位同學逐項判斷十二項價值觀，並找出原文引句作證據。人手做不到這個規模，也很難保持一致。</p><div class="stats"><div><b>2,748</b>次價值觀判斷（229 × 12）</div><div><b>1,374</b>次素質判斷（229 × 6）</div></div></div>
+        <div class="card"><h3>素質六軸（平均 0–5 級）</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="lvl" data-items='[["qual_per","堅毅"],["qual_psc","個人及社交"],["qual_res","責任與承擔"],["qual_hot","高層次思維"],["qual_car","仁愛與同理"]]'></div></div>
+        <div class="means"><span class="lab">對學校的意義</span>推薦同學時，寫出「困難、行動、反思」三件事，比列出更多獎項更有說服力。</div>
+        <details class="more"><summary>深入探索：十二項價值觀全部比較</summary><div class="body"><div class="chart" data-chart="db" data-scale="pct" data-items='[["val_堅毅","堅毅"],["val_責任感","責任感"],["val_仁愛","仁愛"],["val_勤勞","勤勞"],["val_承擔精神","承擔精神"],["val_孝親","孝親"],["val_團結","團結"],["val_國民身份認同","國民身份認同"],["val_同理心","同理心"],["val_尊重他人","尊重他人"],["val_守法","守法"],["val_誠信","誠信"]]'></div><p class="lblm" style="font-size:13px">誠信、守法、尊重他人幾乎沒有同學寫出事例：不是欠缺，而是申請表沒有引導他們寫。</p></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現二：運動的地心吸力" data-c="7">
+      <div class="in">
+        <div class="kicker">發現 02</div><div class="chap">才華的分布</div>
+        <h1 class="h">運動類同學，在每一關都佔得更多。</h1>
+        <div class="hero"><span class="num" data-count="sport_share" data-fmt="pct">0</span><span class="vs">得獎者以運動為最強範疇<br>申請者 46%，上屆得獎者 56%</span></div>
+        <div class="story"><p>運動比賽場次多、名次清楚，獎項自然累積得快。今屆音樂類同學沒有一位得獎。</p><p>不過運動類得獎者分佈在至少 <b>9</b> 類項目，舞蹈最多，冷門項目同樣得到肯定。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統把每位同學的獎項按多元智能及教統會六大資優範疇分類，計算「最強範疇」，再追蹤每一關的比例變化。這種「漏斗中的偏移」，只有完整數據才看得見。</p></div>
+        <div class="card"><h3>每一關，誰留了下來？</h3><div class="chipset" id="mixChips"><button type="button" data-mix="talent" class="on">最強範疇</button><button type="button" data-mix="finance">資助</button><button type="button" data-mix="sex">性別</button><button type="button" data-mix="grade">年級</button></div><div class="chart" data-chart="mix"></div></div>
+        <div class="means"><span class="lab">值得董事局討論</span>是否按才華組別分開比較，讓音樂、藝術、學術類同學有同等機會。</div>
+        <details class="more"><summary>深入探索：運動類得獎者的項目、教統會六大範疇</summary><div class="body"><div class="chart" data-chart="hbar" data-section="sport" data-stage="建議得獎" data-sort="value"></div><div style="height:12px"></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["ecr_競技機械體能","競技及體能"],["ecr_學科","學科"],["ecr_視覺及表演藝術","視覺及表演藝術"],["ecr_智力","智力"],["ecr_獨創思考","獨創思考"],["ecr_領導同輩","領導同輩"]]'></div></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現三：0.31 分" data-c="9">
+      <div class="in">
+        <div class="kicker">發現 03</div><div class="chap">分界線</div>
+        <h1 class="h">第 25 名與第 26 名，只差 0.31 分。</h1>
+        <div class="hero"><span class="num">0.31</span><span class="unit">分</span><span class="vs">而評分誤差約 ±4 至 6.5 分</span></div>
+        <div class="story"><p>在統計上，這兩位同學分不出高下。所以整合計分時，同時參考「有多少位評審建議入選」，再交委員會決定。</p><p>兩種排名的頭 <b>24</b> 名完全一致，說明今年的結果非常穩健。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台即時計算每位同學的平均分、誤差範圍及推薦比例，並把兩種排名並列。分界線上最難的決定，第一次有清楚、可解釋的依據。</p></div>
+        <div class="card"><h3>每點是一位面試同學：分數與評審推薦</h3><div class="legend"><span><i class="sw" style="background:var(--gold)"></i>得獎</span><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入選</span></div><div class="chart" data-chart="scatter"></div></div>
+        <details class="more"><summary>深入探索：面試五個評分項目</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>其他面試同學</span><span><i class="sw" style="background:var(--gold)"></i>得獎者</span></div><div class="chart" data-chart="db" data-src="process" data-stages='[["other","其他"],["award","得獎"]]' data-scale="lvl15" data-items='[["item_p1","潛能、表現、成績"],["item_p2","願景"],["item_p3","處理逆境"],["item_p4","發展需要"],["item_r1","學校推薦評語"]]'></div><p class="lblm" style="font-size:13px">最終評分表五項各佔 20%、家境佔 0%；「願景」最能分出高下。</p><div class="chart" data-chart="hbar" data-src="process" data-section="verdict" data-fmt="num"></div></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現四：被遺漏的格子" data-c="6">
+      <div class="in">
+        <div class="kicker">發現 04</div><div class="chap">表格設計的力量</div>
+        <h1 class="h">一個沒有被勾選的格子，可能改變一位同學的機會。</h1>
+        <div class="hero"><span class="num">0 / 19</span><span class="vs">學校沒有勾選資助欄的同學<br>無一進入面試</span></div>
+        <div class="story"><p>家境越困難，得獎比例越高：綜援 <b>33%</b>、書簿費全免 <b>18%</b>、半免 <b>15%</b>、無資助 <b>7%</b>，與基金扶助基層的宗旨一致。</p><p>但有 19 份申請，學校沒有勾選資助狀況，這批同學沒有一位進入面試。未必是因果，卻是一個可以用表格設計消除的風險。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統把每份申請表與秘書處的評分表逐格對照，找出資助欄未勾選 19 份、組別不符 14 份、資助不符 7 份，以及頁面放錯、一份表格夾著另一位同學的申請。這些都在評審開始前交秘書處跟進。</p></div>
+        <div class="card"><h3>按資助狀況計的得獎比例</h3><div class="chart" data-chart="rate"></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>明年改用網上申請表，把資助欄設為必填，從源頭杜絕遺漏。</div>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現五：不靠付費比賽" data-c="3">
+      <div class="in">
+        <div class="kicker">發現 05</div><div class="chap">公平</div>
+        <h1 class="h">得獎，並不靠參加付費比賽。</h1>
+        <div class="hero"><span class="num" data-count="opp_nopaid_award" data-fmt="pct">0</span><span class="vs">得獎者完全沒有收費賽事獎項<br>申請者是 28%</span></div>
+        <div class="story"><p>3,976 項獎項之中，有 <b>860</b> 項來自商業機構舉辦的比賽。家境較好的同學，可以參加更多收費比賽，累積更多獎項。</p><p>但得獎者的獎項中，收費賽事只佔 <b>17%</b>，比申請者的 <b>21%</b> 更低。評審看重的，是真正的水平與投入。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要知道一個獎項是否來自收費比賽，需要逐項辨認主辦機構、比賽層級和名次。3,976 項獎項逐項分類，再按每位同學計算比例，是人手無法完成的工作。</p><div class="stats"><div><b>3,976</b>項獎項逐項分類</div><div><b>860</b>項商業賽事</div></div></div>
+        <div class="card"><h3>獎項紀錄與機會</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["opp_nopaid","完全沒有收費賽事獎項"],["opp_paid","收費賽事佔獎項比例"]]'></div></div>
+        <div class="means"><span class="lab">對基金的意義</span>這組數字可以直接回應「獎學金是否只照顧資源多的家庭」的疑問。</div>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現六：看不見的逆境" data-c="5">
+      <div class="in">
+        <div class="kicker">發現 06</div><div class="chap">字裏行間的困難</div>
+        <h1 class="h">得獎者背後，往往不止一種困難。</h1>
+        <div class="hero"><span class="num">36%</span><span class="vs">得獎者文章及評語提到兩種或以上逆境<br>申請者只有 12%</span></div>
+        <div class="story"><p>經濟困難、傷患、單親、特殊學習需要，同學很少直接寫出來，往往散落在文章和老師評語的一兩句之中。</p><p>得獎者中提到基層或經濟困難的有 <b>44%</b>、單親家庭 <b>20%</b>、特殊學習需要 <b>20%</b>，都遠高於申請者。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>27.5 萬字之中逐句找出困難的線索，再按同學整理成「單一、雙重、三重」逆境。評審不會因為疲倦或篇幅太長而錯過一句關鍵的話。</p></div>
+        <div class="card"><h3>文章及評語提到幾種逆境</h3><div class="chart" data-chart="mixs" data-section="advlayer"></div></div>
+        <details class="more"><summary>深入探索：逆境類型</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["adv_基層／經濟困難","基層或經濟困難"],["adv_傷患或病患","傷患或病患"],["adv_單親家庭","單親家庭"],["adv_特殊學習需要","特殊學習需要"]]'></div><p class="lblm" style="font-size:13px">按字面配對計算，只作參考。</p></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現七：字裏行間" data-c="13">
+      <div class="in">
+        <div class="kicker">發現 07</div><div class="chap">同學寫下的話</div>
+        <h1 class="h">每一位得獎者，都在文章裡提到家人。</h1>
+        <div class="hero"><span class="num" data-count="who_父母家人_award" data-fmt="pct">0</span><span class="vs">得獎者文章提到父母家人<br>提到教練的由 14% 升至 48%</span></div>
+        <div class="story"><p>得獎者的文章較長（中位數 <b>752</b> 字，申請者 613 字），更常寫下「夢想」、「為港爭光」，也更常提到身邊陪伴的人。</p><p>上屆得獎者有 96% 感謝父母、48% 感謝教練；兩屆的故事，驚人地相似。</p></div>
+        <div class="card"><h3>文章提到這些字眼的比例</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["who_教練","提到教練"],["kw_夢想","夢想"],["kw_為港爭光／國家","為港爭光／國家"],["kw_努力","努力"],["kw_感謝／感恩","感謝／感恩"],["job_運動員","想做運動員"]]'></div></div>
+        <details class="more"><summary>深入探索：兩屆得獎者對照</summary><div class="body"><table class="cmp" id="cmpTable"><thead><tr><th>項目</th><th>第十五屆</th><th>第十六屆</th></tr></thead><tbody></tbody></table><div style="height:12px"></div><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="pair"></div><p class="lblm" style="font-size:13px">上屆數字取自頒獎禮小冊子的人工分析，今屆取自申請表及評審平台，口徑相近但不完全相同。</p></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現八：持續投入" data-c="4">
+      <div class="in">
+        <div class="kicker">發現 08</div><div class="chap">時間的證據</div>
+        <h1 class="h">一次奪冠不足夠，三年堅持才是分水嶺。</h1>
+        <div class="hero"><span class="num" data-count="opp_sust_award" data-fmt="pct">0</span><span class="vs">得獎者連續三年或以上有獎項<br>申請者是 60%</span></div>
+        <div class="story"><p>同一位同學，一年的成績可能是運氣；連續三年的紀錄，代表真正的熱誠與自律。得獎者中有全國或國際級獎項的，亦由申請者的 <b>7%</b> 升至 <b>28%</b>。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統為每位同學按年份整理獎項，畫出「成長軌跡」，再找出持續三年、層級上升的同學。評審一眼就看到一位同學的進步曲線，而不只是一張獎項清單。</p></div>
+        <div class="card"><div class="chart" data-chart="db" data-scale="pct" data-items='[["opp_sust","連續三年或以上有獎項"],["opp_intl","有全國或國際級獎項"],["ecr_獨創思考","獨創思考達 3 級"]]'></div></div>
+        <div class="means"><span class="lab">對學校的意義</span>鼓勵同學長期投入一項才能，並在申請表按年份寫清楚進步。</div>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現九：最難被看見的才能" data-c="12">
+      <div class="in">
+        <div class="kicker">發現 09</div><div class="chap">盲點</div>
+        <h1 class="h">最難被看見的才能，是創造力。</h1>
+        <div class="hero"><span class="num" data-count="qual_cre_award" data-fmt="dec1">0</span><span class="unit">/ 5 級</span><span class="vs">得獎者「創造力」平均級別，六項素質中最低</span></div>
+        <div class="story"><p>不論申請、面試還是得獎者，創造力都是最少有具體證據的素質。只有約 <b>兩成</b> 同學在「獨創思考」範疇達 3 級。</p><p>這很可能不是同學欠缺創意，而是申請表沒有地方讓他們寫出原創作品和創意事例。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要發現「缺了甚麼」，比發現「有甚麼」更難。只有把 229 份申請放在同一套框架下逐項比較，盲點才會浮現。</p></div>
+        <div class="card"><h3>資優三環（Renzulli）與三大元素（平均 0–5 級）</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="lvl" data-items='[["ring_ability","能力"],["ring_commitment","工作熱忱"],["ring_creativity","創造力"],["qual_hot","高層次思維"]]'></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>明年的申請表加入「創作或創意事例」一欄，讓這種才能被看見。</div>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現十：初選已預告" data-c="11">
+      <div class="in">
+        <div class="kicker">發現 10</div><div class="chap">兩輪評審的一致</div>
+        <h1 class="h">初選的共識，幾乎預告了最終名單。</h1>
+        <div class="hero"><span class="num">24 / 25</span><span class="vs">得獎者在初選時已有 3 位或以上評審選「優先」</span></div>
+        <div class="story"><p>初選時沒有任何評審選「優先」的 <b>102</b> 位同學，無一進入面試；得到 4 位或以上評審選「優先」的 21 位同學，17 位最終得獎。</p><p>初選和面試由不同評審組合、用不同方法進行，結論卻高度一致，說明評審判斷可靠。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>六位初選評審合共作出 1,188 次判斷，每位同學至少有 4 位評審看過。把初選共識與面試結果逐一對照，需要兩個平台的數據連在一起。</p></div>
+        <div class="card"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入面試</span><span><i class="sw" style="background:var(--teal)"></i>面試未入選</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="cons"></div></div>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現十一：閱讀量" data-c="1">
+      <div class="in">
+        <div class="kicker">發現 11</div><div class="chap">規模</div>
+        <h1 class="h">評審今年要讀的，是一座小型圖書館。</h1>
+        <div class="hero"><span class="num" data-count="essay_rec" data-fmt="wan">0</span><span class="unit">萬字</span><span class="vs">自薦文章＋推薦評語</span></div>
+        <div class="story"><p>229 份申請、142 所學校、3,976 項獎項、2,449 項活動。單是文章和推薦評語，已經相當於約三本長篇小說。</p><p>申請比上屆多 <b>8%</b>，得獎名額同樣是 25 個：今屆約每 <b>9</b> 位申請者，才有 1 位得獎。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>人手逐份輸入，光是把資料打進電腦已需數星期。今年由收表到評審平台上線只用了 7 日，而且每項資料都經兩次獨立抽取核對。</p><div class="stats"><div><b>839</b>處逐項裁決</div><div><b>192</b>份掃描件</div><div><b>13</b>份手寫件</div></div></div>
+        <div class="card"><h3>兩屆篩選漏斗</h3><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="funnel"></div></div>
+        <details class="more"><summary>深入探索：申請者來自哪一區</summary><div class="body"><div class="chart" data-chart="district"></div><p class="lblm" style="font-size:13px">灣仔區今屆沒有申請，中西區及離島亦很少，是明年推廣的方向。</p></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現十二：深夜的評審" data-c="10">
+      <div class="in">
+        <div class="kicker">發現 12</div><div class="chap">義務評審的真實工作</div>
+        <h1 class="h">評審的工作，大多在深夜完成。</h1>
+        <div class="hero"><span class="num" data-count="prelim_night" data-src="process" data-fmt="pct">0</span><span class="vs">初選評審操作在晚上 9 時至凌晨 1 時<br>82% 集中在截止前最後三日</span></div>
+        <div class="story"><p>評審都是義務付出，日間有自己的工作。他們在深夜、在手機上，一份一份讀完同學的故事。</p><p>今年面試日（12 月 5 日）全日即場評分，翌日鄭校長整合計分，委員會於 12 月 6 日傍晚在平台記錄得獎名單。</p></div>
+        <div class="ai"><div class="lab">數碼化才看得見</div><p>過去評審過程沒有紀錄，我們不知道評審何時、如何工作。今年平台記錄了每一次操作，讓基金第一次可以按評審的真實情況改善流程。</p><div class="stats"><div><b>3,281</b>次初選操作</div><div><b>2,478</b>次面試評分輸入及修改</div></div></div>
+        <div class="card"><h3>初選評審在一天中甚麼時間工作</h3><div class="chart" data-chart="cols" data-src="process" data-section="phour" data-hi='["21","22","23","00"]'></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>手機版和隨時儲存是必需品；明年可分兩批派發申請，避免最後衝刺。</div>
+        <details class="more"><summary>深入探索：初選在哪幾天進行、面試日的評分節奏</summary><div class="body"><div class="chart" data-chart="cols" data-src="process" data-section="pdate" data-hi='["11/19","11/20","11/21"]'></div><div style="height:12px"></div><div class="chart" data-chart="cols" data-src="process" data-section="ivtime"></div></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現十三：評審的尺" data-c="8">
+      <div class="in">
+        <div class="kicker">發現 13</div><div class="chap">公平的評分</div>
+        <h1 class="h">每位評審心中都有自己的尺：平均分由 59 分到 88 分。</h1>
+        <div class="hero"><span class="num">29</span><span class="unit">分</span><span class="vs">面試評審平均分：59 分至 88 分</span></div>
+        <div class="story"><p>這不是對錯，而是專業背景和經驗不同，看重的地方也不同。初選時亦一樣：有評審把 <b>45%</b> 同學列為「優先」，也有評審只選約一成。</p><p>如果直接把分數相加，評分較寬的評審影響會較大，上午與下午不同組合的評審亦無法比較。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台用統計模型估計每位評審的寬緊，再把所有分數放回同一把尺上；初選則同時提供「均等權重」排序。過去要靠主席經驗調整的事，今年有數據支持。</p></div>
+        <div class="card"><h3>面試評審的平均分（滿分 100，評審以字母代替）</h3><div class="chart" data-chart="hbar" data-src="process" data-section="ivjudge" data-fmt="dec1" data-max="100"></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>評審前先用幾份樣本一同評分「校準」，可以減少寬嚴差距。</div>
+        <details class="more"><summary>深入探索：初選評審的「優先」比例、選「優先」的理由</summary><div class="body"><div class="chart" data-chart="hbar" data-section="judges" data-fmt="pct"></div><div style="height:12px"></div><div class="chart" data-chart="hbar" data-src="process" data-section="reasons" data-fmt="pct" data-sort="value" data-noinline="1"></div><p class="lblm" style="font-size:13px">評審選「優先」時最常勾選「才華」，其次是「家境」。</p></div></details>
       </div>
     </article>
 
@@ -204,161 +360,12 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
       </div>
     </article>
 
-    <article class="page" data-t="發現一：閱讀量" data-c="1">
+    <article class="page" data-t="給你的一頁" data-c="0" data-role="acct" id="pg-me">
       <div class="in">
-        <div class="kicker">發現 01</div><div class="chap">規模</div>
-        <h1 class="h">評審今年要讀的，是一座小型圖書館。</h1>
-        <div class="hero"><span class="num" data-count="essay_rec" data-fmt="wan">0</span><span class="unit">萬字</span><span class="vs">自薦文章＋推薦評語</span></div>
-        <div class="story"><p>229 份申請、142 所學校、3,976 項獎項、2,449 項活動。單是文章和推薦評語，已經相當於約三本長篇小說。</p><p>申請比上屆多 <b>8%</b>，得獎名額同樣是 25 個：今屆約每 <b>9</b> 位申請者，才有 1 位得獎。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>人手逐份輸入，光是把資料打進電腦已需數星期。今年由收表到評審平台上線只用了 7 日，而且每項資料都經兩次獨立抽取核對。</p><div class="stats"><div><b>839</b>處逐項裁決</div><div><b>192</b>份掃描件</div><div><b>13</b>份手寫件</div></div></div>
-        <div class="card"><h3>兩屆篩選漏斗</h3><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="funnel"></div></div>
-        <details class="more"><summary>深入探索：申請者來自哪一區</summary><div class="body"><div class="chart" data-chart="district"></div><p class="lblm" style="font-size:13px">灣仔區今屆沒有申請，中西區及離島亦很少，是明年推廣的方向。</p></div></details>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現二：堅毅" data-c="2">
-      <div class="in">
-        <div class="kicker">發現 02</div><div class="chap">得獎者的共同語言</div>
-        <h1 class="h">得獎者的共同點，不是獎項最多，而是堅毅。</h1>
-        <div class="hero"><span class="num" data-count="val_堅毅_award" data-fmt="pct">0</span><span class="vs">得獎者文章或評語中有堅毅的具體事例<br>全部申請者只有 79%</span></div>
-        <div class="story"><p>在十二項價值觀之中，堅毅是唯一一項由申請到得獎一路上升、最後接近人人都有的特質。素質六軸之中，「堅毅」一軸亦拉開最多：由申請者平均 <b>2.9</b> 級升至得獎者 <b>3.8</b> 級。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要回答「得獎者有甚麼共同點」，需要為每位同學逐項判斷十二項價值觀，並找出原文引句作證據。人手做不到這個規模，也很難保持一致。</p><div class="stats"><div><b>2,748</b>次價值觀判斷（229 × 12）</div><div><b>1,374</b>次素質判斷（229 × 6）</div></div></div>
-        <div class="card"><h3>素質六軸（平均 0–5 級）</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="lvl" data-items='[["qual_per","堅毅"],["qual_psc","個人及社交"],["qual_res","責任與承擔"],["qual_hot","高層次思維"],["qual_car","仁愛與同理"]]'></div></div>
-        <div class="means"><span class="lab">對學校的意義</span>推薦同學時，寫出「困難、行動、反思」三件事，比列出更多獎項更有說服力。</div>
-        <details class="more"><summary>深入探索：十二項價值觀全部比較</summary><div class="body"><div class="chart" data-chart="db" data-scale="pct" data-items='[["val_堅毅","堅毅"],["val_責任感","責任感"],["val_仁愛","仁愛"],["val_勤勞","勤勞"],["val_承擔精神","承擔精神"],["val_孝親","孝親"],["val_團結","團結"],["val_國民身份認同","國民身份認同"],["val_同理心","同理心"],["val_尊重他人","尊重他人"],["val_守法","守法"],["val_誠信","誠信"]]'></div><p class="lblm" style="font-size:13px">誠信、守法、尊重他人幾乎沒有同學寫出事例：不是欠缺，而是申請表沒有引導他們寫。</p></div></details>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現三：不靠付費比賽" data-c="3">
-      <div class="in">
-        <div class="kicker">發現 03</div><div class="chap">公平</div>
-        <h1 class="h">得獎，並不靠參加付費比賽。</h1>
-        <div class="hero"><span class="num" data-count="opp_nopaid_award" data-fmt="pct">0</span><span class="vs">得獎者完全沒有收費賽事獎項<br>申請者是 28%</span></div>
-        <div class="story"><p>3,976 項獎項之中，有 <b>860</b> 項來自商業機構舉辦的比賽。家境較好的同學，可以參加更多收費比賽，累積更多獎項。</p><p>但得獎者的獎項中，收費賽事只佔 <b>17%</b>，比申請者的 <b>21%</b> 更低。評審看重的，是真正的水平與投入。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要知道一個獎項是否來自收費比賽，需要逐項辨認主辦機構、比賽層級和名次。3,976 項獎項逐項分類，再按每位同學計算比例，是人手無法完成的工作。</p><div class="stats"><div><b>3,976</b>項獎項逐項分類</div><div><b>860</b>項商業賽事</div></div></div>
-        <div class="card"><h3>獎項紀錄與機會</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["opp_nopaid","完全沒有收費賽事獎項"],["opp_paid","收費賽事佔獎項比例"]]'></div></div>
-        <div class="means"><span class="lab">對基金的意義</span>這組數字可以直接回應「獎學金是否只照顧資源多的家庭」的疑問。</div>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現四：持續投入" data-c="4">
-      <div class="in">
-        <div class="kicker">發現 04</div><div class="chap">時間的證據</div>
-        <h1 class="h">一次奪冠不足夠，三年堅持才是分水嶺。</h1>
-        <div class="hero"><span class="num" data-count="opp_sust_award" data-fmt="pct">0</span><span class="vs">得獎者連續三年或以上有獎項<br>申請者是 60%</span></div>
-        <div class="story"><p>同一位同學，一年的成績可能是運氣；連續三年的紀錄，代表真正的熱誠與自律。得獎者中有全國或國際級獎項的，亦由申請者的 <b>7%</b> 升至 <b>28%</b>。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統為每位同學按年份整理獎項，畫出「成長軌跡」，再找出持續三年、層級上升的同學。評審一眼就看到一位同學的進步曲線，而不只是一張獎項清單。</p></div>
-        <div class="card"><div class="chart" data-chart="db" data-scale="pct" data-items='[["opp_sust","連續三年或以上有獎項"],["opp_intl","有全國或國際級獎項"],["ecr_獨創思考","獨創思考達 3 級"]]'></div></div>
-        <div class="means"><span class="lab">對學校的意義</span>鼓勵同學長期投入一項才能，並在申請表按年份寫清楚進步。</div>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現五：看不見的逆境" data-c="5">
-      <div class="in">
-        <div class="kicker">發現 05</div><div class="chap">字裏行間的困難</div>
-        <h1 class="h">得獎者背後，往往不止一種困難。</h1>
-        <div class="hero"><span class="num">36%</span><span class="vs">得獎者文章及評語提到兩種或以上逆境<br>申請者只有 12%</span></div>
-        <div class="story"><p>經濟困難、傷患、單親、特殊學習需要，同學很少直接寫出來，往往散落在文章和老師評語的一兩句之中。</p><p>得獎者中提到基層或經濟困難的有 <b>44%</b>、單親家庭 <b>20%</b>、特殊學習需要 <b>20%</b>，都遠高於申請者。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>27.5 萬字之中逐句找出困難的線索，再按同學整理成「單一、雙重、三重」逆境。評審不會因為疲倦或篇幅太長而錯過一句關鍵的話。</p></div>
-        <div class="card"><h3>文章及評語提到幾種逆境</h3><div class="chart" data-chart="mixs" data-section="advlayer"></div></div>
-        <details class="more"><summary>深入探索：逆境類型</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["adv_基層／經濟困難","基層或經濟困難"],["adv_傷患或病患","傷患或病患"],["adv_單親家庭","單親家庭"],["adv_特殊學習需要","特殊學習需要"]]'></div><p class="lblm" style="font-size:13px">按字面配對計算，只作參考。</p></div></details>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現六：被遺漏的格子" data-c="6">
-      <div class="in">
-        <div class="kicker">發現 06</div><div class="chap">表格設計的力量</div>
-        <h1 class="h">一個沒有被勾選的格子，可能改變一位同學的機會。</h1>
-        <div class="hero"><span class="num">0 / 19</span><span class="vs">學校沒有勾選資助欄的同學<br>無一進入面試</span></div>
-        <div class="story"><p>家境越困難，得獎比例越高：綜援 <b>33%</b>、書簿費全免 <b>18%</b>、半免 <b>15%</b>、無資助 <b>7%</b>，與基金扶助基層的宗旨一致。</p><p>但有 19 份申請，學校沒有勾選資助狀況，這批同學沒有一位進入面試。未必是因果，卻是一個可以用表格設計消除的風險。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統把每份申請表與秘書處的評分表逐格對照，找出資助欄未勾選 19 份、組別不符 14 份、資助不符 7 份，以及頁面放錯、一份表格夾著另一位同學的申請。這些都在評審開始前交秘書處跟進。</p></div>
-        <div class="card"><h3>按資助狀況計的得獎比例</h3><div class="chart" data-chart="rate"></div></div>
-        <div class="means"><span class="lab">對董事局的意義</span>明年改用網上申請表，把資助欄設為必填，從源頭杜絕遺漏。</div>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現七：運動的地心吸力" data-c="7">
-      <div class="in">
-        <div class="kicker">發現 07</div><div class="chap">才華的分布</div>
-        <h1 class="h">運動類同學，在每一關都佔得更多。</h1>
-        <div class="hero"><span class="num" data-count="sport_share" data-fmt="pct">0</span><span class="vs">得獎者以運動為最強範疇<br>申請者 46%，上屆得獎者 56%</span></div>
-        <div class="story"><p>運動比賽場次多、名次清楚，獎項自然累積得快。今屆音樂類同學沒有一位得獎。</p><p>不過運動類得獎者分佈在至少 <b>9</b> 類項目，舞蹈最多，冷門項目同樣得到肯定。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統把每位同學的獎項按多元智能及教統會六大資優範疇分類，計算「最強範疇」，再追蹤每一關的比例變化。這種「漏斗中的偏移」，只有完整數據才看得見。</p></div>
-        <div class="card"><h3>每一關，誰留了下來？</h3><div class="chipset" id="mixChips"><button type="button" data-mix="talent" class="on">最強範疇</button><button type="button" data-mix="finance">資助</button><button type="button" data-mix="sex">性別</button><button type="button" data-mix="grade">年級</button></div><div class="chart" data-chart="mix"></div></div>
-        <div class="means"><span class="lab">值得董事局討論</span>是否按才華組別分開比較，讓音樂、藝術、學術類同學有同等機會。</div>
-        <details class="more"><summary>深入探索：運動類得獎者的項目、教統會六大範疇</summary><div class="body"><div class="chart" data-chart="hbar" data-section="sport" data-stage="建議得獎" data-sort="value"></div><div style="height:12px"></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["ecr_競技機械體能","競技及體能"],["ecr_學科","學科"],["ecr_視覺及表演藝術","視覺及表演藝術"],["ecr_智力","智力"],["ecr_獨創思考","獨創思考"],["ecr_領導同輩","領導同輩"]]'></div></div></details>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現八：評審的尺" data-c="8">
-      <div class="in">
-        <div class="kicker">發現 08</div><div class="chap">公平的評分</div>
-        <h1 class="h">每位評審心中都有自己的尺：平均分由 59 分到 88 分。</h1>
-        <div class="hero"><span class="num">29</span><span class="unit">分</span><span class="vs">面試評審平均分：59 分至 88 分</span></div>
-        <div class="story"><p>這不是對錯，而是專業背景和經驗不同，看重的地方也不同。初選時亦一樣：有評審把 <b>45%</b> 同學列為「優先」，也有評審只選約一成。</p><p>如果直接把分數相加，評分較寬的評審影響會較大，上午與下午不同組合的評審亦無法比較。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台用統計模型估計每位評審的寬緊，再把所有分數放回同一把尺上；初選則同時提供「均等權重」排序。過去要靠主席經驗調整的事，今年有數據支持。</p></div>
-        <div class="card"><h3>面試評審的平均分（滿分 100，評審以字母代替）</h3><div class="chart" data-chart="hbar" data-src="process" data-section="ivjudge" data-fmt="dec1" data-max="100"></div></div>
-        <div class="means"><span class="lab">對董事局的意義</span>評審前先用幾份樣本一同評分「校準」，可以減少寬嚴差距。</div>
-        <details class="more"><summary>深入探索：初選評審的「優先」比例、選「優先」的理由</summary><div class="body"><div class="chart" data-chart="hbar" data-section="judges" data-fmt="pct"></div><div style="height:12px"></div><div class="chart" data-chart="hbar" data-src="process" data-section="reasons" data-fmt="pct" data-sort="value" data-noinline="1"></div><p class="lblm" style="font-size:13px">評審選「優先」時最常勾選「才華」，其次是「家境」。</p></div></details>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現九：0.31 分" data-c="9">
-      <div class="in">
-        <div class="kicker">發現 09</div><div class="chap">分界線</div>
-        <h1 class="h">第 25 名與第 26 名，只差 0.31 分。</h1>
-        <div class="hero"><span class="num">0.31</span><span class="unit">分</span><span class="vs">而評分誤差約 ±4 至 6.5 分</span></div>
-        <div class="story"><p>在統計上，這兩位同學分不出高下。所以整合計分時，同時參考「有多少位評審建議入選」，再交委員會決定。</p><p>兩種排名的頭 <b>24</b> 名完全一致，說明今年的結果非常穩健。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台即時計算每位同學的平均分、誤差範圍及推薦比例，並把兩種排名並列。分界線上最難的決定，第一次有清楚、可解釋的依據。</p></div>
-        <div class="card"><h3>每點是一位面試同學：分數與評審推薦</h3><div class="legend"><span><i class="sw" style="background:var(--gold)"></i>得獎</span><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入選</span></div><div class="chart" data-chart="scatter"></div></div>
-        <details class="more"><summary>深入探索：面試五個評分項目</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>其他面試同學</span><span><i class="sw" style="background:var(--gold)"></i>得獎者</span></div><div class="chart" data-chart="db" data-src="process" data-stages='[["other","其他"],["award","得獎"]]' data-scale="lvl15" data-items='[["item_p1","潛能、表現、成績"],["item_p2","願景"],["item_p3","處理逆境"],["item_p4","發展需要"],["item_r1","學校推薦評語"]]'></div><p class="lblm" style="font-size:13px">最終評分表五項各佔 20%、家境佔 0%；「願景」最能分出高下。</p><div class="chart" data-chart="hbar" data-src="process" data-section="verdict" data-fmt="num"></div></div></details>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現十：深夜的評審" data-c="10">
-      <div class="in">
-        <div class="kicker">發現 10</div><div class="chap">義務評審的真實工作</div>
-        <h1 class="h">評審的工作，大多在深夜完成。</h1>
-        <div class="hero"><span class="num" data-count="prelim_night" data-src="process" data-fmt="pct">0</span><span class="vs">初選評審操作在晚上 9 時至凌晨 1 時<br>82% 集中在截止前最後三日</span></div>
-        <div class="story"><p>評審都是義務付出，日間有自己的工作。他們在深夜、在手機上，一份一份讀完同學的故事。</p><p>今年面試日（12 月 5 日）全日即場評分，翌日鄭校長整合計分，委員會於 12 月 6 日傍晚在平台記錄得獎名單。</p></div>
-        <div class="ai"><div class="lab">數碼化才看得見</div><p>過去評審過程沒有紀錄，我們不知道評審何時、如何工作。今年平台記錄了每一次操作，讓基金第一次可以按評審的真實情況改善流程。</p><div class="stats"><div><b>3,281</b>次初選操作</div><div><b>2,478</b>次面試評分輸入及修改</div></div></div>
-        <div class="card"><h3>初選評審在一天中甚麼時間工作</h3><div class="chart" data-chart="cols" data-src="process" data-section="phour" data-hi='["21","22","23","00"]'></div></div>
-        <div class="means"><span class="lab">對董事局的意義</span>手機版和隨時儲存是必需品；明年可分兩批派發申請，避免最後衝刺。</div>
-        <details class="more"><summary>深入探索：初選在哪幾天進行、面試日的評分節奏</summary><div class="body"><div class="chart" data-chart="cols" data-src="process" data-section="pdate" data-hi='["11/19","11/20","11/21"]'></div><div style="height:12px"></div><div class="chart" data-chart="cols" data-src="process" data-section="ivtime"></div></div></details>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現十一：初選已預告" data-c="11">
-      <div class="in">
-        <div class="kicker">發現 11</div><div class="chap">兩輪評審的一致</div>
-        <h1 class="h">初選的共識，幾乎預告了最終名單。</h1>
-        <div class="hero"><span class="num">24 / 25</span><span class="vs">得獎者在初選時已有 3 位或以上評審選「優先」</span></div>
-        <div class="story"><p>初選時沒有任何評審選「優先」的 <b>102</b> 位同學，無一進入面試；得到 4 位或以上評審選「優先」的 21 位同學，17 位最終得獎。</p><p>初選和面試由不同評審組合、用不同方法進行，結論卻高度一致，說明評審判斷可靠。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>六位初選評審合共作出 1,188 次判斷，每位同學至少有 4 位評審看過。把初選共識與面試結果逐一對照，需要兩個平台的數據連在一起。</p></div>
-        <div class="card"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入面試</span><span><i class="sw" style="background:var(--teal)"></i>面試未入選</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="cons"></div></div>
-      </div>
-    </article>
-
-    <article class="page" data-t="發現十二：最難被看見的才能" data-c="12">
-      <div class="in">
-        <div class="kicker">發現 12</div><div class="chap">盲點</div>
-        <h1 class="h">最難被看見的才能，是創造力。</h1>
-        <div class="hero"><span class="num" data-count="qual_cre_award" data-fmt="dec1">0</span><span class="unit">/ 5 級</span><span class="vs">得獎者「創造力」平均級別，六項素質中最低</span></div>
-        <div class="story"><p>不論申請、面試還是得獎者，創造力都是最少有具體證據的素質。只有約 <b>兩成</b> 同學在「獨創思考」範疇達 3 級。</p><p>這很可能不是同學欠缺創意，而是申請表沒有地方讓他們寫出原創作品和創意事例。</p></div>
-        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要發現「缺了甚麼」，比發現「有甚麼」更難。只有把 229 份申請放在同一套框架下逐項比較，盲點才會浮現。</p></div>
-        <div class="card"><h3>資優三環（Renzulli）與三大元素（平均 0–5 級）</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="lvl" data-items='[["ring_ability","能力"],["ring_commitment","工作熱忱"],["ring_creativity","創造力"],["qual_hot","高層次思維"]]'></div></div>
-        <div class="means"><span class="lab">對董事局的意義</span>明年的申請表加入「創作或創意事例」一欄，讓這種才能被看見。</div>
-      </div>
-    </article>
-
-    <article class="page" data-t="尾聲：字裏行間" data-c="13">
-      <div class="in">
-        <div class="kicker">尾聲</div><div class="chap">同學寫下的話</div>
-        <h1 class="h">每一位得獎者，都在文章裡提到家人。</h1>
-        <div class="hero"><span class="num" data-count="who_父母家人_award" data-fmt="pct">0</span><span class="vs">得獎者文章提到父母家人<br>提到教練的由 14% 升至 48%</span></div>
-        <div class="story"><p>得獎者的文章較長（中位數 <b>752</b> 字，申請者 613 字），更常寫下「夢想」、「為港爭光」，也更常提到身邊陪伴的人。</p><p>上屆得獎者有 96% 感謝父母、48% 感謝教練；兩屆的故事，驚人地相似。</p></div>
-        <div class="card"><h3>文章提到這些字眼的比例</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["who_教練","提到教練"],["kw_夢想","夢想"],["kw_為港爭光／國家","為港爭光／國家"],["kw_努力","努力"],["kw_感謝／感恩","感謝／感恩"],["job_運動員","想做運動員"]]'></div></div>
-        <details class="more"><summary>深入探索：兩屆得獎者對照</summary><div class="body"><table class="cmp" id="cmpTable"><thead><tr><th>項目</th><th>第十五屆</th><th>第十六屆</th></tr></thead><tbody></tbody></table><div style="height:12px"></div><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="pair"></div><p class="lblm" style="font-size:13px">上屆數字取自頒獎禮小冊子的人工分析，今屆取自申請表及評審平台，口徑相近但不完全相同。</p></div></details>
+        <div class="kicker">只有你看到</div>
+        <h1 class="h" id="meTitle">你的評審足跡</h1>
+        <p class="story">以下根據你在評審平台留下的紀錄計算，只在你登入時顯示；其他評審以不記名方式比較。</p>
+        <div id="meBody"></div>
       </div>
     </article>
 
@@ -718,12 +725,16 @@ function show(i, dir) {
 function render() {
   const acct = !!ME, admin = ME && ME.role === 'admin';
   $$('[data-role="acct"]').forEach((p) => { p.hidden = !acct; }); $('#adminCard').hidden = !admin;
-  const hello = $('#hello'); if (acct) { hello.hidden = false; hello.textContent = '歡迎你，' + ME.name + '。多謝你為今屆同學付出的時間；目錄後有一頁只屬於你。'; } else hello.hidden = true;
+  const hello = $('#hello'); if (acct) { hello.hidden = false; hello.textContent = '歡迎你，' + ME.name + '。多謝你為今屆同學付出的時間；書中有一頁只屬於你，可在目錄直接打開。'; } else hello.hidden = true;
   $('#built').textContent = '資料更新：' + B.built + '（香港時間）';
   renderMe(); renderCompare();
   pages = visiblePages();
-  const toc = $('#toc'); toc.replaceChildren(...pages.map((p, i) => ({p, i})).filter(({p}) => p.dataset.c !== '0' || p.id === 'pg-me' || p.dataset.t === '人工智能做了甚麼').map(({p, i}) => {
-    const bt = document.createElement('button'); bt.type = 'button'; const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1).padStart(2, '0'); const x = document.createElement('span'); x.className = 'x'; x.textContent = p.dataset.t; bt.append(n, x); bt.onclick = () => show(i); return bt; }));
+  const ent = pages.map((p, i) => ({p, i})).filter(({p}) => p.dataset.c !== '0' || p.id === 'pg-me' || p.dataset.t === '人工智能做了甚麼');
+  ent.sort((a, b) => (b.p.id === 'pg-me') - (a.p.id === 'pg-me'));
+  const toc = $('#toc'); toc.replaceChildren(...ent.map(({p, i}) => {
+    const bt = document.createElement('button'); bt.type = 'button'; if (p.id === 'pg-me') bt.className = 'mine'; const n = document.createElement('span'); n.className = 'n'; const k = p.querySelector('.kicker'); const km = k && k.textContent.match(/發現 (\d+)/); n.textContent = p.id === 'pg-me' ? '★' : km ? km[1] : '＋'; const x = document.createElement('span'); x.className = 'x'; x.textContent = p.id === 'pg-me' ? '給你的一頁：你的評審足跡' : p.dataset.t.replace(/^發現[一二三四五六七八九十]+：/, ''); bt.append(n, x); bt.onclick = () => show(i); return bt; }));
+  const Q = [['96%', '得獎者共同點是堅毅', '堅毅'], ['0.31', '第 25 與 26 名之差', '0.31 分'], ['0 / 19', '被遺漏的格子', '被遺漏的格子']];
+  $('#quick').replaceChildren(...Q.map(([b, s, key]) => { const i = pages.findIndex((p) => p.dataset.t.endsWith(key)); const bt = document.createElement('button'); bt.type = 'button'; const bb = document.createElement('b'); bb.textContent = b; const sp = document.createElement('span'); sp.textContent = s; bt.append(bb, sp); bt.onclick = () => show(i); return bt; }));
   $$('[data-goto]').forEach((b) => b.onclick = () => show(+b.dataset.goto));
   $('#prevBtn').onclick = () => show(cur - 1); $('#nextBtn').onclick = () => show(cur + 1); $('#tocBtn').onclick = () => show(1);
   document.addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1); });
