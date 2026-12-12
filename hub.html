@@ -4,70 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>資優教育基金 · 閃耀之星數碼平台</title>
+<title>閃耀之星 · 數據之書</title>
 <meta name="theme-color" content="#0B1324">
 <style>
-:root{--bg:#0B1324;--bg2:#101b33;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.10);--fg:#F3EEE4;--muted:#A99F8F;--gold:#D4A843;--gold2:#F5E6B8;--teal:#2A9D8F;--coral:#E76F51;--sky:#5DADE2;--purple:#8B6DAF;--sage:#7FB685;--rose:#C9655A;--r:18px}
+:root{--bg:#0B1324;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.10);--fg:#F3EEE4;--muted:#A99F8F;--gold:#D4A843;--gold2:#F5E6B8;--teal:#2A9D8F;--coral:#E76F51;--sky:#5DADE2;--purple:#8B6DAF;--sage:#7FB685}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--gold)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-.serif{font-family:"Noto Serif TC","Songti TC",serif}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}
+button{font:inherit}
 /* gate */
 #gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1200px 600px at 70% -10%,rgba(212,168,67,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(42,157,143,.20),transparent 60%),var(--bg)}
-#gate .box{width:100%;max-width:440px;background:rgba(16,27,51,.85);border:1px solid var(--line);border-radius:24px;padding:28px 24px;backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#gate .box{width:100%;max-width:440px;background:rgba(16,27,51,.88);border:1px solid var(--line);border-radius:24px;padding:28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .brand{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-#gate h1{font-size:26px;margin:6px 0 4px;font-weight:700}
+#gate h1{font-size:28px;margin:6px 0 4px}
 #gate p{color:var(--muted);font-size:14px;margin:0 0 18px}
 .seg{display:flex;background:rgba(255,255,255,.06);border-radius:999px;padding:4px;margin-bottom:16px}
-.seg button{flex:1;border:0;background:none;color:var(--muted);padding:9px 10px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.seg button{flex:1;border:0;background:none;color:var(--muted);padding:9px 10px;border-radius:999px;font-size:14px;cursor:pointer}
 .seg button.on{background:var(--gold);color:#1B2A4A;font-weight:700}
 .field{display:block;margin-bottom:12px}
 .field span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 .field input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font:inherit;font-size:16px}
-.field input:focus{outline:2px solid var(--gold);outline-offset:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--gold),#E9A84C);color:#1B2A4A;width:100%;font-size:16px}
+.btn{display:flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--gold),#E9A84C);color:#1B2A4A;width:100%;font-size:16px}
 .btn:disabled{opacity:.6}
 .err{color:#FF9C8A;font-size:13px;min-height:20px;margin-top:8px}
 .hint{font-size:12px;color:var(--muted);margin-top:14px}
-/* top bar */
-header.top{position:sticky;top:0;z-index:20;background:rgba(11,19,36,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.top .row{display:flex;align-items:center;gap:12px;height:54px}
-header.top .who{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.top .out{border:1px solid var(--line);background:none;color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
-nav.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
-nav.chips::-webkit-scrollbar{display:none}
-nav.chips a{white-space:nowrap;text-decoration:none;color:var(--fg);font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
-nav.chips a.on{background:var(--gold);color:#1B2A4A;border-color:var(--gold);font-weight:700}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 40px;background:radial-gradient(900px 420px at 80% 0%,rgba(212,168,67,.20),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(42,157,143,.16),transparent 60%)}
-.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#ffe9a6aa,transparent),radial-gradient(1px 1px at 85% 60%,#fff7,transparent),radial-gradient(1px 1px at 10% 80%,#fff5,transparent),radial-gradient(1.5px 1.5px at 55% 40%,#ffe9a688,transparent);animation:tw 6s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.5}to{opacity:1}}
-.hero h1{font-size:clamp(30px,6vw,56px);line-height:1.15;margin:10px 0 12px;font-weight:800;letter-spacing:.02em}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{font-size:clamp(15px,2.2vw,19px);color:#D8CFC0;max-width:44em}
-.hello{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(212,168,67,.14);border:1px solid rgba(212,168,67,.35);color:var(--gold2);font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.kpi .v{font-size:clamp(26px,4.5vw,38px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
-.kpi .l{font-size:13px;color:#E8E0D4;margin-top:4px}
-.kpi .s{font-size:12px;color:var(--muted)}
-/* sections */
-section.sec{padding:46px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
-h2{font-size:clamp(22px,3.6vw,32px);margin:6px 0 10px;line-height:1.25}
-h3{font-size:16px;margin:0 0 8px}
-p.lead{color:#D8CFC0;max-width:46em;margin:0 0 18px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
-.card.glow{background:linear-gradient(160deg,rgba(212,168,67,.12),rgba(255,255,255,.03));border-color:rgba(212,168,67,.32)}
-.chart{position:relative;width:100%;min-height:120px}
-.insight{margin-top:12px;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(212,168,67,.07);border-radius:0 10px 10px 0;font-size:13px;color:#E3DACB}
+/* book shell */
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px 8px;border-bottom:1px solid var(--line);background:rgba(11,19,36,.9)}
+.bar .t{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.bar .t b{color:var(--gold);font-weight:600;margin-right:6px}
+.bar button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
+.prog{height:3px;background:rgba(255,255,255,.06)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#E9A84C);transition:width .5s ease}
+.stage{position:relative;flex:1;overflow:hidden;perspective:1800px}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:28px 18px 40px;opacity:0;pointer-events:none;transform-origin:left center;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s ease;background:radial-gradient(900px 500px at 85% -5%,rgba(212,168,67,.10),transparent 60%),var(--bg)}
+.page.cur{opacity:1;pointer-events:auto;transform:none}
+.page.prev{transform:rotateY(-14deg) translateX(-30%);opacity:0}
+.page.next{transform:translateX(30%) rotateY(8deg);opacity:0}
+.page .in{max-width:860px;margin:0 auto}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(11,19,36,.92)}
+.nav button.go{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.nav .back{background:var(--panel2);color:var(--fg)}
+.nav .fwd{background:var(--gold);color:#1B2A4A;margin-left:auto}
+.nav .pn{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav button:disabled{opacity:.35}
+/* typography */
+.kicker{font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.chap{font-size:13px;color:var(--muted);margin-top:2px}
+h1.h{font-size:clamp(26px,5.4vw,44px);line-height:1.25;margin:12px 0 18px;font-weight:700}
+.hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.hero .num{font-size:clamp(64px,16vw,132px);line-height:1;font-weight:800;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero .unit{font-size:clamp(18px,3vw,24px);color:var(--gold2)}
+.hero .vs{font-size:15px;color:var(--muted)}
+.story{font-size:clamp(16px,2.3vw,19px);color:#E3DACB;max-width:40em}
+.story p{margin:0 0 12px}
+.story b{color:var(--gold2)}
+.ai{margin:18px 0;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(42,157,143,.16),rgba(93,173,226,.08));border:1px solid rgba(42,157,143,.4)}
+.ai .lab{font-size:12px;letter-spacing:.14em;color:#8FE0D4;margin-bottom:6px}
+.ai p{margin:0;font-size:15px;color:#DDEDEA}
+.ai .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.ai .stats div{font-size:12px;color:#A8D8D0}
+.ai .stats b{display:block;font-size:20px;color:#E8FFF9}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.card h3{font-size:15px;margin:0 0 8px}
+.means{margin:16px 0 4px;padding:12px 16px;border-left:3px solid var(--gold);background:rgba(212,168,67,.07);border-radius:0 12px 12px 0;font-size:15px;color:#EDE4D3}
+.means .lab{font-size:11px;letter-spacing:.14em;color:var(--gold);display:block;margin-bottom:2px}
+details.more{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+details.more summary{cursor:pointer;padding:12px 16px;font-size:14px;color:var(--gold2);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:after{content:"＋";float:right;color:var(--muted)}
+details.more[open] summary:after{content:"－"}
+details.more .body{padding:0 16px 14px}
+.chart{position:relative;width:100%;min-height:60px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:0 0 8px}
 .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .chipset{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.chipset button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chipset button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
 .chipset button.on{background:var(--fg);color:var(--bg)}
 .tip{position:absolute;pointer-events:none;background:#1A2745;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);border-radius:10px;padding:7px 10px;font-size:12px;opacity:0;z-index:5;max-width:260px;line-height:1.45;transition:opacity .12s}
 .tip div:first-child{font-weight:700;color:var(--gold2)}
@@ -77,43 +89,47 @@ svg text{font-family:inherit}
 .gl line{stroke:rgba(255,255,255,.07)}
 .lbl{fill:#E8E0D4;font-size:12px;font-variant-numeric:tabular-nums}
 .lblm{fill:var(--muted);font-size:11px}
-/* journey */
-.journey{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
-.step .d{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums}
-.step .t{font-weight:700;margin:2px 0 4px}
-.step .x{font-size:13px;color:var(--muted)}
-.step .n{position:absolute;top:12px;right:14px;font-size:28px;font-weight:800;color:rgba(212,168,67,.18)}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
-.mod .big{font-size:30px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
-.mod ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#D8CFC0}
-.mod li{margin-bottom:3px}
-/* personal */
-.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.ring{display:flex;align-items:center;gap:14px}
-.ring svg{flex:none}
-.ring .rv{font-size:28px;font-weight:800;color:var(--gold)}
-.ring .rl{font-size:13px;color:var(--muted)}
-.meter{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--sage),var(--gold),var(--coral));margin:28px 0 8px}
-.meter .pin{position:absolute;top:-24px;transform:translateX(-50%);font-size:12px;color:var(--fg);white-space:nowrap}
-.meter .pin:after{content:"";position:absolute;left:50%;top:18px;width:2px;height:16px;background:var(--fg);transform:translateX(-50%)}
-.mm{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.statline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.statline b{color:var(--gold2);font-variant-numeric:tabular-nums}
-/* compare table */
+/* cover & toc */
+.cover{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover .t1{font-size:clamp(40px,10vw,84px);font-weight:800;line-height:1.08;margin:12px 0}
+.cover .t1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .t2{font-size:clamp(16px,2.6vw,20px);color:#D8CFC0;max-width:34em}
+.cover .start{margin-top:26px;display:inline-flex;width:auto;padding:14px 26px;border-radius:999px}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#ffe9a6aa,transparent),radial-gradient(1px 1px at 85% 60%,#fff7,transparent),radial-gradient(1px 1px at 10% 80%,#fff5,transparent),radial-gradient(1.5px 1.5px at 55% 40%,#ffe9a688,transparent);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.4}to{opacity:1}}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}
+.toc button{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:14px;padding:12px 14px;cursor:pointer}
+.toc button .n{font-size:22px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.toc button .x{display:block;font-size:13px;color:var(--muted)}
+.toc button:hover{border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.do{list-style:none;padding:0;margin:0}
+.do li{padding:8px 0 8px 28px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
+.do li:before{position:absolute;left:0;top:8px}
+.do.yes li:before{content:"✓";color:#8FE0A8}
+.do.no li:before{content:"✕";color:#FF9C8A}
 table.cmp{width:100%;border-collapse:collapse;font-size:14px}
 table.cmp th,table.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 table.cmp th{color:var(--muted);font-weight:600;font-size:12px}
 table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:700}
-/* roadmap */
-.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.road .card .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(42,157,143,.18);color:#8FE0D4;margin-bottom:8px}
-.admin a.btnl{display:inline-block;margin:6px 8px 0 0;padding:8px 14px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--fg);background:var(--panel2);font-size:14px}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.road .card{margin:0}
+.road .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(42,157,143,.18);color:#8FE0D4;margin-bottom:6px}
+.road p{font-size:13px;color:#CFC6B6;margin:0}
+/* personal */
+.ring{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.ring .rv{font-size:30px;font-weight:800;color:var(--gold)}
+.ring .rl{font-size:13px;color:var(--muted)}
+.statline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.statline b{color:var(--gold2);font-variant-numeric:tabular-nums;text-align:right}
+.meter{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--sage),var(--gold),var(--coral));margin:30px 0 8px}
+.meter .pin{position:absolute;top:-24px;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+.meter .pin:after{content:"";position:absolute;left:50%;top:18px;width:2px;height:16px;background:var(--fg);transform:translateX(-50%)}
+.mm{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.admin a{display:inline-block;margin:6px 8px 0 0;padding:8px 14px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--fg);background:var(--panel2);font-size:14px}
 .ok{color:#8FE0A8}.warn{color:#FFC48A}
-footer{padding:30px 0 60px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.stars{animation:none}}
+.swipe{font-size:12px;color:var(--muted);margin-top:18px}
+@media (prefers-reduced-motion:reduce){.page{transition:none}.stars{animation:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -121,15 +137,15 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:12px;border-top:1px soli
 <div id="gate">
   <div class="box">
     <div class="brand">Gifted Education Fund · 資優教育基金</div>
-    <h1>閃耀之星數碼平台</h1>
-    <p>第十五屆至第十六屆：由申請表、初選、面試到得獎名單的完整數據旅程。</p>
-    <div class="seg" role="tablist">
+    <h1>閃耀之星 · 數據之書</h1>
+    <p>229 份申請背後，我們看見了甚麼？第十六屆的十二個發現。</p>
+    <div class="seg">
       <button type="button" id="tabGuest" class="on">嘉賓通行碼</button>
       <button type="button" id="tabAcct">評委帳號</button>
     </div>
     <form id="fGuest" autocomplete="off">
       <label class="field"><span>通行碼</span><input id="code" inputmode="numeric" placeholder="請輸入大會提供的通行碼" autocomplete="off"></label>
-      <button class="btn" type="submit" id="bGuest">進入平台</button>
+      <button class="btn" type="submit" id="bGuest">打開</button>
     </form>
     <form id="fAcct" hidden>
       <label class="field"><span>帳號</span><input id="user" autocapitalize="none" autocomplete="username" placeholder="評審平台帳號"></label>
@@ -137,180 +153,267 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:12px;border-top:1px soli
       <button class="btn" type="submit" id="bAcct">登入</button>
     </form>
     <div class="err" id="err"></div>
-    <div class="hint">評委可用初選或面試評審平台的帳號登入，查看自己的評審足跡。本頁只顯示不記名的匯總數據。</div>
+    <div class="hint">評委可用初選或面試評審平台的帳號登入，會多看到一頁只屬於你的評審足跡。全書只有不記名的匯總數據。</div>
   </div>
 </div>
 
 <div id="app" hidden>
-  <header class="top">
-    <div class="wrap">
-      <div class="row">
-        <div class="brand">GEF · 閃耀之星</div>
-        <div class="who" id="who"></div>
-        <button class="out" id="logout" type="button">登出</button>
-      </div>
-      <nav class="chips" id="nav">
-        <a href="#s-hero">總覽</a>
-        <a href="#s-me" data-role="acct">我的評審足跡</a>
-        <a href="#s-journey">數碼化旅程</a>
-        <a href="#s-result">今屆結果</a>
-        <a href="#s-portrait">得獎者畫像</a>
-        <a href="#s-process">評審過程</a>
-        <a href="#s-edb">教育局框架</a>
-        <a href="#s-compare">兩屆對照</a>
-        <a href="#s-next">下一步</a>
-        <a href="#s-admin" data-role="admin">管理</a>
-      </nav>
-    </div>
-  </header>
+  <div class="bar"><div class="t" id="ttl"></div><button type="button" id="tocBtn">目錄</button><button type="button" id="logout">登出</button></div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="stage" id="stage">
 
-  <section class="hero" id="s-hero">
-    <div class="stars"></div>
-    <div class="wrap">
-      <div class="eyebrow">第十六屆（2026–2027）「閃耀之星」才華拓展獎學金</div>
-      <h1>由一疊申請表，<br>到一個<em>看得見的評審</em></h1>
-      <p class="sub">今屆所有申請表首次數碼化：每一個數字可追溯原表，評委在手機上閱讀和評分，面試即時匯總。人工智能只負責整理與提示，所有決定由評審委員會作出。</p>
-      <div class="hello" id="hello" hidden></div>
-      <div class="kpis">
-        <div class="kpi reveal"><div class="v" data-count="kpi_applications">0</div><div class="l">份申請</div><div class="s">上屆 212 份</div></div>
-        <div class="kpi reveal"><div class="v" data-count="kpi_schools">0</div><div class="l">所學校</div><div class="s">同學來自 17 區</div></div>
-        <div class="kpi reveal"><div class="v" data-count="kpi_essay_chars" data-fmt="wan">0</div><div class="l">萬字自薦文章</div><div class="s">另推薦評語 12.2 萬字</div></div>
-        <div class="kpi reveal"><div class="v" data-count="kpi_prelim_judgments">0</div><div class="l">次初選評審判斷</div><div class="s">每位同學至少 4 位評審</div></div>
-        <div class="kpi reveal"><div class="v" data-count="kpi_iv_score_rows">0</div><div class="l">筆面試評分</div><div class="s">11 位評審即場評分</div></div>
-        <div class="kpi reveal"><div class="v" data-count="iv_committee_awards" data-src="process">0</div><div class="l">位得獎同學</div><div class="s">由評審委員會決定</div></div>
+    <article class="page" data-t="封面" data-c="0">
+      <div class="stars"></div>
+      <div class="in cover">
+        <div class="kicker">資優教育基金 · 第十六屆「閃耀之星」才華拓展獎學金</div>
+        <div class="t1">229 份申請，<br><em>看見了甚麼？</em></div>
+        <div class="t2">今屆每一份申請表、每一次評審判斷，都第一次被數碼化。當人工智能讀完 27.5 萬字、核對 3,976 項獎項之後，一些過去只能憑感覺的事，第一次可以用數字看清楚。</div>
+        <div id="hello" class="t2" style="color:var(--gold2);margin-top:14px" hidden></div>
+        <div><button class="btn start" type="button" data-goto="1">開始閱讀</button></div>
+        <div class="swipe">左右滑動或按方向鍵翻頁 · 約 8 分鐘讀完</div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec" id="s-me" hidden>
-    <div class="wrap">
-      <div class="eyebrow">只有你看到</div>
-      <h2 id="meTitle">我的評審足跡</h2>
-      <p class="lead">以下根據你在評審平台留下的紀錄計算，只有你登入時才會顯示。其他評審以不記名方式比較。</p>
-      <div class="me" id="meBody"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="s-journey">
-    <div class="wrap">
-      <div class="eyebrow">數碼化旅程</div>
-      <h2>七個星期，四個平台</h2>
-      <p class="lead">由收到申請表到今日周年大會，整個評審流程首次在同一套數碼系統內完成，每一步都留下可查核的紀錄。</p>
-      <div class="journey" id="journey"></div>
-      <div class="mods">
-        <div class="card mod reveal"><div class="eyebrow">平台一</div><h3>申請表數碼化</h3><div class="big">839</div><div class="lblm">項逐項裁決紀錄</div><ul><li>192 份掃描件、13 份手寫件轉成結構化資料</li><li>每份兩次獨立抽取，再逐項核對</li><li>缺頁、錯置、勾選不符全部列表交秘書處</li></ul></div>
-        <div class="card mod reveal"><div class="eyebrow">平台二</div><h3>初選評審平台</h3><div class="big">3,281</div><div class="lblm">次評審操作</div><ul><li>手機電腦同步，隨時儲存</li><li>每位同學一張卡：文章、評語、獎項、能力雷達</li><li>原始人次與均等權重兩種排序並列</li></ul></div>
-        <div class="card mod reveal"><div class="eyebrow">平台三</div><h3>面試評審平台</h3><div class="big">2,478</div><div class="lblm">次評分輸入及修改</div><ul><li>自動計時、斷網不失分、閒置自動登出</li><li>每位評審有不同的「建議先問」</li><li>寬緊校正、信度分析、決議模式</li></ul></div>
-        <div class="card mod reveal"><div class="eyebrow">平台四</div><h3>數據分析與本平台</h3><div class="big">8</div><div class="lblm">個分析主題</div><ul><li>沿用上屆分析框架並加入評審過程</li><li>評委可查看自己的評審足跡</li><li>為得獎同學的長期跟進打好基礎</li></ul></div>
+    <article class="page" data-t="目錄" data-c="0">
+      <div class="in">
+        <div class="kicker">目錄</div>
+        <h1 class="h">十二個發現，加兩章給未來</h1>
+        <p class="story">每一頁只講一件事：先看一個數字，再看它的意思，以及為甚麼沒有人工智能就看不見。想知道更多，可打開每頁底部的「深入探索」。</p>
+        <div class="toc" id="toc"></div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec" id="s-result">
-    <div class="wrap">
-      <div class="eyebrow">今屆結果</div>
-      <h2>申請多了，名額不變：約每 9 位申請者有 1 位得獎</h2>
-      <div class="grid2">
-        <div class="card reveal"><h3>兩屆篩選漏斗</h3><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="funnel"></div></div>
-        <div class="card reveal"><h3>家境越困難，得獎比例越高</h3><div class="chart" data-chart="rate"></div><div class="insight">學校未勾選資助欄的 19 位同學，沒有一位進入面試：明年應把資助欄設為必填。</div></div>
+    <article class="page" data-t="給你的一頁" data-c="0" data-role="acct" id="pg-me">
+      <div class="in">
+        <div class="kicker">只有你看到</div>
+        <h1 class="h" id="meTitle">你的評審足跡</h1>
+        <p class="story">以下根據你在評審平台留下的紀錄計算，只在你登入時顯示；其他評審以不記名方式比較。</p>
+        <div id="meBody"></div>
       </div>
-      <div class="card reveal" style="margin-top:16px">
-        <h3>每一關，誰留了下來？</h3>
-        <div class="chipset" id="mixChips"><button type="button" data-mix="talent" class="on">最強範疇</button><button type="button" data-mix="finance">資助狀況</button><button type="button" data-mix="sex">性別</button><button type="button" data-mix="grade">年級</button></div>
-        <div class="chart" data-chart="mix"></div>
-        <div class="insight">運動類由申請者的 46% 升至得獎者的 84%；小四同學入面試的比例是小六的兩倍。</div>
-      </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec" id="s-portrait">
-    <div class="wrap">
-      <div class="eyebrow">得獎者畫像</div>
-      <h2>堅毅，是得獎者最鮮明的共同語言</h2>
-      <div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請 229 人</span><span><i class="sw" style="background:var(--teal)"></i>面試 39 人</span><span><i class="sw" style="background:var(--gold)"></i>得獎 25 人</span></div>
-      <div class="grid2">
-        <div class="card reveal"><h3>紀錄與價值觀（有證據的同學比例）</h3><div class="chart" data-chart="db" data-items='[["val_堅毅","堅毅"],["opp_sust","連續三年或以上有獎項"],["val_責任感","責任感"],["opp_intl","全國或國際級獎項"],["opp_nopaid","完全沒有收費賽事獎項"],["ecr_獨創思考","獨創思考達 3 級"]]' data-scale="pct"></div><div class="insight">得獎靠持續投入，不靠付費比賽。</div></div>
-        <div class="card reveal"><h3>素質六軸（平均 0–5 級）</h3><div class="chart" data-chart="db" data-items='[["qual_per","堅毅"],["qual_psc","個人及社交"],["qual_res","責任與承擔"],["qual_hot","高層次思維"],["qual_car","仁愛與同理"],["qual_cre","創造力"]]' data-scale="lvl"></div><div class="insight">創造力在三批同學中都最低：申請表很少寫出原創作品，是明年表格可以引導的地方。</div></div>
-        <div class="card reveal"><h3>文章裡的字眼與人物</h3><div class="chart" data-chart="db" data-items='[["kw_努力","努力"],["kw_感謝／感恩","感謝／感恩"],["kw_為港爭光／國家","為港爭光／國家"],["kw_夢想","夢想"],["who_父母家人","提到父母家人"],["who_教練","提到教練"],["job_運動員","想做運動員"]]' data-scale="pct"></div></div>
-        <div class="card reveal"><h3>逆境：提到幾種困難</h3><div class="chart" data-chart="mixs" data-section="advlayer"></div><div class="insight">得獎者中面對雙重或以上逆境的佔 36%，申請者只有 12%。</div></div>
-        <div class="card reveal"><h3>運動類得獎者的主要項目</h3><div class="chart" data-chart="hbar" data-section="sport" data-stage="建議得獎" data-sort="value"></div><div class="insight">21 位運動類得獎者分佈在至少 9 類項目，舞蹈最多，冷門項目同樣獲肯定。</div></div>
-        <div class="card reveal"><h3>申請者來自哪一區</h3><div class="chart" data-chart="district"></div><div class="insight">灣仔區今屆沒有申請，中西區及離島亦少：明年的推廣方向。</div></div>
+    <article class="page" data-t="人工智能做了甚麼" data-c="0">
+      <div class="in">
+        <div class="kicker">先講清楚</div>
+        <h1 class="h">人工智能負責「讀、對、整理、提示」，<br>評審委員會負責「判斷」。</h1>
+        <div class="grid2">
+          <div class="card"><h3>人工智能做了的事</h3><ul class="do yes"><li>把 229 份申請表（192 份掃描、13 份手寫）轉成結構化資料</li><li>每份表格兩次獨立抽取，839 處不一致逐項裁決</li><li>為每位同學標示獎項層級、十二項價值觀、六項素質，並附原文引句</li><li>為面試準備每位同學的提問，並按評審背景分配</li><li>事後分析評審過程，找出規律</li></ul></div>
+          <div class="card"><h3>人工智能沒有做的事</h3><ul class="do no"><li>不評分、不排名、不建議名單</li><li>不判斷文章是否由他人代寫</li><li>不推測看不清的字，只標示「待人工核字」</li><li>不接觸同學的地址、電話及家長資料</li></ul></div>
+        </div>
+        <div class="means"><span class="lab">為甚麼重要</span>每一個數字都可以追溯到原表的某一頁。數碼化之後，評審的判斷第一次可以被看見、被比較、被改善。</div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec" id="s-process">
-    <div class="wrap">
-      <div class="eyebrow">評審過程</div>
-      <h2>數碼化之後，評審過程第一次看得見</h2>
-      <p class="lead">以下取自初選及面試平台的操作紀錄，評審以字母代替。</p>
-      <div class="grid2">
-        <div class="card reveal"><h3>初選評審在一天中甚麼時間工作</h3><div class="chart" data-chart="cols" data-src="process" data-section="phour" data-hi='["21","22","23","00"]'></div><div class="insight">62% 的操作在晚上 9 時至凌晨 1 時：義務評審在深夜工作，手機版與隨時儲存是關鍵。</div></div>
-        <div class="card reveal"><h3>初選評審在哪幾天工作</h3><div class="chart" data-chart="cols" data-src="process" data-section="pdate" data-hi='["11/19","11/20","11/21"]'></div><div class="insight">82% 集中在截止前最後三日，明年可分兩批派發。</div></div>
-        <div class="card reveal"><h3>面試五個評分項目（平均 1–5 級）</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>其他面試同學</span><span><i class="sw" style="background:var(--gold)"></i>得獎者</span></div><div class="chart" data-chart="db" data-src="process" data-stages='[["other","其他"],["award","得獎"]]' data-scale="lvl15" data-items='[["item_p1","潛能、表現、成績"],["item_p2","願景"],["item_p3","處理逆境"],["item_p4","發展需要"],["item_r1","學校推薦評語"]]'></div><div class="insight">最終評分表五項各佔 20%、家境佔 0%；「願景」最能分出高下。</div></div>
-        <div class="card reveal"><h3>面試評審的平均分（滿分 100）</h3><div class="chart" data-chart="hbar" data-src="process" data-section="ivjudge" data-fmt="dec1" data-max="100"></div><div class="insight">最嚴與最寬相差近 30 分，所以排名採用寬緊校正後的總分。</div></div>
-        <div class="card reveal"><h3>分數與評審推薦：分界線附近分不開</h3><div class="legend"><span><i class="sw" style="background:var(--gold)"></i>得獎</span><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入選</span></div><div class="chart" data-chart="scatter"></div><div class="insight">第 25 及 26 名只差 0.31 分，遠小於誤差範圍，所以以推薦比例取捨。</div></div>
-        <div class="card reveal"><h3>初選共識幾乎預告了得獎名單</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入面試</span><span><i class="sw" style="background:var(--teal)"></i>面試未入選</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="cons"></div><div class="insight">25 位得獎者中 24 位在初選已有 3 位或以上評審選「優先」。</div></div>
+    <article class="page" data-t="發現一：閱讀量" data-c="1">
+      <div class="in">
+        <div class="kicker">發現 01</div><div class="chap">規模</div>
+        <h1 class="h">評審今年要讀的，是一座小型圖書館。</h1>
+        <div class="hero"><span class="num" data-count="essay_rec" data-fmt="wan">0</span><span class="unit">萬字</span><span class="vs">自薦文章＋推薦評語</span></div>
+        <div class="story"><p>229 份申請、142 所學校、3,976 項獎項、2,449 項活動。單是文章和推薦評語，已經相當於約三本長篇小說。</p><p>申請比上屆多 <b>8%</b>，得獎名額同樣是 25 個：今屆約每 <b>9</b> 位申請者，才有 1 位得獎。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>人手逐份輸入，光是把資料打進電腦已需數星期。今年由收表到評審平台上線只用了 7 日，而且每項資料都經兩次獨立抽取核對。</p><div class="stats"><div><b>839</b>處逐項裁決</div><div><b>192</b>份掃描件</div><div><b>13</b>份手寫件</div></div></div>
+        <div class="card"><h3>兩屆篩選漏斗</h3><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="funnel"></div></div>
+        <details class="more"><summary>深入探索：申請者來自哪一區</summary><div class="body"><div class="chart" data-chart="district"></div><p class="lblm" style="font-size:13px">灣仔區今屆沒有申請，中西區及離島亦很少，是明年推廣的方向。</p></div></details>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec" id="s-edb">
-    <div class="wrap">
-      <div class="eyebrow">教育局資優教育框架</div>
-      <h2>以原文證據，對照官方框架</h2>
-      <div class="grid2">
-        <div class="card reveal"><h3>三大元素及資優三環（平均 0–5 級）</h3><div class="chart" data-chart="db" data-scale="lvl" data-items='[["qual_psc","個人及社交能力"],["qual_hot","高層次思維"],["qual_cre","創造力"],["ring_ability","三環：能力"],["ring_commitment","三環：工作熱忱"]]'></div></div>
-        <div class="card reveal"><h3>十二項首要價值觀（有證據的比例）</h3><div class="chart" data-chart="db" data-scale="pct" data-items='[["val_堅毅","堅毅"],["val_責任感","責任感"],["val_仁愛","仁愛"],["val_勤勞","勤勞"],["val_承擔精神","承擔精神"],["val_孝親","孝親"],["val_團結","團結"],["val_國民身份認同","國民身份認同"],["val_同理心","同理心"]]'></div><div class="insight">誠信、守法、尊重他人幾乎沒有同學寫出事例：不是欠缺，而是表格沒有引導。</div></div>
+    <article class="page" data-t="發現二：堅毅" data-c="2">
+      <div class="in">
+        <div class="kicker">發現 02</div><div class="chap">得獎者的共同語言</div>
+        <h1 class="h">得獎者的共同點，不是獎項最多，而是堅毅。</h1>
+        <div class="hero"><span class="num" data-count="val_堅毅_award" data-fmt="pct">0</span><span class="vs">得獎者文章或評語中有堅毅的具體事例<br>全部申請者只有 79%</span></div>
+        <div class="story"><p>在十二項價值觀之中，堅毅是唯一一項由申請到得獎一路上升、最後接近人人都有的特質。素質六軸之中，「堅毅」一軸亦拉開最多：由申請者平均 <b>2.9</b> 級升至得獎者 <b>3.8</b> 級。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要回答「得獎者有甚麼共同點」，需要為每位同學逐項判斷十二項價值觀，並找出原文引句作證據。人手做不到這個規模，也很難保持一致。</p><div class="stats"><div><b>2,748</b>次價值觀判斷（229 × 12）</div><div><b>1,374</b>次素質判斷（229 × 6）</div></div></div>
+        <div class="card"><h3>素質六軸（平均 0–5 級）</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="lvl" data-items='[["qual_per","堅毅"],["qual_psc","個人及社交"],["qual_res","責任與承擔"],["qual_hot","高層次思維"],["qual_car","仁愛與同理"]]'></div></div>
+        <div class="means"><span class="lab">對學校的意義</span>推薦同學時，寫出「困難、行動、反思」三件事，比列出更多獎項更有說服力。</div>
+        <details class="more"><summary>深入探索：十二項價值觀全部比較</summary><div class="body"><div class="chart" data-chart="db" data-scale="pct" data-items='[["val_堅毅","堅毅"],["val_責任感","責任感"],["val_仁愛","仁愛"],["val_勤勞","勤勞"],["val_承擔精神","承擔精神"],["val_孝親","孝親"],["val_團結","團結"],["val_國民身份認同","國民身份認同"],["val_同理心","同理心"],["val_尊重他人","尊重他人"],["val_守法","守法"],["val_誠信","誠信"]]'></div><p class="lblm" style="font-size:13px">誠信、守法、尊重他人幾乎沒有同學寫出事例：不是欠缺，而是申請表沒有引導他們寫。</p></div></details>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec" id="s-compare">
-    <div class="wrap">
-      <div class="eyebrow">兩屆對照</div>
-      <h2>第十五屆 → 第十六屆</h2>
-      <p class="lead">上屆數字取自頒獎禮小冊子的人工分析；今屆取自申請表與評審平台，口徑相近但不完全相同。</p>
-      <div class="grid2">
-        <div class="card reveal"><table class="cmp" id="cmpTable"><thead><tr><th>項目</th><th>第十五屆</th><th>第十六屆</th></tr></thead><tbody></tbody></table></div>
-        <div class="card reveal"><h3>得獎者的感恩對象（提到的比例）</h3><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="pair"></div><div class="insight">兩屆得獎者幾乎都感謝家人；提到教練的比例兩屆同樣是 48%。</div></div>
+    <article class="page" data-t="發現三：不靠付費比賽" data-c="3">
+      <div class="in">
+        <div class="kicker">發現 03</div><div class="chap">公平</div>
+        <h1 class="h">得獎，並不靠參加付費比賽。</h1>
+        <div class="hero"><span class="num" data-count="opp_nopaid_award" data-fmt="pct">0</span><span class="vs">得獎者完全沒有收費賽事獎項<br>申請者是 28%</span></div>
+        <div class="story"><p>3,976 項獎項之中，有 <b>860</b> 項來自商業機構舉辦的比賽。家境較好的同學，可以參加更多收費比賽，累積更多獎項。</p><p>但得獎者的獎項中，收費賽事只佔 <b>17%</b>，比申請者的 <b>21%</b> 更低。評審看重的，是真正的水平與投入。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要知道一個獎項是否來自收費比賽，需要逐項辨認主辦機構、比賽層級和名次。3,976 項獎項逐項分類，再按每位同學計算比例，是人手無法完成的工作。</p><div class="stats"><div><b>3,976</b>項獎項逐項分類</div><div><b>860</b>項商業賽事</div></div></div>
+        <div class="card"><h3>獎項紀錄與機會</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["opp_nopaid","完全沒有收費賽事獎項"],["opp_paid","收費賽事佔獎項比例"]]'></div></div>
+        <div class="means"><span class="lab">對基金的意義</span>這組數字可以直接回應「獎學金是否只照顧資源多的家庭」的疑問。</div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec" id="s-next">
-    <div class="wrap">
-      <div class="eyebrow">下一步</div>
-      <h2>由選拔，走向陪伴</h2>
-      <p class="lead">這個平台的價值不止於評審。25 位得獎同學的成長，可以在同一個地方持續記錄，成為基金向社會和捐款人說明影響力的證據。</p>
-      <div class="road">
-        <div class="card reveal"><span class="tag">2027 年初</span><h3>得獎同學學習計劃</h3><p class="lblm" style="font-size:13px">頒獎禮後為每位得獎同學建立個人頁：獎學金用途、目標、導師配對。</p></div>
-        <div class="card reveal"><span class="tag">每季</span><h3>成長紀錄</h3><p class="lblm" style="font-size:13px">比賽、作品、反思；董事及評委可留下鼓勵，形成長期陪伴。</p></div>
-        <div class="card reveal"><span class="tag">第十七屆</span><h3>網上申請與評審校準</h3><p class="lblm" style="font-size:13px">必填資助欄、創意事例欄；評審前校準會；分批評審。</p></div>
-        <div class="card reveal"><span class="tag">長遠</span><h3>十六屆得獎者資料庫</h3><p class="lblm" style="font-size:13px">追蹤歷屆得獎者去向，出版年度影響力報告，支持籌款。</p></div>
+    <article class="page" data-t="發現四：持續投入" data-c="4">
+      <div class="in">
+        <div class="kicker">發現 04</div><div class="chap">時間的證據</div>
+        <h1 class="h">一次奪冠不足夠，三年堅持才是分水嶺。</h1>
+        <div class="hero"><span class="num" data-count="opp_sust_award" data-fmt="pct">0</span><span class="vs">得獎者連續三年或以上有獎項<br>申請者是 60%</span></div>
+        <div class="story"><p>同一位同學，一年的成績可能是運氣；連續三年的紀錄，代表真正的熱誠與自律。得獎者中有全國或國際級獎項的，亦由申請者的 <b>7%</b> 升至 <b>28%</b>。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統為每位同學按年份整理獎項，畫出「成長軌跡」，再找出持續三年、層級上升的同學。評審一眼就看到一位同學的進步曲線，而不只是一張獎項清單。</p></div>
+        <div class="card"><div class="chart" data-chart="db" data-scale="pct" data-items='[["opp_sust","連續三年或以上有獎項"],["opp_intl","有全國或國際級獎項"],["ecr_獨創思考","獨創思考達 3 級"]]'></div></div>
+        <div class="means"><span class="lab">對學校的意義</span>鼓勵同學長期投入一項才能，並在申請表按年份寫清楚進步。</div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="sec admin" id="s-admin" hidden>
-    <div class="wrap">
-      <div class="eyebrow">管理員</div>
-      <h2>平台狀態</h2>
-      <div class="grid3">
-        <div class="card"><h3>評分</h3><p class="ok" style="margin:0">初選及面試評分已於 12 月 12 日鎖定</p><p class="lblm" style="font-size:13px">鎖定前已備份 329 筆面試評分及 25 筆委員會決定。</p></div>
-        <div class="card"><h3>學生個資</h3><p class="warn" style="margin:0">雲端仍存有初選及面試同學資料</p><p class="lblm" style="font-size:13px">按申請表聲明，落選者資料須於遴選完成 6 個月內銷毀；建議名單確認後一星期內清除雲端資料。</p></div>
-        <div class="card"><h3>後台入口</h3><a class="btnl" href="admin.html">初選後台</a><a class="btnl" href="interview-admin.html">面試後台</a><a class="btnl" href="index.html">初選評審頁</a><a class="btnl" href="interview.html">面試評審頁</a></div>
+    <article class="page" data-t="發現五：看不見的逆境" data-c="5">
+      <div class="in">
+        <div class="kicker">發現 05</div><div class="chap">字裏行間的困難</div>
+        <h1 class="h">得獎者背後，往往不止一種困難。</h1>
+        <div class="hero"><span class="num">36%</span><span class="vs">得獎者文章及評語提到兩種或以上逆境<br>申請者只有 12%</span></div>
+        <div class="story"><p>經濟困難、傷患、單親、特殊學習需要，同學很少直接寫出來，往往散落在文章和老師評語的一兩句之中。</p><p>得獎者中提到基層或經濟困難的有 <b>44%</b>、單親家庭 <b>20%</b>、特殊學習需要 <b>20%</b>，都遠高於申請者。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>27.5 萬字之中逐句找出困難的線索，再按同學整理成「單一、雙重、三重」逆境。評審不會因為疲倦或篇幅太長而錯過一句關鍵的話。</p></div>
+        <div class="card"><h3>文章及評語提到幾種逆境</h3><div class="chart" data-chart="mixs" data-section="advlayer"></div></div>
+        <details class="more"><summary>深入探索：逆境類型</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["adv_基層／經濟困難","基層或經濟困難"],["adv_傷患或病患","傷患或病患"],["adv_單親家庭","單親家庭"],["adv_特殊學習需要","特殊學習需要"]]'></div><p class="lblm" style="font-size:13px">按字面配對計算，只作參考。</p></div></details>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <footer>
-    <div class="wrap">
-      <div>資優教育基金 · 第十六屆「閃耀之星」才華拓展獎學金 · 數碼平台</div>
-      <div id="built"></div>
-      <div>本頁只顯示不記名匯總數據，不含任何同學姓名、學校或編號。文章字眼、逆境類型及運動項目按字面配對計算，只作參考；素質及價值觀反映申請表寫了甚麼，不是對同學本人的評價。</div>
-    </div>
-  </footer>
+    <article class="page" data-t="發現六：被遺漏的格子" data-c="6">
+      <div class="in">
+        <div class="kicker">發現 06</div><div class="chap">表格設計的力量</div>
+        <h1 class="h">一個沒有被勾選的格子，可能改變一位同學的機會。</h1>
+        <div class="hero"><span class="num">0 / 19</span><span class="vs">學校沒有勾選資助欄的同學<br>無一進入面試</span></div>
+        <div class="story"><p>家境越困難，得獎比例越高：綜援 <b>33%</b>、書簿費全免 <b>18%</b>、半免 <b>15%</b>、無資助 <b>7%</b>，與基金扶助基層的宗旨一致。</p><p>但有 19 份申請，學校沒有勾選資助狀況，這批同學沒有一位進入面試。未必是因果，卻是一個可以用表格設計消除的風險。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統把每份申請表與秘書處的評分表逐格對照，找出資助欄未勾選 19 份、組別不符 14 份、資助不符 7 份，以及頁面放錯、一份表格夾著另一位同學的申請。這些都在評審開始前交秘書處跟進。</p></div>
+        <div class="card"><h3>按資助狀況計的得獎比例</h3><div class="chart" data-chart="rate"></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>明年改用網上申請表，把資助欄設為必填，從源頭杜絕遺漏。</div>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現七：運動的地心吸力" data-c="7">
+      <div class="in">
+        <div class="kicker">發現 07</div><div class="chap">才華的分布</div>
+        <h1 class="h">運動類同學，在每一關都佔得更多。</h1>
+        <div class="hero"><span class="num" data-count="sport_share" data-fmt="pct">0</span><span class="vs">得獎者以運動為最強範疇<br>申請者 46%，上屆得獎者 56%</span></div>
+        <div class="story"><p>運動比賽場次多、名次清楚，獎項自然累積得快。今屆音樂類同學沒有一位得獎。</p><p>不過運動類得獎者分佈在至少 <b>9</b> 類項目，舞蹈最多，冷門項目同樣得到肯定。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>系統把每位同學的獎項按多元智能及教統會六大資優範疇分類，計算「最強範疇」，再追蹤每一關的比例變化。這種「漏斗中的偏移」，只有完整數據才看得見。</p></div>
+        <div class="card"><h3>每一關，誰留了下來？</h3><div class="chipset" id="mixChips"><button type="button" data-mix="talent" class="on">最強範疇</button><button type="button" data-mix="finance">資助</button><button type="button" data-mix="sex">性別</button><button type="button" data-mix="grade">年級</button></div><div class="chart" data-chart="mix"></div></div>
+        <div class="means"><span class="lab">值得董事局討論</span>是否按才華組別分開比較，讓音樂、藝術、學術類同學有同等機會。</div>
+        <details class="more"><summary>深入探索：運動類得獎者的項目、教統會六大範疇</summary><div class="body"><div class="chart" data-chart="hbar" data-section="sport" data-stage="建議得獎" data-sort="value"></div><div style="height:12px"></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["ecr_競技機械體能","競技及體能"],["ecr_學科","學科"],["ecr_視覺及表演藝術","視覺及表演藝術"],["ecr_智力","智力"],["ecr_獨創思考","獨創思考"],["ecr_領導同輩","領導同輩"]]'></div></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現八：評審的尺" data-c="8">
+      <div class="in">
+        <div class="kicker">發現 08</div><div class="chap">公平的評分</div>
+        <h1 class="h">同一批同學，最嚴與最寬的評審平均分相差近 30 分。</h1>
+        <div class="hero"><span class="num">29</span><span class="unit">分</span><span class="vs">面試評審平均分：59 分至 88 分</span></div>
+        <div class="story"><p>這不是對錯，而是每個人的尺不同。初選時亦一樣：有評審把 <b>45%</b> 同學列為「優先」，也有評審只選約一成。</p><p>如果直接把分數相加，評分較寬的評審影響會較大，上午與下午不同組合的評審亦無法比較。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台用統計模型估計每位評審的寬緊，再把所有分數放回同一把尺上；初選則同時提供「均等權重」排序。過去要靠主席經驗調整的事，今年有數據支持。</p></div>
+        <div class="card"><h3>面試評審的平均分（滿分 100，評審以字母代替）</h3><div class="chart" data-chart="hbar" data-src="process" data-section="ivjudge" data-fmt="dec1" data-max="100"></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>評審前先用幾份樣本一同評分「校準」，可以減少寬嚴差距。</div>
+        <details class="more"><summary>深入探索：初選評審的「優先」比例、選「優先」的理由</summary><div class="body"><div class="chart" data-chart="hbar" data-section="judges" data-fmt="pct"></div><div style="height:12px"></div><div class="chart" data-chart="hbar" data-src="process" data-section="reasons" data-fmt="pct" data-sort="value" data-noinline="1"></div><p class="lblm" style="font-size:13px">評審選「優先」時最常勾選「才華」，其次是「家境」。</p></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現九：0.31 分" data-c="9">
+      <div class="in">
+        <div class="kicker">發現 09</div><div class="chap">分界線</div>
+        <h1 class="h">第 25 名與第 26 名，只差 0.31 分。</h1>
+        <div class="hero"><span class="num">0.31</span><span class="unit">分</span><span class="vs">而評分誤差約 ±4 至 6.5 分</span></div>
+        <div class="story"><p>在統計上，這兩位同學分不出高下。所以鄭校長同時參考「有多少位評審建議入選」：一位得 2/8 位評審推薦，另一位得 4/9 位，結果以推薦比例取捨。</p><p>兩種排名的頭 <b>24</b> 名完全一致，說明今年的結果非常穩健。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>平台即時計算每位同學的平均分、誤差範圍及推薦比例，並把兩種排名並列。分界線上最難的決定，第一次有清楚、可解釋的依據。</p></div>
+        <div class="card"><h3>每點是一位面試同學：分數與評審推薦</h3><div class="legend"><span><i class="sw" style="background:var(--gold)"></i>得獎</span><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入選</span></div><div class="chart" data-chart="scatter"></div></div>
+        <details class="more"><summary>深入探索：面試五個評分項目</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>其他面試同學</span><span><i class="sw" style="background:var(--gold)"></i>得獎者</span></div><div class="chart" data-chart="db" data-src="process" data-stages='[["other","其他"],["award","得獎"]]' data-scale="lvl15" data-items='[["item_p1","潛能、表現、成績"],["item_p2","願景"],["item_p3","處理逆境"],["item_p4","發展需要"],["item_r1","學校推薦評語"]]'></div><p class="lblm" style="font-size:13px">最終評分表五項各佔 20%、家境佔 0%；「願景」最能分出高下。</p><div class="chart" data-chart="hbar" data-src="process" data-section="verdict" data-fmt="num"></div></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現十：深夜的評審" data-c="10">
+      <div class="in">
+        <div class="kicker">發現 10</div><div class="chap">義務評審的真實工作</div>
+        <h1 class="h">評審的工作，大多在深夜完成。</h1>
+        <div class="hero"><span class="num" data-count="prelim_night" data-src="process" data-fmt="pct">0</span><span class="vs">初選評審操作在晚上 9 時至凌晨 1 時<br>82% 集中在截止前最後三日</span></div>
+        <div class="story"><p>評審都是義務付出，日間有自己的工作。他們在深夜、在手機上，一份一份讀完同學的故事。</p><p>今年面試日（12 月 5 日）全日即場評分，翌日鄭校長整合計分，委員會於 12 月 6 日傍晚在平台記錄得獎名單。</p></div>
+        <div class="ai"><div class="lab">數碼化才看得見</div><p>過去評審過程沒有紀錄，我們不知道評審何時、如何工作。今年平台記錄了每一次操作，讓基金第一次可以按評審的真實情況改善流程。</p><div class="stats"><div><b>3,281</b>次初選操作</div><div><b>2,478</b>次面試評分輸入及修改</div></div></div>
+        <div class="card"><h3>初選評審在一天中甚麼時間工作</h3><div class="chart" data-chart="cols" data-src="process" data-section="phour" data-hi='["21","22","23","00"]'></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>手機版和隨時儲存是必需品；明年可分兩批派發申請，避免最後衝刺。</div>
+        <details class="more"><summary>深入探索：初選在哪幾天進行、面試日的評分節奏</summary><div class="body"><div class="chart" data-chart="cols" data-src="process" data-section="pdate" data-hi='["11/19","11/20","11/21"]'></div><div style="height:12px"></div><div class="chart" data-chart="cols" data-src="process" data-section="ivtime"></div></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現十一：初選已預告" data-c="11">
+      <div class="in">
+        <div class="kicker">發現 11</div><div class="chap">兩輪評審的一致</div>
+        <h1 class="h">初選的共識，幾乎預告了最終名單。</h1>
+        <div class="hero"><span class="num">24 / 25</span><span class="vs">得獎者在初選時已有 3 位或以上評審選「優先」</span></div>
+        <div class="story"><p>初選時沒有任何評審選「優先」的 <b>102</b> 位同學，無一進入面試；得到 4 位或以上評審選「優先」的 21 位同學，17 位最終得獎。</p><p>初選和面試由不同評審組合、用不同方法進行，結論卻高度一致，說明評審判斷可靠。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>六位初選評審合共作出 1,188 次判斷，每位同學至少有 4 位評審看過。把初選共識與面試結果逐一對照，需要兩個平台的數據連在一起。</p></div>
+        <div class="card"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>未入面試</span><span><i class="sw" style="background:var(--teal)"></i>面試未入選</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="cons"></div></div>
+      </div>
+    </article>
+
+    <article class="page" data-t="發現十二：最難被看見的才能" data-c="12">
+      <div class="in">
+        <div class="kicker">發現 12</div><div class="chap">盲點</div>
+        <h1 class="h">最難被看見的才能，是創造力。</h1>
+        <div class="hero"><span class="num" data-count="qual_cre_award" data-fmt="dec1">0</span><span class="unit">/ 5 級</span><span class="vs">得獎者「創造力」平均級別，六項素質中最低</span></div>
+        <div class="story"><p>不論申請、面試還是得獎者，創造力都是最少有具體證據的素質。只有約 <b>兩成</b> 同學在「獨創思考」範疇達 3 級。</p><p>這很可能不是同學欠缺創意，而是申請表沒有地方讓他們寫出原創作品和創意事例。</p></div>
+        <div class="ai"><div class="lab">沒有人工智能做不到</div><p>要發現「缺了甚麼」，比發現「有甚麼」更難。只有把 229 份申請放在同一套框架下逐項比較，盲點才會浮現。</p></div>
+        <div class="card"><h3>資優三環（Renzulli）與三大元素（平均 0–5 級）</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="lvl" data-items='[["ring_ability","能力"],["ring_commitment","工作熱忱"],["ring_creativity","創造力"],["qual_hot","高層次思維"]]'></div></div>
+        <div class="means"><span class="lab">對董事局的意義</span>明年的申請表加入「創作或創意事例」一欄，讓這種才能被看見。</div>
+      </div>
+    </article>
+
+    <article class="page" data-t="尾聲：字裏行間" data-c="13">
+      <div class="in">
+        <div class="kicker">尾聲</div><div class="chap">同學寫下的話</div>
+        <h1 class="h">每一位得獎者，都在文章裡提到家人。</h1>
+        <div class="hero"><span class="num" data-count="who_父母家人_award" data-fmt="pct">0</span><span class="vs">得獎者文章提到父母家人<br>提到教練的由 14% 升至 48%</span></div>
+        <div class="story"><p>得獎者的文章較長（中位數 <b>752</b> 字，申請者 613 字），更常寫下「夢想」、「為港爭光」，也更常提到身邊陪伴的人。</p><p>上屆得獎者有 96% 感謝父母、48% 感謝教練；兩屆的故事，驚人地相似。</p></div>
+        <div class="card"><h3>文章提到這些字眼的比例</h3><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["who_教練","提到教練"],["kw_夢想","夢想"],["kw_為港爭光／國家","為港爭光／國家"],["kw_努力","努力"],["kw_感謝／感恩","感謝／感恩"],["job_運動員","想做運動員"]]'></div></div>
+        <details class="more"><summary>深入探索：兩屆得獎者對照</summary><div class="body"><table class="cmp" id="cmpTable"><thead><tr><th>項目</th><th>第十五屆</th><th>第十六屆</th></tr></thead><tbody></tbody></table><div style="height:12px"></div><div class="legend"><span><i class="sw" style="background:var(--purple)"></i>第十五屆</span><span><i class="sw" style="background:var(--gold)"></i>第十六屆</span></div><div class="chart" data-chart="pair"></div><p class="lblm" style="font-size:13px">上屆數字取自頒獎禮小冊子的人工分析，今屆取自申請表及評審平台，口徑相近但不完全相同。</p></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="人工智能賦能學與教" data-c="14">
+      <div class="in">
+        <div class="kicker">給學校與老師</div><div class="chap">數碼化教育的下一步</div>
+        <h1 class="h">同一套方法，明天就可以走進課堂。</h1>
+        <div class="story"><p>今屆的經驗說明：人工智能最大的價值，不是代替老師判斷，而是把老師從「抄、對、找」之中釋放出來，把時間留給「讀懂學生、陪伴學生」。以下五件事，學校明天就可以開始。</p></div>
+        <div class="grid2">
+          <div class="card"><h3>1. 用「困難、行動、反思」教寫作</h3><p style="font-size:14px;margin:0;color:#D8CFC0">有堅毅具體事例的同學，由申請者 79% 升至得獎者 96%。把這三步變成學生反思寫作的框架，比背誦形容詞更能展現成長。</p></div>
+          <div class="card"><h3>2. 推薦評語寫「親眼所見」</h3><p style="font-size:14px;margin:0;color:#D8CFC0">面試「學校推薦評語」一項，得獎者平均 3.9 級，其他同學 3.1 級。分別在於有沒有老師親身觀察的具體事例，而不是篇幅或修辭。</p></div>
+          <div class="card"><h3>3. 為學生建立成長檔案</h3><p style="font-size:14px;margin:0;color:#D8CFC0">連續三年有獎項的同學，得獎比例明顯較高。學校可用數碼檔案按年記錄比賽、作品與反思，讓持續投入被看見，不再只靠一張獎項清單。</p></div>
+          <div class="card"><h3>4. 讓創造力有地方被看見</h3><p style="font-size:14px;margin:0;color:#D8CFC0">創造力是六項素質中證據最少的一項。在專題研習及校本評估中加入「原創作品」與「創意過程」記錄，回應資優教育三大元素。</p></div>
+          <div class="card"><h3>5. 人工智能整理，老師判斷</h3><p style="font-size:14px;margin:0;color:#D8CFC0">229 份申請的整理工作由人工智能完成，每個數字可追溯原文；評審把時間用在閱讀與討論。學校的作品集評審、獎學金遴選及學生支援，都可以沿用這種分工。</p></div>
+          <div class="card"><h3>6. 用數據找出被忽略的學生</h3><p style="font-size:14px;margin:0;color:#D8CFC0">「值得多看一眼」規則提醒評審留意 78 位獎項不多、但有具體素質證據的同學。學校同樣可以用數據，主動找出資源較少卻有潛能的學生。</p></div>
+        </div>
+        <div class="ai"><div class="lab">數碼化教育的原則</div><p>人工智能只建議，不決定；每一個結論都附原文證據；學生個人資料只用於評審，用完即清除。這三條原則，令科技可以放心地走進學校。</p></div>
+        <details class="more"><summary>深入探索：教統會六大資優範疇、三層架構的對照</summary><div class="body"><div class="legend"><span><i class="sw" style="background:rgba(255,255,255,.35)"></i>申請</span><span><i class="sw" style="background:var(--teal)"></i>面試</span><span><i class="sw" style="background:var(--gold)"></i>得獎</span></div><div class="chart" data-chart="db" data-scale="pct" data-items='[["ecr_競技機械體能","競技及體能"],["ecr_學科","學科"],["ecr_視覺及表演藝術","視覺及表演藝術"],["ecr_智力","智力"],["ecr_獨創思考","獨創思考"],["ecr_領導同輩","領導同輩"]]'></div><p class="lblm" style="font-size:13px">閃耀之星屬資優教育三層架構中的第三層（校外專門培育）。第一、二層由學校在課堂及校本培育中打好基礎，以上框架可作校本規劃參考。</p></div></details>
+      </div>
+    </article>
+
+    <article class="page" data-t="下一步" data-c="15">
+      <div class="in">
+        <div class="kicker">下一步</div>
+        <h1 class="h">由選拔，走向陪伴。</h1>
+        <div class="story"><p>這本書記錄的，是 25 位同學被看見的過程。下一章，是他們的成長。同一個平台，可以陪伴他們走下去，也讓基金每年都能用數據向社會說明影響力。</p></div>
+        <div class="road">
+          <div class="card"><span class="tag">2027 年初</span><h3>得獎同學學習計劃</h3><p>頒獎禮後為每位同學建立個人頁：獎學金用途、目標、導師配對。</p></div>
+          <div class="card"><span class="tag">每季</span><h3>成長紀錄</h3><p>比賽、作品、反思；董事及評委可留下鼓勵，形成長期陪伴。</p></div>
+          <div class="card"><span class="tag">第十七屆</span><h3>網上申請與評審校準</h3><p>必填資助欄、創意事例欄；評審前校準；分批評審。</p></div>
+          <div class="card"><span class="tag">長遠</span><h3>十六屆得獎者資料庫</h3><p>追蹤歷屆得獎者去向，出版年度影響力報告，支持籌款。</p></div>
+        </div>
+        <div class="means"><span class="lab">邀請</span>這個平台由基金與評委一起營運。歡迎各位評委及董事繼續使用，並提出你希望看到的跟進方式。</div>
+      </div>
+    </article>
+
+    <article class="page" data-t="關於本書" data-c="16">
+      <div class="in">
+        <div class="kicker">關於本書</div>
+        <h1 class="h">資料來源與方法</h1>
+        <div class="story" style="font-size:15px">
+          <p>申請資料：229 份申請表，每份兩次獨立抽取並逐項裁決後凍結；獎項、價值觀、素質及範疇按原文證據標示。</p>
+          <p>評審過程：初選及面試平台的操作紀錄，只取次數、比例及平均，評審以字母代替。初選及面試評分已於 2026 年 12 月 12 日鎖定。</p>
+          <p>面試成績：鄭校長 12 月 12 日的「按分數」及「按推薦比例」兩份排名；得獎名單與面試平台的委員會紀錄一致。誤差範圍約為 1.96 × 評審分歧 ÷ √評審數目。</p>
+          <p>第十五屆：去年頒獎禮小冊子的分析（申請 212、首輪 41、得獎 25）。</p>
+          <p>文章字眼、逆境類型及運動項目按字面配對計算，只作參考；素質及價值觀反映申請表寫了甚麼，不是對同學本人的評價。全書不含任何同學姓名、學校或編號。</p>
+          <p id="built" style="color:var(--muted)"></p>
+        </div>
+        <div class="card admin" id="adminCard" hidden><h3>管理員</h3><p class="ok" style="margin:0 0 4px">初選及面試評分已鎖定（鎖定前已備份）</p><p class="warn" style="margin:0 0 8px">雲端仍存有同學資料：按申請表聲明，落選者資料須於遴選完成 6 個月內銷毀。</p><a href="admin.html">初選後台</a><a href="interview-admin.html">面試後台</a><a href="index.html">初選評審頁</a><a href="interview.html">面試評審頁</a></div>
+        <div style="margin-top:20px"><button class="btn start" type="button" data-goto="1" style="display:inline-flex;width:auto;padding:12px 22px;border-radius:999px">回到目錄</button></div>
+      </div>
+    </article>
+
+  </div>
+  <div class="nav"><button class="go back" type="button" id="prevBtn">‹ 上一頁</button><span class="pn" id="pn"></span><button class="go fwd" type="button" id="nextBtn">下一頁 ›</button></div>
 </div>
 
 <script src="config.js"></script>
@@ -326,86 +429,41 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const ub64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
 let B = null, ME = null, ENC = null;
-
-async function loadEnc() {
-  if (ENC) return ENC;
-  const r = await fetch('hub-data.enc.json?v=1', {cache: 'no-store'});
-  if (!r.ok) throw new Error('資料未能載入');
-  ENC = await r.json();
-  return ENC;
-}
-async function decryptBundle(rawKey) {
-  const e = await loadEnc();
-  const k = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
-  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.b.n)}, k, ub64(e.b.c));
-  return JSON.parse(new TextDecoder().decode(pt));
-}
-async function guestKey(code) {
-  const e = await loadEnc();
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
-  const gk = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: ub64(e.salt), iterations: e.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
-  return new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.gw.n)}, gk, ub64(e.gw.c)));
-}
+async function loadEnc() { if (ENC) return ENC; const r = await fetch('hub-data.enc.json?v=2', {cache: 'no-store'}); if (!r.ok) throw new Error('資料未能載入'); ENC = await r.json(); return ENC; }
+async function decryptBundle(rawKey) { const e = await loadEnc(); const k = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']); const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.b.n)}, k, ub64(e.b.c)); return JSON.parse(new TextDecoder().decode(pt)); }
+async function guestKey(code) { const e = await loadEnc(); const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']); const gk = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: ub64(e.salt), iterations: e.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']); return new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.gw.n)}, gk, ub64(e.gw.c))); }
 async function login(user, pw) {
-  const u = String(user || '').trim().toLowerCase();
-  const email = u.includes('@') ? u : u + '@' + (CFG.EMAIL_DOMAIN || 'gef16.invalid');
+  const u = String(user || '').trim().toLowerCase(); const email = u.includes('@') ? u : u + '@' + (CFG.EMAIL_DOMAIN || 'gef16.invalid');
   const r = await fetch(BASE + '/auth/v1/token?grant_type=password', {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify({email, password: pw})});
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(/invalid/i.test(j.error_description || j.msg || '') ? '帳號或密碼不正確' : (j.error_description || j.msg || '登入失敗'));
-  const am = (j.user && j.user.app_metadata) || {};
-  if (!am.hub_key) throw new Error('這個帳號未開通本平台，請改用嘉賓通行碼');
+  const am = (j.user && j.user.app_metadata) || {}; if (!am.hub_key) throw new Error('這個帳號未開通本平台，請改用嘉賓通行碼');
   return {key: am.hub_key, me: am.hub || null};
 }
-function save(keyB64, me) { try { sessionStorage.setItem(SK, JSON.stringify({k: keyB64, me})); } catch (e) {} }
-async function start(keyB64, me) {
-  B = await decryptBundle(ub64(keyB64));
-  ME = me;
-  save(keyB64, me);
-  $('#gate').hidden = true; $('#app').hidden = false;
-  render();
-}
-// ---- gate
+function save(k, me) { try { sessionStorage.setItem(SK, JSON.stringify({k, me})); } catch (e) {} }
+async function start(k, me) { B = await decryptBundle(ub64(k)); ME = me; save(k, me); $('#gate').hidden = true; $('#app').hidden = false; render(); }
 const err = (m) => { $('#err').textContent = m || ''; };
 $('#tabGuest').onclick = () => { $('#tabGuest').classList.add('on'); $('#tabAcct').classList.remove('on'); $('#fGuest').hidden = false; $('#fAcct').hidden = true; err(); };
 $('#tabAcct').onclick = () => { $('#tabAcct').classList.add('on'); $('#tabGuest').classList.remove('on'); $('#fAcct').hidden = false; $('#fGuest').hidden = true; err(); };
-$('#fGuest').onsubmit = async (ev) => {
-  ev.preventDefault(); err(); const b = $('#bGuest'); b.disabled = true; b.textContent = '驗證中…';
-  try { const k = await guestKey($('#code').value.trim()); await start(b64(k), null); }
-  catch (e) { err(e && e.name === 'OperationError' ? '通行碼不正確' : (e.message || '未能進入')); }
-  finally { b.disabled = false; b.textContent = '進入平台'; }
-};
-$('#fAcct').onsubmit = async (ev) => {
-  ev.preventDefault(); err(); const b = $('#bAcct'); b.disabled = true; b.textContent = '登入中…';
-  try { const r = await login($('#user').value, $('#pw').value); await start(r.key, r.me); $('#pw').value = ''; }
-  catch (e) { err(e.message || '登入失敗'); }
-  finally { b.disabled = false; b.textContent = '登入'; }
-};
+$('#fGuest').onsubmit = async (ev) => { ev.preventDefault(); err(); const b = $('#bGuest'); b.disabled = true; b.textContent = '驗證中…';
+  try { const k = await guestKey($('#code').value.trim()); await start(b64(k), null); } catch (e) { err(e && e.name === 'OperationError' ? '通行碼不正確' : (e.message || '未能打開')); } finally { b.disabled = false; b.textContent = '打開'; } };
+$('#fAcct').onsubmit = async (ev) => { ev.preventDefault(); err(); const b = $('#bAcct'); b.disabled = true; b.textContent = '登入中…';
+  try { const r = await login($('#user').value, $('#pw').value); await start(r.key, r.me); $('#pw').value = ''; } catch (e) { err(e.message || '登入失敗'); } finally { b.disabled = false; b.textContent = '登入'; } };
 $('#logout').onclick = () => { try { sessionStorage.removeItem(SK); } catch (e) {} location.hash = ''; location.reload(); };
 try { const s = JSON.parse(sessionStorage.getItem(SK) || 'null'); if (s && s.k) start(s.k, s.me).catch(() => sessionStorage.removeItem(SK)); } catch (e) {}
 
-// ---- data helpers
 const COL = {apply: 'rgba(255,255,255,.35)', other: 'rgba(255,255,255,.35)', interview: '#2A9D8F', award: '#D4A843', last: '#8B6DAF'};
 const PAL = ['#D4A843', '#2A9D8F', '#E76F51', '#5DADE2', '#8B6DAF', '#7FB685', '#C9655A'];
 const rows = (sec, src) => (B[src || 'metrics'] || []).filter((r) => r.section === sec);
 const byKey = (k, src) => (B[src || 'metrics'] || []).find((r) => r.key === k);
 const pct = (v) => Math.round(v * 100) + '%';
 const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tipFor(el) {
-  const t = document.createElement('div'); t.className = 'tip'; el.appendChild(t);
-  return {show(lines, x, y) { t.replaceChildren(...lines.map((s) => { const d = document.createElement('div'); d.textContent = s; return d; })); t.style.opacity = 1; const w = t.offsetWidth; t.style.left = Math.max(0, Math.min(el.clientWidth - w, x + 12)) + 'px'; t.style.top = Math.max(0, y - t.offsetHeight - 8) + 'px'; }, hide() { t.style.opacity = 0; }};
-}
-function hov(sel, el, tip, lines) {
-  sel.on('mousemove', (e) => { const [x, y] = d3.pointer(e, el); tip.show(lines, x, y); }).on('mouseleave', tip.hide)
-     .on('touchstart', (e) => { const [x, y] = d3.pointer(e.touches[0], el); tip.show(lines, x, y); }, {passive: true});
-}
-function mkSvg(el, h, label) {
-  const w = Math.max(260, el.clientWidth);
-  const s = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', label).style('display', 'block').style('overflow', 'visible');
-  return {s, w};
-}
+function tipFor(el) { const t = document.createElement('div'); t.className = 'tip'; el.appendChild(t);
+  return {show(lines, x, y) { t.replaceChildren(...lines.map((s) => { const d = document.createElement('div'); d.textContent = s; return d; })); t.style.opacity = 1; const w = t.offsetWidth; t.style.left = Math.max(0, Math.min(el.clientWidth - w, x + 12)) + 'px'; t.style.top = Math.max(0, y - t.offsetHeight - 8) + 'px'; }, hide() { t.style.opacity = 0; }}; }
+function hov(sel, el, tip, lines) { sel.on('mousemove', (e) => { const [x, y] = d3.pointer(e, el); tip.show(lines, x, y); }).on('mouseleave', tip.hide).on('touchstart', (e) => { const [x, y] = d3.pointer(e.touches[0], el); tip.show(lines, x, y); }, {passive: true}); }
+function mkSvg(el, h, label) { const w = Math.max(260, el.clientWidth); const s = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', label).style('display', 'block').style('overflow', 'visible'); return {s, w}; }
 function tw(s, strs) { const g = s.append('g').attr('class', 'lbl'); let m = 0; strs.forEach((x) => { m = Math.max(m, g.append('text').text(x).node().getComputedTextLength()); }); g.remove(); return m; }
 const grow = (sel, attr, to) => reduce ? sel.attr(attr, to) : sel.attr(attr, 0).transition().duration(900).ease(d3.easeCubicOut).attr(attr, to);
-
 const CH = {};
 CH.funnel = (el) => {
   const r = rows('funnel'); const st = ['申請', '面試', '得獎'];
@@ -489,15 +547,16 @@ CH.hbar = (el) => {
   r = el.dataset.sort === 'value' ? r.filter((q) => q.value > 0).sort((a, b) => b.value - a.value) : r.sort((a, b) => a.order - b.order);
   const f = (v) => fk === 'pct' ? pct(v) : fk === 'dec1' ? d3.format('.1f')(v) : d3.format(',')(v);
   const ex = (q) => q.note ? '　' + q.note : '';
+  const exi = (q) => el.dataset.noinline ? '' : ex(q);
   const bh = 20, gap = 10; const {s, w} = mkSvg(el, r.length * (bh + gap), '橫向棒形圖');
-  const L = tw(s, r.map((q) => q.cat)) + 10, R = Math.min(w * 0.45, tw(s, r.map((q) => f(q.value) + ex(q))) + 10);
+  const L = tw(s, r.map((q) => q.cat)) + 10, R = Math.min(w * 0.45, tw(s, r.map((q) => f(q.value) + exi(q))) + 10);
   const x = d3.scaleLinear().domain([0, +el.dataset.max || d3.max(r, (q) => q.value) || 1]).range([0, Math.max(40, w - L - R)]); const tip = tipFor(el);
   r.forEach((q, i) => {
     const y = i * (bh + gap);
     s.append('text').attr('class', 'lbl').attr('x', 0).attr('y', y + bh / 2 + 4).text(q.cat);
     const rc = s.append('rect').attr('x', L).attr('y', y).attr('height', bh).attr('rx', 4).style('fill', COL.award);
     grow(rc, 'width', Math.max(2, x(q.value))); hov(rc, el, tip, [q.cat, f(q.value) + ex(q)]);
-    s.append('text').attr('class', 'lbl').attr('x', L + x(q.value) + 6).attr('y', y + bh / 2 + 4).text(f(q.value) + ex(q));
+    s.append('text').attr('class', 'lbl').attr('x', L + x(q.value) + 6).attr('y', y + bh / 2 + 4).text(f(q.value) + exi(q));
   });
 };
 CH.cols = (el) => {
@@ -566,101 +625,94 @@ CH.pair = (el) => {
       s.append('text').attr('class', 'lblm').attr('x', L + x(v) + 5).attr('y', y + j * (bh + 2) + bh - 1).text(pct(v)); }); });
 };
 
-function drawChart(el) { el.replaceChildren(); try { CH[el.dataset.chart](el); } catch (e) { const p = document.createElement('p'); p.className = 'lblm'; p.textContent = '這部分未能顯示。'; el.appendChild(p); console.error(e); } el.dataset.drawn = '1'; }
 
+function drawChart(el) { if (!el.clientWidth) return; el.replaceChildren(); try { CH[el.dataset.chart](el); } catch (e) { const p = document.createElement('p'); p.className = 'lblm'; p.textContent = '這部分未能顯示。'; el.appendChild(p); console.error(e); } el.dataset.drawn = '1'; }
+function heroVal(key, src) {
+  if (key === 'essay_rec') return (byKey('kpi_essay_chars').value + byKey('kpi_rec_chars').value);
+  if (key === 'sport_share') return byKey('mix_talent_award_身體動覺').value / byKey('mix_talent_award_身體動覺').n;
+  const r = byKey(key, src); return r ? r.value : null;
+}
 function countUp(el) {
-  const src = el.dataset.src || 'metrics'; const r = byKey(el.dataset.count, src); if (!r) return;
-  const to = el.dataset.fmt === 'wan' ? r.value / 10000 : r.value; const fmt = el.dataset.fmt === 'wan' ? d3.format('.1f') : d3.format(',');
+  const v = heroVal(el.dataset.count, el.dataset.src); if (v == null) return; const f = el.dataset.fmt;
+  const to = f === 'wan' ? v / 10000 : f === 'pct' ? v * 100 : v;
+  const fmt = f === 'wan' ? d3.format('.1f') : f === 'pct' ? ((x) => Math.round(x) + '%') : f === 'dec1' ? d3.format('.1f') : d3.format(',');
   if (reduce) { el.textContent = fmt(to); return; }
-  const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = fmt(to * d3.easeCubicOut(k)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1300); el.textContent = fmt(to * d3.easeCubicOut(k)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
 }
-
-function renderJourney() {
-  const tl = rows('timeline', 'process').sort((a, b) => a.order - b.order);
-  const xs = ['老師與家長提交申請表', '兩次獨立抽取、逐項核對', '評委以帳號登入、手機評審', '按學校勾選自動計算家境分', '綜合評審共識，邀請面試', '自動計時、斷網不失分', '與鄭校長名單完全一致', '董事局確認名單'];
-  $('#journey').replaceChildren(...tl.map((r, i) => { const d = document.createElement('div'); d.className = 'step reveal';
-    d.innerHTML = '<div class="n"></div><div class="d"></div><div class="t"></div><div class="x"></div>';
-    d.querySelector('.n').textContent = String(i + 1).padStart(2, '0'); d.querySelector('.d').textContent = r.note; d.querySelector('.t').textContent = r.cat; d.querySelector('.x').textContent = xs[i] || ''; return d; }));
-}
-function renderCompare() {
-  const L = B.last; const v = (k) => (byKey(k) || {}).value;
-  const adv2 = (v('advlayer_2_award') || 0) + (v('advlayer_3_award') || 0);
-  const rowsT = [['申請份數', L.funnel[0], v('funnel_apply')], ['首輪或面試', L.funnel[1], v('funnel_interview')], ['得獎', L.funnel[2], v('funnel_award')],
-    ['得獎女生', L.sex['女'] + ' 人', v('mix_sex_award_女') + ' 人'], ['體育運動類得獎者', L.talent[0][1] + ' 人', v('mix_talent_award_身體動覺') + ' 人'],
-    ['面對雙重或以上逆境', (L.overlap.double + L.overlap.triple) + ' 人', adv2 + ' 人'], ['基層或經濟困難', L.adversity[0][1] + ' 人', Math.round(v('adv_基層／經濟困難_award') * 25) + ' 人']];
-  $('#cmpTable tbody').replaceChildren(...rowsT.map(([a, b, c]) => { const tr = document.createElement('tr'); [a, b, c].forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; if (i) td.className = 'n'; tr.appendChild(td); }); return tr; }));
-}
-function ringSvg(frac, color) {
-  const r = 30, c = 2 * Math.PI * r; const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('width', 76); svg.setAttribute('height', 76); svg.setAttribute('viewBox', '0 0 76 76');
-  const bg = document.createElementNS(ns, 'circle'); bg.setAttribute('cx', 38); bg.setAttribute('cy', 38); bg.setAttribute('r', r); bg.setAttribute('fill', 'none'); bg.setAttribute('stroke', 'rgba(255,255,255,.1)'); bg.setAttribute('stroke-width', 8);
-  const fg = document.createElementNS(ns, 'circle'); fg.setAttribute('cx', 38); fg.setAttribute('cy', 38); fg.setAttribute('r', r); fg.setAttribute('fill', 'none'); fg.setAttribute('stroke', color); fg.setAttribute('stroke-width', 8); fg.setAttribute('stroke-linecap', 'round');
-  fg.setAttribute('transform', 'rotate(-90 38 38)'); fg.setAttribute('stroke-dasharray', c); fg.setAttribute('stroke-dashoffset', c);
-  fg.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)'; requestAnimationFrame(() => requestAnimationFrame(() => fg.setAttribute('stroke-dashoffset', c * (1 - Math.max(0, Math.min(1, frac))))));
-  svg.append(bg, fg); return svg;
-}
-function card(title, cls) { const d = document.createElement('div'); d.className = 'card reveal ' + (cls || ''); const h = document.createElement('h3'); h.textContent = title; d.appendChild(h); return d; }
-function stat(parent, label, value) { const l = document.createElement('div'); l.className = 'statline'; const a = document.createElement('span'); a.textContent = label; const b = document.createElement('b'); b.textContent = value; l.append(a, b); parent.appendChild(l); }
-function ring(parent, frac, color, big, label) { const w = document.createElement('div'); w.className = 'ring'; const t = document.createElement('div'); const v = document.createElement('div'); v.className = 'rv'; v.textContent = big; const l = document.createElement('div'); l.className = 'rl'; l.textContent = label; t.append(v, l); w.append(ringSvg(frac, color), t); parent.appendChild(w); }
+function ringSvg(frac, color) { const r = 30, c = 2 * Math.PI * r, ns = 'http://www.w3.org/2000/svg'; const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('width', 76); svg.setAttribute('height', 76);
+  const mk = (st, w) => { const e = document.createElementNS(ns, 'circle'); e.setAttribute('cx', 38); e.setAttribute('cy', 38); e.setAttribute('r', r); e.setAttribute('fill', 'none'); e.setAttribute('stroke', st); e.setAttribute('stroke-width', w); return e; };
+  const bg = mk('rgba(255,255,255,.1)', 8), fg = mk(color, 8); fg.setAttribute('stroke-linecap', 'round'); fg.setAttribute('transform', 'rotate(-90 38 38)'); fg.setAttribute('stroke-dasharray', c); fg.setAttribute('stroke-dashoffset', c); fg.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)';
+  requestAnimationFrame(() => requestAnimationFrame(() => fg.setAttribute('stroke-dashoffset', c * (1 - Math.max(0, Math.min(1, frac)))))); svg.append(bg, fg); return svg; }
+function card(title) { const d = document.createElement('div'); d.className = 'card'; const h = document.createElement('h3'); h.textContent = title; d.appendChild(h); return d; }
+function stat(p, a, b) { const l = document.createElement('div'); l.className = 'statline'; const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; l.append(x, y); p.appendChild(l); }
+function ring(p, frac, color, big, label) { const w = document.createElement('div'); w.className = 'ring'; const t = document.createElement('div'); const v = document.createElement('div'); v.className = 'rv'; v.textContent = big; const l = document.createElement('div'); l.className = 'rl'; l.textContent = label; t.append(v, l); w.append(ringSvg(frac, color), t); p.appendChild(w); }
 function renderMe() {
-  const sec = $('#s-me'); const body = $('#meBody'); body.replaceChildren();
-  if (!ME) { sec.hidden = true; return; }
-  sec.hidden = false; $('#meTitle').textContent = ME.name + '的評審足跡';
-  const iv = ME.iv, pre = ME.pre;
+  const body = $('#meBody'); body.replaceChildren(); if (!ME) return;
+  $('#meTitle').textContent = ME.name + '，這是你的評審足跡'; const iv = ME.iv, pre = ME.pre;
   if (iv) {
-    const c1 = card('面試：你的眼光', 'glow');
+    const c1 = card('面試：你的眼光'); c1.style.borderColor = 'rgba(212,168,67,.4)';
     if (iv.yes) ring(c1, iv.yes_won / iv.yes, '#D4A843', pct(iv.yes_won / iv.yes), '你建議入選的 ' + iv.yes + ' 位同學中，' + iv.yes_won + ' 位最終得獎');
     stat(c1, '你評分的同學', iv.n + ' 位'); stat(c1, '最終得獎者中你評過', iv.won_seen + ' 位，其中 ' + iv.won_yes + ' 位你建議入選');
-    stat(c1, '與評審團的一致度', iv.agree >= 0.8 ? '很高（' + iv.agree + '）' : iv.agree >= 0.6 ? '高（' + iv.agree + '）' : '中等（' + iv.agree + '）');
-    body.appendChild(c1);
-    const c2 = card('面試：你的尺度');
-    stat(c2, '你的平均分', iv.mean + ' 分'); stat(c2, '全體評審平均', iv.panel + ' 分');
+    stat(c1, '與評審團的一致度', (iv.agree >= 0.8 ? '很高' : iv.agree >= 0.6 ? '高' : '中等') + '（' + iv.agree + '）'); body.appendChild(c1);
+    const c2 = card('面試：你的尺度'); stat(c2, '你的平均分', iv.mean + ' 分'); stat(c2, '全體評審平均', iv.panel + ' 分');
     if (iv.rank) { const m = document.createElement('div'); m.className = 'meter'; const pin = document.createElement('div'); pin.className = 'pin'; pin.textContent = '你'; pin.style.left = ((iv.rank - 0.5) / iv.of * 100) + '%'; m.appendChild(pin); c2.appendChild(m);
       const mm = document.createElement('div'); mm.className = 'mm'; mm.innerHTML = '<span>較嚴</span><span>較寬</span>'; c2.appendChild(mm);
-      const p = document.createElement('p'); p.className = 'lblm'; p.style.fontSize = '13px'; p.textContent = '在 ' + iv.of + ' 位面試評審中，你的平均分由嚴至寬排第 ' + iv.rank + '。平台的寬緊校正會把每位評審放回同一把尺上。'; c2.appendChild(p); }
+      const p = document.createElement('p'); p.style.cssText = 'font-size:13px;color:var(--muted)'; p.textContent = '在 ' + iv.of + ' 位面試評審中，你的平均分由嚴至寬排第 ' + iv.rank + '。寬緊校正會把每位評審放回同一把尺上，所以沒有對錯。'; c2.appendChild(p); }
     body.appendChild(c2);
-    const c3 = card('面試：你各項評分與評審團（1–5 級）'); const ch = document.createElement('div'); ch.className = 'chart'; c3.appendChild(ch); body.appendChild(c3);
-    requestAnimationFrame(() => { const items = iv.items; const rh = 30; const {s, w} = mkSvg(ch, items.length * rh + 22, '你與評審團各項平均');
-      const L = Math.min(w * 0.42, tw(s, items.map((d) => d[0])) + 12); const x = d3.scaleLinear().domain([1, 5]).range([L, w - 36]);
-      s.append('g').attr('class', 'ax').attr('transform', 'translate(0,' + (items.length * rh + 4) + ')').call(d3.axisBottom(x).ticks(4).tickFormat(d3.format('d')).tickSizeOuter(0));
-      items.forEach(([lab, mine, panel], i) => { const y = i * rh + rh / 2; s.append('text').attr('class', 'lbl').attr('x', 0).attr('y', y + 4).text(lab);
-        s.append('line').attr('x1', x(panel)).attr('x2', x(mine)).attr('y1', y).attr('y2', y).style('stroke', 'rgba(212,168,67,.35)').attr('stroke-width', 3);
-        s.append('circle').attr('cx', x(panel)).attr('cy', y).attr('r', 5).style('fill', 'rgba(255,255,255,.4)');
-        s.append('circle').attr('cx', x(mine)).attr('cy', y).attr('r', 6).style('fill', '#D4A843');
-        s.append('text').attr('class', 'lbl').attr('x', x(Math.max(mine, panel)) + 8).attr('y', y + 4).style('fill', '#F5E6B8').text(d3.format('.1f')(mine)); });
-      const lg = document.createElement('div'); lg.className = 'legend'; lg.innerHTML = '<span><i class="sw" style="background:#D4A843"></i>你</span><span><i class="sw" style="background:rgba(255,255,255,.4)"></i>評審團平均</span>'; c3.insertBefore(lg, ch); });
+    const c3 = card('面試：你各項評分與評審團（1–5 級）'); const lg = document.createElement('div'); lg.className = 'legend'; lg.innerHTML = '<span><i class="sw" style="background:#D4A843"></i>你</span><span><i class="sw" style="background:rgba(255,255,255,.4)"></i>評審團平均</span>'; const ch = document.createElement('div'); ch.className = 'chart'; ch.dataset.me = '1'; c3.append(lg, ch); body.appendChild(c3);
   }
   if (pre) {
-    const c4 = card('初選：你的判斷', iv ? '' : 'glow'); const A = pre.tiers.A || 0;
+    const c4 = card('初選：你的判斷'); const A = pre.tiers.A || 0;
     if (A) ring(c4, pre.a_won / A, '#2A9D8F', pre.a_won + ' 位', '你選「優先」的 ' + A + ' 位同學中，最終得獎的人數');
-    stat(c4, '你閱讀並分層的申請', pre.n + ' 份'); stat(c4, '優先／考慮／暫不考慮', (pre.tiers.A || 0) + '／' + (pre.tiers.B || 0) + '／' + (pre.tiers.C || 0));
-    stat(c4, '你的「優先」之中進入面試', pre.a_iv + ' 位');
-    if (pre.reasons && pre.reasons.length) stat(c4, '你最常勾選的理由', pre.reasons.map((r) => r[0]).join('、'));
-    body.appendChild(c4);
+    stat(c4, '你閱讀並分層的申請', pre.n + ' 份'); stat(c4, '優先／考慮／暫不考慮', (pre.tiers.A || 0) + '／' + (pre.tiers.B || 0) + '／' + (pre.tiers.C || 0)); stat(c4, '你的「優先」之中進入面試', pre.a_iv + ' 位');
+    if (pre.reasons && pre.reasons.length) stat(c4, '你最常勾選的理由', pre.reasons.map((r) => r[0]).join('、')); body.appendChild(c4);
   }
-  if (!iv && !pre) { const c = card('歡迎'); const p = document.createElement('p'); p.className = 'lblm'; p.style.fontSize = '14px'; p.textContent = ME.role === 'admin' ? '你以管理員身份登入，可在頁底「管理」查看平台狀態。' : '這個帳號在本屆沒有評審紀錄。'; c.appendChild(p); body.appendChild(c); }
+  if (!iv && !pre) { const c = card('歡迎'); const p = document.createElement('p'); p.textContent = ME.role === 'admin' ? '你以管理員身份登入，可在「關於本書」一頁查看平台狀態。' : '這個帳號在本屆沒有評審紀錄。'; c.appendChild(p); body.appendChild(c); }
 }
-
+function drawMe() { const ch = $('[data-me]'); if (!ch || !ME || !ME.iv || !ch.clientWidth) return; ch.replaceChildren(); const items = ME.iv.items, rh = 30; const {s, w} = mkSvg(ch, items.length * rh + 22, '你與評審團各項平均');
+  const L = Math.min(w * 0.42, tw(s, items.map((d) => d[0])) + 12); const x = d3.scaleLinear().domain([1, 5]).range([L, w - 36]);
+  s.append('g').attr('class', 'ax').attr('transform', 'translate(0,' + (items.length * rh + 4) + ')').call(d3.axisBottom(x).ticks(4).tickFormat(d3.format('d')).tickSizeOuter(0));
+  items.forEach(([lab, mine, panel], i) => { const y = i * rh + rh / 2; s.append('text').attr('class', 'lbl').attr('x', 0).attr('y', y + 4).text(lab);
+    s.append('line').attr('x1', x(panel)).attr('x2', x(mine)).attr('y1', y).attr('y2', y).style('stroke', 'rgba(212,168,67,.35)').attr('stroke-width', 3);
+    s.append('circle').attr('cx', x(panel)).attr('cy', y).attr('r', 5).style('fill', 'rgba(255,255,255,.4)'); s.append('circle').attr('cx', x(mine)).attr('cy', y).attr('r', 6).style('fill', '#D4A843');
+    s.append('text').attr('class', 'lbl').attr('x', x(Math.max(mine, panel)) + 8).attr('y', y + 4).style('fill', '#F5E6B8').text(d3.format('.1f')(mine)); }); }
+function renderCompare() {
+  const L = B.last, v = (k) => (byKey(k) || {}).value; const adv2 = (v('advlayer_2_award') || 0) + (v('advlayer_3_award') || 0);
+  const T = [['申請份數', L.funnel[0], v('funnel_apply')], ['首輪或面試', L.funnel[1], v('funnel_interview')], ['得獎', L.funnel[2], v('funnel_award')], ['得獎女生', L.sex['女'] + ' 人', v('mix_sex_award_女') + ' 人'], ['體育運動類得獎者', L.talent[0][1] + ' 人', v('mix_talent_award_身體動覺') + ' 人'], ['面對雙重或以上逆境', (L.overlap.double + L.overlap.triple) + ' 人', adv2 + ' 人'], ['感謝或提到父母家人', '96%', pct(v('who_父母家人_award'))]];
+  $('#cmpTable tbody').replaceChildren(...T.map((r) => { const tr = document.createElement('tr'); r.forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; if (i) td.className = 'n'; tr.appendChild(td); }); return tr; }));
+}
+// ---- book
+let pages = [], cur = 0, MIXSET = false;
+function visiblePages() { return $$('.page').filter((p) => !p.hidden); }
+function show(i, dir) {
+  pages = visiblePages(); i = Math.max(0, Math.min(pages.length - 1, i));
+  pages.forEach((p, j) => { p.classList.toggle('cur', j === i); p.classList.toggle('prev', j < i); p.classList.toggle('next', j > i); });
+  cur = i; const p = pages[i]; p.scrollTop = 0;
+  $('#ttl').innerHTML = ''; const b = document.createElement('b'); b.textContent = (i + 1) + ' / ' + pages.length; $('#ttl').append(b, document.createTextNode(p.dataset.t));
+  $('#pn').textContent = ''; $('#prog').style.width = ((i + 1) / pages.length * 100) + '%';
+  $('#prevBtn').disabled = i === 0; $('#nextBtn').disabled = i === pages.length - 1;
+  try { history.replaceState(null, '', '#p' + (i + 1)); } catch (e) {}
+  setTimeout(() => { $$('[data-chart]', p).forEach((el) => { if (!el.dataset.drawn && !el.closest('details:not([open])')) drawChart(el); }); $$('[data-count]', p).forEach((el) => { if (!el.dataset.done) { el.dataset.done = '1'; countUp(el); } }); if (p.id === 'pg-me') drawMe(); }, 120);
+}
 function render() {
   const acct = !!ME, admin = ME && ME.role === 'admin';
-  $('#who').textContent = acct ? ME.name + (admin ? '・管理員' : '・評委') : '嘉賓';
-  $$('[data-role="acct"]').forEach((a) => { a.hidden = !acct; }); $$('[data-role="admin"]').forEach((a) => { a.hidden = !admin; });
-  $('#s-admin').hidden = !admin;
-  const hello = $('#hello'); if (acct) { hello.hidden = false; hello.textContent = '歡迎回來，' + ME.name + '。多謝你為今屆同學付出的時間。'; } else hello.hidden = true;
+  $$('[data-role="acct"]').forEach((p) => { p.hidden = !acct; }); $('#adminCard').hidden = !admin;
+  const hello = $('#hello'); if (acct) { hello.hidden = false; hello.textContent = '歡迎你，' + ME.name + '。多謝你為今屆同學付出的時間；目錄後有一頁只屬於你。'; } else hello.hidden = true;
   $('#built').textContent = '資料更新：' + B.built + '（香港時間）';
-  renderJourney(); renderCompare(); renderMe();
+  renderMe(); renderCompare();
+  pages = visiblePages();
+  const toc = $('#toc'); toc.replaceChildren(...pages.map((p, i) => ({p, i})).filter(({p}) => p.dataset.c !== '0' || p.id === 'pg-me' || p.dataset.t === '人工智能做了甚麼').map(({p, i}) => {
+    const bt = document.createElement('button'); bt.type = 'button'; const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1).padStart(2, '0'); const x = document.createElement('span'); x.className = 'x'; x.textContent = p.dataset.t; bt.append(n, x); bt.onclick = () => show(i); return bt; }));
+  $$('[data-goto]').forEach((b) => b.onclick = () => show(+b.dataset.goto));
+  $('#prevBtn').onclick = () => show(cur - 1); $('#nextBtn').onclick = () => show(cur + 1); $('#tocBtn').onclick = () => show(1);
+  document.addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1); });
+  let sx = 0, sy = 0, st = 0; const stage = $('#stage');
+  stage.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive: true});
+  stage.addEventListener('touchend', (e) => { const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 700 && !e.target.closest('svg')) show(cur + (dx < 0 ? 1 : -1)); }, {passive: true});
   $$('#mixChips button').forEach((b) => b.onclick = () => { MIX = b.dataset.mix; $$('#mixChips button').forEach((x) => x.classList.toggle('on', x === b)); drawChart($('[data-chart="mix"]')); });
-  const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (!e.isIntersecting) return; const t = e.target;
-    if (t.classList.contains('reveal')) t.classList.add('in');
-    if (t.dataset.chart && !t.dataset.drawn) drawChart(t);
-    if (t.dataset.count && !t.dataset.done) { t.dataset.done = '1'; countUp(t); }
-    io.unobserve(t); }), {rootMargin: '0px 0px -8% 0px'});
-  $$('.reveal, [data-chart], [data-count]').forEach((el) => io.observe(el));
-  const secs = $$('section[id]'); const links = $$('#nav a');
-  const so = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
-  secs.forEach((s) => so.observe(s));
-  let lastW = window.innerWidth, tmr = null;
-  window.addEventListener('resize', () => { clearTimeout(tmr); tmr = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 40) return; lastW = window.innerWidth; $$('[data-chart][data-drawn]').forEach(drawChart); }, 250); });
+  $$('details.more').forEach((d) => d.addEventListener('toggle', () => { if (d.open) setTimeout(() => $$('[data-chart]', d).forEach((el) => { if (!el.dataset.drawn) drawChart(el); }), 30); }));
+  let lw = window.innerWidth, tm = null; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (Math.abs(window.innerWidth - lw) < 40) return; lw = window.innerWidth; $$('[data-chart][data-drawn]').forEach((el) => { el.dataset.drawn = ''; }); show(cur); }, 250); });
+  const h = (location.hash.match(/^#p(\d+)$/) || [])[1]; show(h ? +h - 1 : 0);
 }
 })();
 </script>
