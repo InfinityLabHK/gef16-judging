@@ -191,7 +191,7 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
 
     <article class="page" data-t="現場決策參考" data-c="0" id="pg-cmp" hidden>
       <div class="in">
-        <div class="kicker">只供評委 · 人工智能只提供資料，由評委即場決定</div>
+        <div class="kicker">今日委員會討論用 · 人工智能只提供資料，由評委即場決定</div>
         <h1 class="h" id="cmpTitle"></h1>
         <p class="story" id="cmpLead"></p>
         <div id="cmpBody"></div>
@@ -468,7 +468,7 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const ub64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
 let B = null, ME = null, ENC = null;
-async function loadEnc() { if (ENC) return ENC; const r = await fetch('hub-data.enc.json?v=2', {cache: 'no-store'}); if (!r.ok) throw new Error('資料未能載入'); ENC = await r.json(); return ENC; }
+async function loadEnc() { if (ENC) return ENC; const r = await fetch('hub-data.enc.json?v=3', {cache: 'no-store'}); if (!r.ok) throw new Error('資料未能載入'); ENC = await r.json(); return ENC; }
 async function decryptBundle(rawKey) { const e = await loadEnc(); const k = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']); const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.b.n)}, k, ub64(e.b.c)); return JSON.parse(new TextDecoder().decode(pt)); }
 async function guestKey(code) { const e = await loadEnc(); const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']); const gk = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: ub64(e.salt), iterations: e.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']); return new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: ub64(e.gw.n)}, gk, ub64(e.gw.c))); }
 async function login(user, pw) {
@@ -709,7 +709,7 @@ function renderMe() {
   if (!iv && !pre) renderPanel(body);
 }
 function renderCmp() {
-  const C = ME && ME.cmp; const pg = $('#pg-cmp'); pg.hidden = !C; if (!C) return;
+  const C = (ME && ME.cmp) || B.cmp; const pg = $('#pg-cmp'); pg.hidden = !C; if (!C) return;
   $('#cmpTitle').textContent = C.t; $('#cmpLead').textContent = C.lead; const body = $('#cmpBody'); body.replaceChildren();
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const head = el('div', 'cmphead'); head.appendChild(el('div', '', '')).style.visibility = 'hidden';
@@ -789,7 +789,7 @@ function render() {
   $$('#mixChips button').forEach((b) => b.onclick = () => { MIX = b.dataset.mix; $$('#mixChips button').forEach((x) => x.classList.toggle('on', x === b)); drawChart($('[data-chart="mix"]')); });
   $$('details.more').forEach((d) => d.addEventListener('toggle', () => { if (d.open) setTimeout(() => $$('[data-chart]', d).forEach((el) => { if (!el.dataset.drawn) drawChart(el); }), 30); }));
   let lw = window.innerWidth, tm = null; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (Math.abs(window.innerWidth - lw) < 40) return; lw = window.innerWidth; $$('[data-chart][data-drawn]').forEach((el) => { el.dataset.drawn = ''; }); show(cur); }, 250); });
-  const h = (location.hash.match(/^#p(\d+)$/) || [])[1]; show(ME && ME.cmp ? 0 : (h ? +h - 1 : 0));
+  const h = (location.hash.match(/^#p(\d+)$/) || [])[1]; show((ME && ME.cmp) || B.cmp ? 0 : (h ? +h - 1 : 0));
 }
 })();
 </script>
