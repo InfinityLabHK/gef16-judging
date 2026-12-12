@@ -108,6 +108,27 @@ svg text{font-family:inherit}
 .qg b{display:block;font-size:clamp(24px,6vw,36px);line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums}
 .qg span{font-size:12px;color:#D8CFC0}
 .toc button.mine{border-color:var(--gold);background:rgba(212,168,67,.12)}
+.cmphead{display:grid;grid-template-columns:minmax(90px,.8fr) 1fr 1fr;gap:8px;position:sticky;top:-28px;z-index:2;background:var(--bg);padding:8px 0}
+.cmphead div{border-radius:14px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line)}
+.cmphead b{display:block;font-size:24px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.cmphead span{font-size:12px;color:#D8CFC0}
+.cmpsec{margin:14px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.cmpsec.hi{border:2px solid var(--coral);background:linear-gradient(160deg,rgba(231,111,81,.16),rgba(231,111,81,.03))}
+.cmpsec h3{margin:0;padding:12px 14px;font-size:16px;border-bottom:1px solid var(--line)}
+.cmpsec.hi h3{color:#FFB59F;font-size:18px}
+.crow{display:grid;grid-template-columns:minmax(90px,.8fr) 1fr 1fr;gap:8px;padding:10px 14px;border-bottom:1px dashed var(--line);font-size:14px}
+.crow:last-child{border-bottom:0}
+.crow .l{color:var(--muted);font-size:13px}
+.cmpsec.hi .crow div:not(.l){font-size:15px;color:#FFF3E8}
+.cnote{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.cbar{display:grid;grid-template-columns:minmax(90px,.8fr) 1fr 1fr;gap:8px;padding:8px 14px;font-size:13px;align-items:center}
+.cbar .tr{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.07)}
+.cbar .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--gold)}
+.cbar .tr.b i{background:var(--teal)}
+.cbar .tr em{position:absolute;right:6px;top:-2px;font-style:normal;font-size:12px;color:#fff}
+.cq{padding:10px 14px;border-bottom:1px dashed var(--line);font-size:14px}.cq b{color:var(--gold2);margin-right:8px}
+.copt{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}.copt span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:var(--panel2)}
+@media (max-width:520px){.crow,.cbar,.cmphead{grid-template-columns:72px 1fr 1fr;gap:6px}.crow{font-size:13px;padding:9px 10px}.cmphead b{font-size:20px}}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .do{list-style:none;padding:0;margin:0}
 .do li{padding:8px 0 8px 28px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
@@ -167,6 +188,16 @@ table.cmp td.n{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:
   <div class="bar"><div class="t" id="ttl"></div><button type="button" id="tocBtn">目錄</button><button type="button" id="logout">登出</button></div>
   <div class="prog"><i id="prog"></i></div>
   <div class="stage" id="stage">
+
+    <article class="page" data-t="現場決策參考" data-c="0" id="pg-cmp" hidden>
+      <div class="in">
+        <div class="kicker">只供評委 · 人工智能只提供資料，由評委即場決定</div>
+        <h1 class="h" id="cmpTitle"></h1>
+        <p class="story" id="cmpLead"></p>
+        <div id="cmpBody"></div>
+        <div style="margin-top:18px"><button class="btn start" type="button" id="cmpNext" style="display:inline-flex;width:auto;padding:12px 22px;border-radius:999px">繼續閱讀數據之書 ›</button></div>
+      </div>
+    </article>
 
     <article class="page" data-t="封面" data-c="0">
       <div class="stars"></div>
@@ -677,6 +708,19 @@ function renderMe() {
   }
   if (!iv && !pre) renderPanel(body);
 }
+function renderCmp() {
+  const C = ME && ME.cmp; const pg = $('#pg-cmp'); pg.hidden = !C; if (!C) return;
+  $('#cmpTitle').textContent = C.t; $('#cmpLead').textContent = C.lead; const body = $('#cmpBody'); body.replaceChildren();
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const head = el('div', 'cmphead'); head.appendChild(el('div', '', '')).style.visibility = 'hidden';
+  C.c.forEach(([id, tag]) => { const d = el('div'); d.append(el('b', '', id), el('span', '', tag)); head.appendChild(d); }); body.appendChild(head);
+  C.s.forEach((s) => { const sec = el('div', 'cmpsec' + (s.hi ? ' hi' : '')); sec.appendChild(el('h3', '', s.h));
+    (s.r || []).forEach((r) => { const row = el('div', 'crow'); row.append(el('div', 'l', r[0]), el('div', '', r[1]), el('div', '', r[2])); sec.appendChild(row); });
+    (s.bars || []).forEach((r) => { const row = el('div', 'cbar'); row.appendChild(el('div', 'l', r[0])); [1, 2].forEach((k) => { const tr = el('div', 'tr' + (k === 2 ? ' b' : '')); const i = el('i'); i.style.width = ((r[k] - 1) / 4 * 100) + '%'; tr.append(i, el('em', '', r[k].toFixed(2))); row.appendChild(tr); }); sec.appendChild(row); });
+    (s.q || []).forEach((q) => { const d = el('div', 'cq'); d.append(el('b', '', q[0]), document.createTextNode(q[1])); sec.appendChild(d); });
+    if (s.o) { const d = el('div', 'copt'); s.o.forEach((o) => d.appendChild(el('span', '', o))); sec.appendChild(d); }
+    if (s.n) sec.appendChild(el('div', 'cnote', s.n)); body.appendChild(sec); });
+}
 function renderPanel(body) {
   const P = (k) => (B.process || []).find((r) => r.key === k) || {}; const M = (k) => (byKey(k) || {}).value;
   const admin = ME.role === 'admin'; const nj = rows('ivjudge', 'process').length; const tiers = rows('tiers', 'process').reduce((a, r) => a + r.value, 0);
@@ -727,16 +771,17 @@ function render() {
   $$('[data-role="acct"]').forEach((p) => { p.hidden = !acct; }); $('#adminCard').hidden = !admin;
   const hello = $('#hello'); if (acct) { hello.hidden = false; hello.textContent = '歡迎你，' + ME.name + '。多謝你為今屆同學付出的時間；書中有一頁只屬於你，可在目錄直接打開。'; } else hello.hidden = true;
   $('#built').textContent = '資料更新：' + B.built + '（香港時間）';
-  renderMe(); renderCompare();
+  renderMe(); renderCompare(); renderCmp();
   pages = visiblePages();
-  const ent = pages.map((p, i) => ({p, i})).filter(({p}) => p.dataset.c !== '0' || p.id === 'pg-me' || p.dataset.t === '人工智能做了甚麼');
-  ent.sort((a, b) => (b.p.id === 'pg-me') - (a.p.id === 'pg-me'));
+  const ent = pages.map((p, i) => ({p, i})).filter(({p}) => p.dataset.c !== '0' || p.id === 'pg-me' || p.id === 'pg-cmp' || p.dataset.t === '人工智能做了甚麼');
+  const rk = (p) => p.id === 'pg-cmp' ? 2 : p.id === 'pg-me' ? 1 : 0; ent.sort((a, b) => rk(b.p) - rk(a.p));
   const toc = $('#toc'); toc.replaceChildren(...ent.map(({p, i}) => {
-    const bt = document.createElement('button'); bt.type = 'button'; if (p.id === 'pg-me') bt.className = 'mine'; const n = document.createElement('span'); n.className = 'n'; const k = p.querySelector('.kicker'); const km = k && k.textContent.match(/發現 (\d+)/); n.textContent = p.id === 'pg-me' ? '★' : km ? km[1] : '＋'; const x = document.createElement('span'); x.className = 'x'; x.textContent = p.id === 'pg-me' ? '給你的一頁：你的評審足跡' : p.dataset.t.replace(/^發現[一二三四五六七八九十]+：/, ''); bt.append(n, x); bt.onclick = () => show(i); return bt; }));
+    const bt = document.createElement('button'); bt.type = 'button'; if (p.id === 'pg-me') bt.className = 'mine'; const n = document.createElement('span'); n.className = 'n'; const k = p.querySelector('.kicker'); const km = k && k.textContent.match(/發現 (\d+)/); n.textContent = p.id === 'pg-cmp' ? '⚖' : p.id === 'pg-me' ? '★' : km ? km[1] : '＋'; if (p.id === 'pg-cmp') bt.className = 'mine'; const x = document.createElement('span'); x.className = 'x'; x.textContent = p.id === 'pg-cmp' ? '現場決策參考：179 與 218' : p.id === 'pg-me' ? '給你的一頁：你的評審足跡' : p.dataset.t.replace(/^發現[一二三四五六七八九十]+：/, ''); bt.append(n, x); bt.onclick = () => show(i); return bt; }));
   const Q = [['96%', '得獎者共同點是堅毅', '堅毅'], ['0.31', '第 25 與 26 名之差', '0.31 分'], ['0 / 19', '被遺漏的格子', '被遺漏的格子']];
   $('#quick').replaceChildren(...Q.map(([b, s, key]) => { const i = pages.findIndex((p) => p.dataset.t.endsWith(key)); const bt = document.createElement('button'); bt.type = 'button'; const bb = document.createElement('b'); bb.textContent = b; const sp = document.createElement('span'); sp.textContent = s; bt.append(bb, sp); bt.onclick = () => show(i); return bt; }));
-  $$('[data-goto]').forEach((b) => b.onclick = () => show(+b.dataset.goto));
-  $('#prevBtn').onclick = () => show(cur - 1); $('#nextBtn').onclick = () => show(cur + 1); $('#tocBtn').onclick = () => show(1);
+  $$('[data-goto]').forEach((b) => b.onclick = () => show(pages.findIndex((p) => p.dataset.t === '目錄')));
+  $('#cmpNext').onclick = () => show(pages.findIndex((p) => p.dataset.t === '封面'));
+  $('#prevBtn').onclick = () => show(cur - 1); $('#nextBtn').onclick = () => show(cur + 1); $('#tocBtn').onclick = () => show(pages.findIndex((p) => p.dataset.t === '目錄'));
   document.addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1); });
   let sx = 0, sy = 0, st = 0; const stage = $('#stage');
   stage.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive: true});
@@ -744,7 +789,7 @@ function render() {
   $$('#mixChips button').forEach((b) => b.onclick = () => { MIX = b.dataset.mix; $$('#mixChips button').forEach((x) => x.classList.toggle('on', x === b)); drawChart($('[data-chart="mix"]')); });
   $$('details.more').forEach((d) => d.addEventListener('toggle', () => { if (d.open) setTimeout(() => $$('[data-chart]', d).forEach((el) => { if (!el.dataset.drawn) drawChart(el); }), 30); }));
   let lw = window.innerWidth, tm = null; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (Math.abs(window.innerWidth - lw) < 40) return; lw = window.innerWidth; $$('[data-chart][data-drawn]').forEach((el) => { el.dataset.drawn = ''; }); show(cur); }, 250); });
-  const h = (location.hash.match(/^#p(\d+)$/) || [])[1]; show(h ? +h - 1 : 0);
+  const h = (location.hash.match(/^#p(\d+)$/) || [])[1]; show(ME && ME.cmp ? 0 : (h ? +h - 1 : 0));
 }
 })();
 </script>
